@@ -75,4 +75,4 @@
 - **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
 - **Completed:** 2026-12-13T23:48:53Z
 - **Files modified:** src/content/updates.ts, src/components/updates/UpdateList.tsx, src/app/[locale]/news/page.tsx, src/components/home/UpdatesPreview.tsx, src/app/[locale]/page.tsx, tests/unit/updates.test.tsx
-- **Commit:** PENDING
+- **Commit:** `73d101276c2fffae5b499f9631f1b37256ef54ea`
