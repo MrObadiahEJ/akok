@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-005 (sprint 0) [intent: INT-0002]: Compose the group homepage sections — touches: src/app/[locale]/page.tsx, src/components/home/*, src/content/{site,entities,home}.ts
 - [ ] T-006 (sprint 0) [intent: INT-0002]: Add the about page and three entity overview pages — touches: src/app/[locale]/{about,immobilier,securite,foundation}/page.tsx, src/components/entity/*, src/content/entity-pages.ts
 - [ ] T-008 (sprint 0) [intent: INT-0004]: Add privacy and legal pages with pending-fact markers — touches: src/app/[locale]/{privacy,legal}/page.tsx, src/content/legal.ts, src/components/legal/*
 - [ ] T-007 (sprint 0) [intent: INT-0003]: Build the contact page, six enquiry categories and validated form — touches: src/app/[locale]/contact/page.tsx, src/components/forms/*, src/content/contact.ts, src/lib/contact.ts, .env.example

@@ -27,3 +27,10 @@
 - **Completed:** 2026-12-13T22:44:22Z
 - **Files modified:** src/content/site.ts, src/components/layout/SkipLink.tsx, LocaleSwitcher.tsx, NavLinks.tsx, MobileMenu.tsx, Header.tsx, Footer.tsx, SiteShell.tsx, src/app/[locale]/layout.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/chrome.test.tsx
 - **Commit:** `f25d04c87e9eede30affb0fa00d1a650780b3ac4`
+
+## T-005 (sprint 0)
+- **Description:** Compose the group homepage sections
+- **Intent:** [INT-0002](../intents/INT-0002-group-identity-experience.md)
+- **Completed:** 2026-12-13T22:46:00Z
+- **Files modified:** src/content/entities.ts, src/content/home.ts, src/components/home/Hero.tsx, EntityGrid.tsx, ApproachList.tsx, UpdatesPreview.tsx, PartnershipPanel.tsx, ContactBand.tsx, src/app/[locale]/page.tsx, tests/unit/home.test.tsx, src/components/home/UpdatesPreview.tsx
+- **Commit:** PENDING
