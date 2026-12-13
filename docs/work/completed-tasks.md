@@ -12,4 +12,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
 - **Completed:** 2026-12-13T22:41:42Z
 - **Files modified:** src/i18n/config.ts, src/i18n/index.ts, src/i18n/types.ts, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, src/lib/cn.ts, tests/unit/i18n.test.ts
-- **Commit:** PENDING
+- **Commit:** `8866a2c7e72c0d1fdc491ef6d4ce8a2b8abf1c52`
