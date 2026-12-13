@@ -34,3 +34,10 @@
 - **Completed:** 2026-12-13T22:46:00Z
 - **Files modified:** src/content/entities.ts, src/content/home.ts, src/components/home/Hero.tsx, EntityGrid.tsx, ApproachList.tsx, UpdatesPreview.tsx, PartnershipPanel.tsx, ContactBand.tsx, src/app/[locale]/page.tsx, tests/unit/home.test.tsx, src/components/home/UpdatesPreview.tsx
 - **Commit:** `bdb3bac40adb3ef55cb5056ca10dbaeb5dff83ab`
+
+## T-006 (sprint 0)
+- **Description:** Add the about page and three entity overview pages
+- **Intent:** [INT-0002](../intents/INT-0002-group-identity-experience.md)
+- **Completed:** 2026-12-13T22:47:48Z
+- **Files modified:** src/content/entity-pages.ts, src/components/entity/EntityHero.tsx, ServiceList.tsx, PendingNotice.tsx, EntityOverview.tsx, src/app/[locale]/about/page.tsx, src/app/[locale]/immobilier/page.tsx, src/app/[locale]/securite/page.tsx, src/app/[locale]/foundation/page.tsx, tests/unit/entities.test.tsx
+- **Commit:** PENDING
