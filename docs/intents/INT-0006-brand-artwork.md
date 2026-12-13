@@ -2,7 +2,7 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0006
-- **State:** planned
+- **State:** deferred
 - **Work evidence:** [T-010 build plan](../sprints/s1/sprint-plans/build-plan.md#t-010-reconstruct-the-akok-group-mark), [T-011 build plan](../sprints/s1/sprint-plans/build-plan.md#t-011-reconstruct-the-three-entity-marks), [T-012 build plan](../sprints/s1/sprint-plans/build-plan.md#t-012-adopt-the-marks-across-the-interface), [T-013 build plan](../sprints/s1/sprint-plans/build-plan.md#t-013-add-icons-manifest-and-metadata), [T-014 build plan](../sprints/s1/sprint-plans/build-plan.md#t-014-document-the-brand-system-and-reconcile-the-tests)
 - **Completion evidence:** none
 - **Code evidence:** none
@@ -82,3 +82,4 @@ mark inherit `currentColor` where appropriate.
 - 2026-12-14: created as `proposed` after the client supplied four reference
   images under `public/logo/` and asked for SVG reconstruction.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 1 with the build plan above.
+- 2026-12-14: `planned` → `deferred`; the client paused the vector reconstruction during sprint 1 and asked the team to return to it when the official artwork is revisited.
