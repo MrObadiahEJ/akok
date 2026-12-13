@@ -13,3 +13,10 @@
 - **Completed:** 2026-12-13T22:41:42Z
 - **Files modified:** src/i18n/config.ts, src/i18n/index.ts, src/i18n/types.ts, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, src/lib/cn.ts, tests/unit/i18n.test.ts
 - **Commit:** `8866a2c7e72c0d1fdc491ef6d4ce8a2b8abf1c52`
+
+## T-003 (sprint 0)
+- **Description:** Build design tokens and brand/UI primitives
+- **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
+- **Completed:** 2026-12-13T22:41:45Z
+- **Files modified:** src/components/ui/Container.tsx, src/components/ui/Button.tsx, src/components/ui/SectionHeading.tsx, src/components/ui/Card.tsx, src/components/ui/Prose.tsx, src/components/brand/Wordmark.tsx, src/components/brand/EntityMark.tsx, tests/unit/ui.test.tsx
+- **Commit:** PENDING

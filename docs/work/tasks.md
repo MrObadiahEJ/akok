@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-003 (sprint 0) [intent: INT-0001]: Build design tokens and brand/UI primitives — touches: src/components/ui/*, src/components/brand/*, src/app/globals.css
 - [ ] T-004 (sprint 0) [intent: INT-0001]: Assemble global chrome and the locale switcher — touches: src/app/[locale]/layout.tsx, src/components/layout/*
 - [ ] T-005 (sprint 0) [intent: INT-0002]: Compose the group homepage sections — touches: src/app/[locale]/page.tsx, src/components/home/*, src/content/{site,entities,home}.ts
 - [ ] T-006 (sprint 0) [intent: INT-0002]: Add the about page and three entity overview pages — touches: src/app/[locale]/{about,immobilier,securite,foundation}/page.tsx, src/components/entity/*, src/content/entity-pages.ts
