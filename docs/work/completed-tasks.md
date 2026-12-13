@@ -82,4 +82,4 @@
 - **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
 - **Completed:** 2026-12-13T23:49:04Z
 - **Files modified:** src/components/layout/NavLinks.tsx, src/components/layout/Header.tsx, src/components/layout/Footer.tsx, tests/unit/chrome.test.tsx
-- **Commit:** PENDING
+- **Commit:** `f4ac5b4cc98821f42dd4c089e36c5a643978e0ee`
