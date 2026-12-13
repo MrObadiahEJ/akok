@@ -1,4 +1,3 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-007 (sprint 0) [intent: INT-0003]: Build the contact page, six enquiry categories and validated form — touches: src/app/[locale]/contact/page.tsx, src/components/forms/*, src/content/contact.ts, src/lib/contact.ts, .env.example
 - [ ] T-009 (sprint 0) [intent: INT-0005]: Add the GitHub Pages workflow, export checks and project documentation — touches: .github/workflows/deploy-pages.yml, public/.nojekyll, scripts/check-export.mjs, tests/e2e/static-export.test.ts, README.md, docs/DEPLOYMENT.md, docs/PROJECT_VISION.md, docs/BOOK_OF_INTENT.md

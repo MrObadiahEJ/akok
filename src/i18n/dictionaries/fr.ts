@@ -276,6 +276,8 @@ export const fr: Dictionary = {
       "Vous préférez écrire ? Chaque entité dispose d'une adresse provisoire qui sera remplacée par la boîte officielle après confirmation.",
     responseNote:
       "Les demandes sont traitées par l'entité concernée. Les délais de réponse dépendent de sa capacité actuelle.",
+    submitLabel: "Envoyer le message",
+    sendingLabel: "Envoi…",
   },
   legal: {
     pendingMarker:

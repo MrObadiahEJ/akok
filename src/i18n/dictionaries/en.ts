@@ -270,6 +270,8 @@ export const en = {
       "Prefer email? Each entity has a provisional address that will be replaced by the official mailbox once confirmed.",
     responseNote:
       "Enquiries are answered by the relevant entity. Response times depend on the entity's current capacity.",
+    submitLabel: "Send the message",
+    sendingLabel: "Sending…",
   },
   legal: {
     pendingMarker: "Provisional notice — to be reviewed and confirmed by AKOK GROUP.",

@@ -48,3 +48,10 @@
 - **Completed:** 2026-12-13T22:48:46Z
 - **Files modified:** src/content/legal.ts, src/components/legal/LegalSection.tsx, src/app/[locale]/privacy/page.tsx, src/app/[locale]/legal/page.tsx, tests/unit/legal.test.tsx
 - **Commit:** `d0a93f17352b3df01b3ba08b8e78ea21180b4677`
+
+## T-007 (sprint 0)
+- **Description:** Build the contact page, six enquiry categories and validated form
+- **Intent:** [INT-0003](../intents/INT-0003-contact-pathways.md)
+- **Completed:** 2026-12-13T22:50:55Z
+- **Files modified:** src/content/contact.ts, src/lib/contact.ts, src/components/forms/ContactForm.tsx, FieldError.tsx, src/app/[locale]/contact/page.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/contact-form.test.tsx
+- **Commit:** PENDING
