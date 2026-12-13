@@ -1,6 +1,11 @@
 # Summary
 - [Project Book](README.md)
 - [Intents](intents/README.md)
+  - [INT-0001 — Bilingual static platform foundation](intents/INT-0001-bilingual-platform-foundation.md)
+  - [INT-0002 — Group identity experience](intents/INT-0002-group-identity-experience.md)
+  - [INT-0003 — Contact pathways](intents/INT-0003-contact-pathways.md)
+  - [INT-0004 — Legal and privacy pages](intents/INT-0004-legal-and-privacy-pages.md)
+  - [INT-0005 — GitHub Pages delivery](intents/INT-0005-github-pages-delivery.md)
 - [Tasks](work/tasks.md)
 - [Completed tasks](work/completed-tasks.md)
 - [Sprint 0](sprints/s0/sprint-meta.md)
