@@ -47,4 +47,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-legal-and-privacy-pages.md)
 - **Completed:** 2026-12-13T22:48:46Z
 - **Files modified:** src/content/legal.ts, src/components/legal/LegalSection.tsx, src/app/[locale]/privacy/page.tsx, src/app/[locale]/legal/page.tsx, tests/unit/legal.test.tsx
-- **Commit:** PENDING
+- **Commit:** `d0a93f17352b3df01b3ba08b8e78ea21180b4677`
