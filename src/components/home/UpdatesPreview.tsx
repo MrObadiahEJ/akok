@@ -1,11 +1,19 @@
+import Link from "next/link";
+
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { routes } from "@/content/site";
+import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
 export function UpdatesPreview({
+  locale,
   copy,
+  action,
 }: {
+  locale: Locale;
   copy: Dictionary["home"]["updates"];
+  action: string;
 }) {
   return (
     <section aria-labelledby="updates-title" className="bg-paper-100 py-20 sm:py-24">
@@ -18,6 +26,13 @@ export function UpdatesPreview({
               title={copy.title}
               lead={copy.lead}
             />
+            <Link
+              href={localizedPath(locale, routes.news)}
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-900 underline decoration-brass-500 decoration-2 underline-offset-4 hover:text-brass-700"
+            >
+              {action}
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
           <div className="lg:col-span-7">

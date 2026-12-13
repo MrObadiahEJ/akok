@@ -69,3 +69,10 @@
 - **Completed:** 2026-12-13T23:48:36Z
 - **Files modified:** src/content/projects.ts, src/components/project/ProjectCard.tsx, src/app/[locale]/projects/page.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/projects.test.tsx
 - **Commit:** `9a9a5e92f4f2740bf941313b049a3862777e5484`
+
+## T-016 (sprint 2)
+- **Description:** Build the updates page with an honest empty state
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
+- **Completed:** 2026-12-13T23:48:53Z
+- **Files modified:** src/content/updates.ts, src/components/updates/UpdateList.tsx, src/app/[locale]/news/page.tsx, src/components/home/UpdatesPreview.tsx, src/app/[locale]/page.tsx, tests/unit/updates.test.tsx
+- **Commit:** PENDING

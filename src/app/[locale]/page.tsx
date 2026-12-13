@@ -139,7 +139,11 @@ export default async function HomePage({
       <EntityGrid locale={safe} copy={t.home.entities} actions={t.actions} />
       <Initiatives locale={safe} />
       <ApproachList copy={t.home.approach} />
-      <UpdatesPreview copy={t.home.updates} />
+      <UpdatesPreview
+        locale={safe}
+        copy={t.home.updates}
+        action={t.actions.viewUpdates}
+      />
       <PartnershipPanel locale={safe} copy={t.home.partnership} actions={t.actions} />
       <ContactBand locale={safe} copy={t.home.contact} actions={t.actions} />
     </>
