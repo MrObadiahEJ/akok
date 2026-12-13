@@ -20,3 +20,10 @@
 - **Completed:** 2026-12-13T22:41:45Z
 - **Files modified:** src/components/ui/Container.tsx, src/components/ui/Button.tsx, src/components/ui/SectionHeading.tsx, src/components/ui/Card.tsx, src/components/ui/Prose.tsx, src/components/brand/Wordmark.tsx, src/components/brand/EntityMark.tsx, tests/unit/ui.test.tsx
 - **Commit:** `9eee5c2a8bea631f6a81e771476b63a65cb3283e`
+
+## T-004 (sprint 0)
+- **Description:** Assemble global chrome and the locale switcher
+- **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
+- **Completed:** 2026-12-13T22:44:22Z
+- **Files modified:** src/content/site.ts, src/components/layout/SkipLink.tsx, LocaleSwitcher.tsx, NavLinks.tsx, MobileMenu.tsx, Header.tsx, Footer.tsx, SiteShell.tsx, src/app/[locale]/layout.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/chrome.test.tsx
+- **Commit:** PENDING

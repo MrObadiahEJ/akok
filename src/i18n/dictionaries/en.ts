@@ -58,6 +58,8 @@ export const en = {
     immobilier: "Immobilier & Investissement",
     securite: "Sécurité",
     foundation: "Love and Justice Foundation",
+    immobilierShort: "Immobilier",
+    foundationShort: "Foundation",
     skipToContent: "Skip to content",
     openMenu: "Open menu",
     closeMenu: "Close menu",

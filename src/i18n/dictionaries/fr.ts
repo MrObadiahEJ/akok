@@ -60,6 +60,8 @@ export const fr: Dictionary = {
     immobilier: "Immobilier & Investissement",
     securite: "Sécurité",
     foundation: "Love and Justice Foundation",
+    immobilierShort: "Immobilier",
+    foundationShort: "Fondation",
     skipToContent: "Aller au contenu",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",

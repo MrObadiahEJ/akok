@@ -1,21 +1,40 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
+import { SiteShell } from "@/components/layout/SiteShell";
+import {
+  defaultLocale,
+  isLocale,
+  locales,
+  withBasePath,
+} from "@/i18n/config";
+import { getDictionary } from "@/i18n";
 import "../globals.css";
-
-const locales = ["en", "fr"] as const;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: {
-    default: "AKOK GROUP",
-    template: "%s — AKOK GROUP",
-  },
-  description:
-    "AKOK GROUP brings together real estate development, security services and social-impact initiatives.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const dictionary = getDictionary(isLocale(locale) ? locale : defaultLocale);
+
+  return {
+    title: {
+      default: dictionary.meta.home.title,
+      template: `%s — ${dictionary.meta.siteName}`,
+    },
+    description: dictionary.meta.home.description,
+    icons: { icon: withBasePath("/favicon.svg") },
+    alternates: {
+      languages: { en: "/en/", fr: "/fr/" },
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,
@@ -25,10 +44,17 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+
+  const dictionary = getDictionary(locale);
 
   return (
-    <html lang={locale === "fr" ? "fr" : "en"}>
-      <body>{children}</body>
+    <html lang={locale} className="h-full">
+      <body className="flex min-h-full flex-col">
+        <SiteShell locale={locale} labels={dictionary}>
+          {children}
+        </SiteShell>
+      </body>
     </html>
   );
 }
