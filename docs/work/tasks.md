@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-002 (sprint 0) [intent: INT-0001]: Add the typed FR/EN content and dictionary layer — touches: src/i18n/*, src/lib/cn.ts
 - [ ] T-003 (sprint 0) [intent: INT-0001]: Build design tokens and brand/UI primitives — touches: src/components/ui/*, src/components/brand/*, src/app/globals.css
 - [ ] T-004 (sprint 0) [intent: INT-0001]: Assemble global chrome and the locale switcher — touches: src/app/[locale]/layout.tsx, src/components/layout/*
 - [ ] T-005 (sprint 0) [intent: INT-0002]: Compose the group homepage sections — touches: src/app/[locale]/page.tsx, src/components/home/*, src/content/{site,entities,home}.ts
