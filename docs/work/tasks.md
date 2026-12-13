@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-001 (sprint 0) [intent: INT-0001]: Scaffold the Next.js 16 static-export application shell and Vitest harness — touches: package.json, next.config.ts, tsconfig.json, postcss.config.mjs, src/app/globals.css, src/app/layout.tsx, src/app/page.tsx, vitest.config.ts, tests/setup.ts
 - [ ] T-002 (sprint 0) [intent: INT-0001]: Add the typed FR/EN content and dictionary layer — touches: src/i18n/*, src/lib/cn.ts
 - [ ] T-003 (sprint 0) [intent: INT-0001]: Build design tokens and brand/UI primitives — touches: src/components/ui/*, src/components/brand/*, src/app/globals.css
 - [ ] T-004 (sprint 0) [intent: INT-0001]: Assemble global chrome and the locale switcher — touches: src/app/[locale]/layout.tsx, src/components/layout/*

@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+ * AKOK GROUP design tokens.
+ * Single source of truth for colour, type and rhythm. Components consume these
+ * through Tailwind utilities (bg-ink-900, font-display, ...) or the CSS custom
+ * properties exported below; no component hard-codes a hex value.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display:
+    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+    "Times New Roman", serif;
+
+  --color-ink-950: #070c14;
+  --color-ink-900: #0d1522;
+  --color-ink-800: #16202f;
+  --color-ink-700: #22303f;
+  --color-ink-600: #3a4a5c;
+  --color-ink-500: #5b6b7d;
+  --color-ink-400: #8593a3;
+
+  --color-paper-50: #fcfaf6;
+  --color-paper-100: #f6f2ea;
+  --color-paper-200: #ece5d8;
+  --color-paper-300: #ddd3c1;
+
+  --color-brass-200: #f0e2c2;
+  --color-brass-300: #e3c98f;
+  --color-brass-400: #d4b06a;
+  --color-brass-500: #c09a4f;
+  --color-brass-600: #a07c37;
+  --color-brass-700: #7d5f28;
+
+  --color-forest-400: #5f9b74;
+  --color-forest-600: #2f6a4a;
+  --color-forest-800: #14402c;
+
+  --color-rust-400: #c4683f;
+  --color-rust-600: #9a4526;
+
+  --radius-card: 1rem;
+  --shadow-lift: 0 1px 2px rgb(7 12 20 / 0.06), 0 24px 48px -32px rgb(7 12 20 / 0.35);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --entity-accent: var(--color-brass-500);
+    --entity-accent-soft: var(--color-brass-200);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brass-300);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .hairline {
+    border-color: color-mix(in srgb, var(--color-ink-900) 12%, transparent);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-paper-300) 55%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-paper-300) 55%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 4rem 4rem;
+  }
+}
