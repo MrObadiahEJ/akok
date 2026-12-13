@@ -68,4 +68,4 @@
 - **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
 - **Completed:** 2026-12-13T23:48:36Z
 - **Files modified:** src/content/projects.ts, src/components/project/ProjectCard.tsx, src/app/[locale]/projects/page.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/projects.test.tsx
-- **Commit:** PENDING
+- **Commit:** `9a9a5e92f4f2740bf941313b049a3862777e5484`
