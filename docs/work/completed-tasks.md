@@ -40,4 +40,4 @@
 - **Intent:** [INT-0002](../intents/INT-0002-group-identity-experience.md)
 - **Completed:** 2026-12-13T22:47:48Z
 - **Files modified:** src/content/entity-pages.ts, src/components/entity/EntityHero.tsx, ServiceList.tsx, PendingNotice.tsx, EntityOverview.tsx, src/app/[locale]/about/page.tsx, src/app/[locale]/immobilier/page.tsx, src/app/[locale]/securite/page.tsx, src/app/[locale]/foundation/page.tsx, tests/unit/entities.test.tsx
-- **Commit:** PENDING
+- **Commit:** `7ce8baf2d7ec41b15639c15180423d63b463eb18`
