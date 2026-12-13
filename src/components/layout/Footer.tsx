@@ -93,6 +93,14 @@ export function Footer({
                 label: t.nav.about,
               },
               {
+                href: localizedPath(locale, routes.projects),
+                label: t.nav.projects,
+              },
+              {
+                href: localizedPath(locale, routes.news),
+                label: t.nav.news,
+              },
+              {
                 href: localizedPath(locale, routes.contact),
                 label: t.nav.contact,
               },

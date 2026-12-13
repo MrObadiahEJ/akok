@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { NavLinks, navItems } from "@/components/layout/NavLinks";
+import { NavLinks, primaryNavItems } from "@/components/layout/NavLinks";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Container } from "@/components/ui/Container";
 import { localizedPath, type Locale } from "@/i18n/config";
@@ -18,7 +18,7 @@ export function Header({
   labels: Dictionary["nav"];
 }) {
   const pathname = usePathname() ?? localizedPath(locale, "/");
-  const items = navItems(locale, labels);
+  const items = primaryNavItems(locale, labels);
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-900/10 bg-paper-50/90 backdrop-blur">

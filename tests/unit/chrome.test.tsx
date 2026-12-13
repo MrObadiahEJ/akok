@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -85,5 +85,71 @@ describe("site shell", () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(screen.getByRole("main")).toHaveAttribute("id", "main");
+  });
+});
+
+describe("navigation coverage for the new routes", () => {
+  it("test_header_exposes_projects_and_updates", () => {
+    render(
+      <SiteShell locale="en" labels={en}>
+        <p>Content</p>
+      </SiteShell>,
+    );
+
+    const header = document.querySelector("header") as HTMLElement;
+    const scope = within(header);
+    expect(scope.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "href",
+      "/en/projects",
+    );
+    expect(scope.getByRole("link", { name: "Updates" })).toHaveAttribute(
+      "href",
+      "/en/news",
+    );
+    // The entity links stay in the mobile menu and footer, not the top bar.
+    expect(scope.queryByRole("link", { name: "Sécurité" })).toBeNull();
+  });
+
+  it("test_mobile_menu_lists_every_route_including_new_pages", async () => {
+    const user = userEvent.setup();
+    render(<MobileMenu locale="fr" pathname="/fr/" labels={en.nav} />);
+
+    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    const nav = screen.getByRole("navigation", { name: "Main menu" });
+
+    const expected = [
+      // next/link strips the trailing slash in jsdom; the export keeps it.
+      "/fr",
+      "/fr/about",
+      "/fr/projects",
+      "/fr/news",
+      "/fr/immobilier",
+      "/fr/securite",
+      "/fr/foundation",
+      "/fr/contact",
+    ];
+    const hrefs = within(nav)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual(expected);
+  });
+
+  it("test_footer_lists_projects_and_updates", () => {
+    render(
+      <SiteShell locale="en" labels={en}>
+        <p>Content</p>
+      </SiteShell>,
+    );
+
+    const footer = document.querySelector("footer") as HTMLElement;
+    const scope = within(footer);
+    expect(scope.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "href",
+      "/en/projects",
+    );
+    expect(scope.getByRole("link", { name: "Updates" })).toHaveAttribute(
+      "href",
+      "/en/news",
+    );
   });
 });

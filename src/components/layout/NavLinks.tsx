@@ -6,12 +6,27 @@ import type { Dictionary } from "@/i18n/types";
 import { cn } from "@/lib/cn";
 import { routes } from "@/content/site";
 
-export type NavItem = { href: string; label: string };
+export type NavItem = {
+  href: string;
+  label: string;
+  /**
+   * Shown in the desktop header bar. Items without the flag stay reachable from
+   * the mobile menu, the footer and the homepage entity grid, so the top bar
+   * stays readable at 1024 px.
+   */
+  primary?: boolean;
+};
 
 export function navItems(locale: Locale, labels: Dictionary["nav"]): NavItem[] {
   return [
     { href: localizedPath(locale, routes.home), label: labels.home },
-    { href: localizedPath(locale, routes.about), label: labels.about },
+    { href: localizedPath(locale, routes.about), label: labels.about, primary: true },
+    {
+      href: localizedPath(locale, routes.projects),
+      label: labels.projects,
+      primary: true,
+    },
+    { href: localizedPath(locale, routes.news), label: labels.news, primary: true },
     {
       href: localizedPath(locale, routes.immobilier),
       label: labels.immobilierShort,
@@ -21,8 +36,15 @@ export function navItems(locale: Locale, labels: Dictionary["nav"]): NavItem[] {
       href: localizedPath(locale, routes.foundation),
       label: labels.foundationShort,
     },
-    { href: localizedPath(locale, routes.contact), label: labels.contact },
+    { href: localizedPath(locale, routes.contact), label: labels.contact, primary: true },
   ];
+}
+
+export function primaryNavItems(
+  locale: Locale,
+  labels: Dictionary["nav"],
+): NavItem[] {
+  return navItems(locale, labels).filter((item) => item.primary);
 }
 
 function currentPath(pathname: string): string {

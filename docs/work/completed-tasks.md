@@ -76,3 +76,10 @@
 - **Completed:** 2026-12-13T23:48:53Z
 - **Files modified:** src/content/updates.ts, src/components/updates/UpdateList.tsx, src/app/[locale]/news/page.tsx, src/components/home/UpdatesPreview.tsx, src/app/[locale]/page.tsx, tests/unit/updates.test.tsx
 - **Commit:** `73d101276c2fffae5b499f9631f1b37256ef54ea`
+
+## T-017 (sprint 2)
+- **Description:** Wire projects and updates through header, mobile menu and footer
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
+- **Completed:** 2026-12-13T23:49:04Z
+- **Files modified:** src/components/layout/NavLinks.tsx, src/components/layout/Header.tsx, src/components/layout/Footer.tsx, tests/unit/chrome.test.tsx
+- **Commit:** PENDING
