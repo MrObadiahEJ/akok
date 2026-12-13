@@ -2,7 +2,7 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0005
-- **State:** planned
+- **State:** active
 - **Work evidence:** [T-009 build plan](../sprints/s0/sprint-plans/build-plan.md#t-009-add-github-pages-delivery-and-project-documentation)
 - **Completion evidence:** none
 - **Code evidence:** none
@@ -50,3 +50,4 @@ hosting ownership are still being confirmed (section 6.6).
 ## Transition history
 - 2026-12-13: created as `proposed`.
 - 2026-12-13: `proposed` → `planned`; accepted into sprint 0 with the build plan above.
+- 2026-12-13: `planned` → `active`; implementation started in sprint 0 (T-009).

@@ -31,7 +31,10 @@ export async function generateMetadata({
     description: dictionary.meta.home.description,
     icons: { icon: withBasePath("/favicon.svg") },
     alternates: {
-      languages: { en: "/en/", fr: "/fr/" },
+      languages: {
+        en: withBasePath("/en/"),
+        fr: withBasePath("/fr/"),
+      },
     },
   };
 }

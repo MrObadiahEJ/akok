@@ -55,3 +55,10 @@
 - **Completed:** 2026-12-13T22:50:55Z
 - **Files modified:** src/content/contact.ts, src/lib/contact.ts, src/components/forms/ContactForm.tsx, FieldError.tsx, src/app/[locale]/contact/page.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/contact-form.test.tsx
 - **Commit:** `fba9f963e4a4b10573edada09a916fd96329f40c`
+
+## T-009 (sprint 0)
+- **Description:** Add the GitHub Pages workflow, export checks and project documentation
+- **Intent:** [INT-0005](../intents/INT-0005-github-pages-delivery.md)
+- **Completed:** 2026-12-13T23:01:17Z
+- **Files modified:** .github/workflows/deploy-pages.yml, public/.nojekyll, scripts/postbuild.mjs, scripts/check-export.mjs, scripts/serve-export.mjs, tests/e2e/static-export.test.ts, tests/integration/app-shell.test.tsx, README.md, docs/DEPLOYMENT.md, docs/PROJECT_VISION.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md, package.json, src/app/[locale]/layout.tsx
+- **Commit:** PENDING
