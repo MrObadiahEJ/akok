@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0003
-- **State:** active
+- **State:** realized
 - **Work evidence:** [T-007 build plan](../sprints/s0/sprint-plans/build-plan.md#t-007-build-the-contact-page-and-validated-form)
-- **Completion evidence:** none
-- **Code evidence:** none
+- **Completion evidence:** [T-007 completion](../work/completed-tasks.md#t-007-sprint-0)
+- **Code evidence:** [ContactForm](../../src/components/forms/ContactForm.tsx), [contact delivery](../../src/lib/contact.ts)
 - **Test evidence:** [Sprint 0 test report](../sprints/s0/sprint-tests/test-report.md)
-- **Documentation evidence:** none
+- **Documentation evidence:** [Deployment guide](../DEPLOYMENT.md)
 
 ## Intent
 Give every audience a clear route to the right entity. A contact page offers the
@@ -59,3 +59,4 @@ service.
 - 2026-12-13: created as `proposed`.
 - 2026-12-13: `proposed` → `planned`; accepted into sprint 0 with the build plan above.
 - 2026-12-13: `planned` → `active`; implementation started in sprint 0 (T-007).
+- 2026-12-13: `active` → `realized`; acceptance criteria satisfied by Sprint 0 (six routed categories, localized validation, endpoint-or-mailto delivery and live-region outcomes are implemented and tested).

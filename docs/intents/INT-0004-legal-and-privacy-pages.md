@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0004
-- **State:** active
+- **State:** realized
 - **Work evidence:** [T-008 build plan](../sprints/s0/sprint-plans/build-plan.md#t-008-add-privacy-and-legal-pages)
-- **Completion evidence:** none
-- **Code evidence:** none
+- **Completion evidence:** [T-008 completion](../work/completed-tasks.md#t-008-sprint-0)
+- **Code evidence:** [legal layout](../../src/components/legal/LegalSection.tsx), [legal version](../../src/content/legal.ts)
 - **Test evidence:** [Sprint 0 test report](../sprints/s0/sprint-tests/test-report.md)
-- **Documentation evidence:** none
+- **Documentation evidence:** [Book of Intent](../BOOK_OF_INTENT.md)
 
 ## Intent
 Provide the privacy and legal-notice pages the vision lists in the site
@@ -48,3 +48,4 @@ control on the contact form.
 - 2026-12-13: created as `proposed`.
 - 2026-12-13: `proposed` → `planned`; accepted into sprint 0 with the build plan above.
 - 2026-12-13: `planned` → `active`; implementation started in sprint 0 (T-008).
+- 2026-12-13: `active` → `realized`; acceptance criteria satisfied by Sprint 0 (privacy and legal pages render in both locales with provisional notices and no invented registration facts).

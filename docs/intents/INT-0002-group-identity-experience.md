@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0002
-- **State:** active
+- **State:** realized
 - **Work evidence:** [T-005 build plan](../sprints/s0/sprint-plans/build-plan.md#t-005-compose-the-group-homepage), [T-006 build plan](../sprints/s0/sprint-plans/build-plan.md#t-006-add-the-about-and-entity-overview-pages)
-- **Completion evidence:** none
-- **Code evidence:** none
+- **Completion evidence:** [T-005 completion](../work/completed-tasks.md#t-005-sprint-0), [T-006 completion](../work/completed-tasks.md#t-006-sprint-0)
+- **Code evidence:** [entity content](../../src/content/entities.ts), [entity page content](../../src/content/entity-pages.ts), [homepage hero](../../src/components/home/Hero.tsx)
 - **Test evidence:** [Sprint 0 test report](../sprints/s0/sprint-tests/test-report.md)
-- **Documentation evidence:** none
+- **Documentation evidence:** [Book of Intent](../BOOK_OF_INTENT.md)
 
 ## Intent
 Present AKOK GROUP as the parent identity and give each of the three entities a
@@ -58,3 +58,4 @@ and for credibility before complexity (section 17).
 - 2026-12-13: created as `proposed`.
 - 2026-12-13: `proposed` → `planned`; accepted into sprint 0 with the build plan above.
 - 2026-12-13: `planned` → `active`; implementation started in sprint 0 (T-005).
+- 2026-12-13: `active` → `realized`; acceptance criteria satisfied by Sprint 0 (homepage, about page and three entity overviews render in both locales with pending facts labelled).
