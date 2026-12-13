@@ -61,4 +61,4 @@
 - **Intent:** [INT-0005](../intents/INT-0005-github-pages-delivery.md)
 - **Completed:** 2026-12-13T23:01:17Z
 - **Files modified:** .github/workflows/deploy-pages.yml, public/.nojekyll, scripts/postbuild.mjs, scripts/check-export.mjs, scripts/serve-export.mjs, tests/e2e/static-export.test.ts, tests/integration/app-shell.test.tsx, README.md, docs/DEPLOYMENT.md, docs/PROJECT_VISION.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md, package.json, src/app/[locale]/layout.tsx
-- **Commit:** PENDING
+- **Commit:** `9cd6347c07479ffd39587f50b30f2dc7e1d6b3f2`
