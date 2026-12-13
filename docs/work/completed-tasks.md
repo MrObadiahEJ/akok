@@ -62,3 +62,10 @@
 - **Completed:** 2026-12-13T23:01:17Z
 - **Files modified:** .github/workflows/deploy-pages.yml, public/.nojekyll, scripts/postbuild.mjs, scripts/check-export.mjs, scripts/serve-export.mjs, tests/e2e/static-export.test.ts, tests/integration/app-shell.test.tsx, README.md, docs/DEPLOYMENT.md, docs/PROJECT_VISION.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md, package.json, src/app/[locale]/layout.tsx
 - **Commit:** `9cd6347c07479ffd39587f50b30f2dc7e1d6b3f2`
+
+## T-015 (sprint 2)
+- **Description:** Build the project portfolio page derived from entity initiatives
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
+- **Completed:** 2026-12-13T23:48:36Z
+- **Files modified:** src/content/projects.ts, src/components/project/ProjectCard.tsx, src/app/[locale]/projects/page.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/projects.test.tsx
+- **Commit:** PENDING

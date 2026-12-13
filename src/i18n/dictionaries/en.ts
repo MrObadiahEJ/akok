@@ -45,6 +45,16 @@ export const en = {
       description:
         "Publisher information for the AKOK GROUP website, including details still pending confirmation.",
     },
+    projects: {
+      title: "Projects and initiatives",
+      description:
+        "The initiatives AKOK GROUP has described publicly, each presented as a proposal with its stated objective and the details still to be confirmed.",
+    },
+    news: {
+      title: "Updates",
+      description:
+        "Group announcements and project milestones, published here once the relevant entity approves them.",
+    },
     notFound: {
       title: "Page not found",
       description: "The requested page does not exist.",
@@ -53,6 +63,8 @@ export const en = {
   nav: {
     home: "Home",
     about: "About",
+    projects: "Projects",
+    news: "Updates",
     entities: "Our entities",
     contact: "Contact",
     immobilier: "Immobilier & Investissement",
@@ -72,6 +84,10 @@ export const en = {
   actions: {
     discoverEntities: "Discover our entities",
     contactGroup: "Contact the group",
+    viewProjects: "See all projects",
+    viewUpdates: "See updates",
+    backToProjects: "Back to projects",
+    contactAboutProject: "Discuss this initiative",
     learnMore: "Learn more",
     contactEntity: "Contact this entity",
     requestQuote: "Request a quote",
@@ -179,6 +195,47 @@ export const en = {
       title: "Reach the right team",
       body: "General enquiries, real estate projects, security services and foundation support each have a dedicated route.",
     },
+  },
+  projectsPage: {
+    eyebrow: "Projects",
+    title: "The initiatives the group has described so far",
+    lead: "This page gathers the long-term initiatives AKOK GROUP has presented publicly. Each one is a proposal: the client has described the objective, but approval, partners, funding and scheduling are not yet confirmed.",
+    listTitle: "Project list",
+    statusLabel: "Proposal — not an approved programme",
+    statusNote:
+      "Nothing on this page is a commitment, a contract, a permit or a funding approval. A record moves out of proposal status only when AKOK GROUP confirms it in writing.",
+    entityLabel: "Entity",
+    pointsLabel: "What is stated today",
+    pendingLabel: "Still to be confirmed",
+    pendingNote:
+      "The confirmations above are tracked with the client. This page is updated when a record is approved and the relevant entity authorises publication.",
+    emptyBody:
+      "No initiative has been published yet. The group's activities are presented on the entity pages.",
+    ctaTitle: "Working on something related?",
+    ctaBody:
+      "Institutions, authorities and technical partners can ask about a specific initiative through the group contact channel.",
+  },
+  newsPage: {
+    eyebrow: "Updates",
+    title: "Group and project updates",
+    lead: "This is where AKOK GROUP will publish announcements, project milestones and operational news, in French and English, once the relevant entity approves them.",
+    listTitle: "Published updates",
+    emptyTitle: "No public update has been published yet",
+    emptyBody:
+      "The first release of this site presents the group's structure and activities. No announcement, milestone or operational news has been approved for publication yet, so nothing is listed here rather than filling the page with placeholder posts.",
+    willTitle: "What will be published here",
+    willItems: [
+      "Approved announcements concerning the group or one of its entities.",
+      "Project milestones, published only once their status is confirmed.",
+      "Operational information that affects clients, partners or the foundation's beneficiaries.",
+    ],
+    statusTitle: "How updates are approved",
+    statusBody:
+      "Each entity approves its own content before publication. This site does not publish unverified project claims, and it does not publish information about identifiable beneficiaries.",
+    ctaTitle: "Need current information?",
+    ctaBody:
+      "Until the first update is published, the contact channel is the fastest way to reach the right entity.",
+    projectCta: "See the projects",
   },
   about: {
     eyebrow: "About AKOK GROUP",

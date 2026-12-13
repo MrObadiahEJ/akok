@@ -47,6 +47,16 @@ export const fr: Dictionary = {
       description:
         "Informations sur l'éditeur du site AKOK GROUP, y compris les éléments encore en attente de confirmation.",
     },
+    projects: {
+      title: "Projets et initiatives",
+      description:
+        "Les initiatives qu'AKOK GROUP a décrites publiquement, chacune présentée comme une proposition avec son objectif annoncé et les éléments restant à confirmer.",
+    },
+    news: {
+      title: "Actualités",
+      description:
+        "Annonces du groupe et étapes des projets, publiées ici après validation par l'entité concernée.",
+    },
     notFound: {
       title: "Page introuvable",
       description: "La page demandée n'existe pas.",
@@ -55,6 +65,8 @@ export const fr: Dictionary = {
   nav: {
     home: "Accueil",
     about: "À propos",
+    projects: "Projets",
+    news: "Actualités",
     entities: "Nos entités",
     contact: "Contact",
     immobilier: "Immobilier & Investissement",
@@ -74,6 +86,10 @@ export const fr: Dictionary = {
   actions: {
     discoverEntities: "Découvrir nos entités",
     contactGroup: "Contacter le groupe",
+    viewProjects: "Voir tous les projets",
+    viewUpdates: "Voir les actualités",
+    backToProjects: "Retour aux projets",
+    contactAboutProject: "Échanger sur cette initiative",
     learnMore: "En savoir plus",
     contactEntity: "Contacter cette entité",
     requestQuote: "Demander un devis",
@@ -182,6 +198,47 @@ export const fr: Dictionary = {
       title: "Joindre la bonne équipe",
       body: "Les demandes générales, les projets immobiliers, les services de sécurité et le soutien à la fondation disposent chacun d'un canal dédié.",
     },
+  },
+  projectsPage: {
+    eyebrow: "Projets",
+    title: "Les initiatives décrites à ce jour par le groupe",
+    lead: "Cette page rassemble les initiatives de long terme qu'AKOK GROUP a présentées publiquement. Chacune est une proposition : le client a décrit l'objectif, mais les autorisations, les partenaires, le financement et le calendrier ne sont pas encore confirmés.",
+    listTitle: "Liste des projets",
+    statusLabel: "Proposition — pas un programme approuvé",
+    statusNote:
+      "Rien sur cette page ne constitue un engagement, un contrat, une autorisation ou un financement approuvé. Une fiche ne quitte le statut de proposition que lorsque AKOK GROUP la confirme par écrit.",
+    entityLabel: "Entité",
+    pointsLabel: "Ce qui est affirmé aujourd'hui",
+    pendingLabel: "Restant à confirmer",
+    pendingNote:
+      "Les confirmations ci-dessus sont suivies avec le client. Cette page est mise à jour lorsqu'une fiche est approuvée et que l'entité concernée autorise la publication.",
+    emptyBody:
+      "Aucune initiative n'a encore été publiée. Les activités du groupe sont présentées sur les pages des entités.",
+    ctaTitle: "Vous travaillez sur un sujet proche ?",
+    ctaBody:
+      "Les institutions, les autorités et les partenaires techniques peuvent poser une question sur une initiative précise via le canal de contact du groupe.",
+  },
+  newsPage: {
+    eyebrow: "Actualités",
+    title: "Actualités du groupe et des projets",
+    lead: "AKOK GROUP publiera ici ses annonces, les étapes de ses projets et ses informations opérationnelles, en français et en anglais, après validation par l'entité concernée.",
+    listTitle: "Actualités publiées",
+    emptyTitle: "Aucune actualité publique n'a encore été publiée",
+    emptyBody:
+      "La première version de ce site présente la structure et les activités du groupe. Aucune annonce, étape de projet ou information opérationnelle n'a encore été validée pour publication : cette page reste donc vide plutôt que d'afficher des publications fictives.",
+    willTitle: "Ce qui sera publié ici",
+    willItems: [
+      "Les annonces validées concernant le groupe ou l'une de ses entités.",
+      "Les étapes des projets, publiées uniquement lorsque leur statut est confirmé.",
+      "Les informations opérationnelles utiles aux clients, aux partenaires ou aux bénéficiaires de la fondation.",
+    ],
+    statusTitle: "Comment les actualités sont validées",
+    statusBody:
+      "Chaque entité valide ses propres contenus avant publication. Ce site ne publie aucune affirmation de projet non vérifiée et aucune information permettant d'identifier un bénéficiaire.",
+    ctaTitle: "Besoin d'une information à jour ?",
+    ctaBody:
+      "En attendant la première actualité, le canal de contact est le moyen le plus direct de joindre la bonne entité.",
+    projectCta: "Voir les projets",
   },
   about: {
     eyebrow: "À propos d'AKOK GROUP",
