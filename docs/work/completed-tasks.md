@@ -19,4 +19,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
 - **Completed:** 2026-12-13T22:41:45Z
 - **Files modified:** src/components/ui/Container.tsx, src/components/ui/Button.tsx, src/components/ui/SectionHeading.tsx, src/components/ui/Card.tsx, src/components/ui/Prose.tsx, src/components/brand/Wordmark.tsx, src/components/brand/EntityMark.tsx, tests/unit/ui.test.tsx
-- **Commit:** PENDING
+- **Commit:** `9eee5c2a8bea631f6a81e771476b63a65cb3283e`
