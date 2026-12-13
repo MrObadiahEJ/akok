@@ -33,4 +33,4 @@
 - **Intent:** [INT-0002](../intents/INT-0002-group-identity-experience.md)
 - **Completed:** 2026-12-13T22:46:00Z
 - **Files modified:** src/content/entities.ts, src/content/home.ts, src/components/home/Hero.tsx, EntityGrid.tsx, ApproachList.tsx, UpdatesPreview.tsx, PartnershipPanel.tsx, ContactBand.tsx, src/app/[locale]/page.tsx, tests/unit/home.test.tsx, src/components/home/UpdatesPreview.tsx
-- **Commit:** PENDING
+- **Commit:** `bdb3bac40adb3ef55cb5056ca10dbaeb5dff83ab`
