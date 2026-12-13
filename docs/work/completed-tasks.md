@@ -41,3 +41,10 @@
 - **Completed:** 2026-12-13T22:47:48Z
 - **Files modified:** src/content/entity-pages.ts, src/components/entity/EntityHero.tsx, ServiceList.tsx, PendingNotice.tsx, EntityOverview.tsx, src/app/[locale]/about/page.tsx, src/app/[locale]/immobilier/page.tsx, src/app/[locale]/securite/page.tsx, src/app/[locale]/foundation/page.tsx, tests/unit/entities.test.tsx
 - **Commit:** `7ce8baf2d7ec41b15639c15180423d63b463eb18`
+
+## T-008 (sprint 0)
+- **Description:** Add privacy and legal pages with pending-fact markers
+- **Intent:** [INT-0004](../intents/INT-0004-legal-and-privacy-pages.md)
+- **Completed:** 2026-12-13T22:48:46Z
+- **Files modified:** src/content/legal.ts, src/components/legal/LegalSection.tsx, src/app/[locale]/privacy/page.tsx, src/app/[locale]/legal/page.tsx, tests/unit/legal.test.tsx
+- **Commit:** PENDING
