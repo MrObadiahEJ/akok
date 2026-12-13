@@ -56,7 +56,7 @@ export function Wordmark({
 
   if (href) {
     return (
-      <Link href={href} className={classes} aria-label={label}>
+      <Link href={href} className={classes}>
         {content}
       </Link>
     );

@@ -94,7 +94,7 @@ function Initiatives({ locale }: { locale: Locale }) {
                   <span className="rounded-full border border-brass-500/40 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brass-300">
                     {t.common.proposalLabel}
                   </span>
-                  <span className="text-xs uppercase tracking-[0.18em] text-paper-200/50">
+                  <span className="text-xs uppercase tracking-[0.18em] text-paper-200/65">
                     {copy.label}
                   </span>
                 </div>
@@ -104,7 +104,7 @@ function Initiatives({ locale }: { locale: Locale }) {
                 <p className="mt-4 text-sm leading-relaxed text-paper-200/75">
                   {copy.body}
                 </p>
-                <p className="mt-6 text-xs leading-relaxed text-paper-200/45">
+                <p className="mt-6 text-xs leading-relaxed text-paper-200/65">
                   {t.common.proposalNotice}
                 </p>
                 <Link

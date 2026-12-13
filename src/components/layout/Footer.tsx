@@ -75,7 +75,7 @@ export function Footer({
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper-200/80">
             {t.footer.tagline}
           </p>
-          <p className="mt-5 max-w-sm text-xs leading-relaxed text-paper-200/55">
+          <p className="mt-5 max-w-sm text-xs leading-relaxed text-paper-200/70">
             {t.footer.statusNote}
           </p>
         </div>
@@ -117,7 +117,7 @@ export function Footer({
                 {mailboxes.group}
               </a>
             </li>
-            <li className="text-paper-200/50">{t.common.externalNote}</li>
+            <li className="text-paper-200/65">{t.common.externalNote}</li>
           </ul>
         </div>
       </Container>
@@ -127,7 +127,7 @@ export function Footer({
           <p>
             © {year} AKOK GROUP. {t.footer.rights}
           </p>
-          <p className="text-paper-200/45">{t.footer.statusNote}</p>
+          <p className="text-paper-200/65">{t.footer.statusNote}</p>
         </Container>
       </div>
     </footer>

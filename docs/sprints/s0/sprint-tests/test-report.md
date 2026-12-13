@@ -81,3 +81,23 @@ None. Two failures were found and fixed during the phase rather than shipped:
   client-review item, not a code property.
 - No test asserts that a *novel* invented fact is absent; the denylist lowers
   risk and the approval workflow is the real control (C-004).
+
+## Post-close verification (2026-12-14)
+
+A browser pass on the built export found two accessibility defects that the
+structural suite could not see. Both were fixed in the commit
+`a11y: fix small-text contrast and wordmark accessible name`, after Sprint 0
+closed:
+
+- **Small-text contrast:** `--color-brass-600` measured 3.70:1 on `paper-50`
+  and 3.46:1 on `paper-100` for 12px text. The token is now `#7f602a`
+  (5.6:1 on `paper-50`), and low-opacity `paper-200` text on the dark footer and
+  initiative cards was raised above 4.5:1.
+- **Label/name mismatch:** the wordmark link carried `aria-label="AKOK GROUP"`
+  while displaying an additional "Group" subtitle. The redundant `aria-label`
+  was removed so the accessible name comes from the visible text.
+
+Lighthouse on `/en/`, `/fr/`, `/en/contact/` and `/fr/foundation/` after the
+fix reports **accessibility 100, best practices 100, SEO 100** with no failing
+audits. This closes C-001's contrast/focus concern for the audited pages; a
+manual keyboard pass remains part of the client-review milestone.
