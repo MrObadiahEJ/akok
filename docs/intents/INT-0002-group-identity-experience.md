@@ -2,8 +2,8 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0002
-- **State:** proposed
-- **Work evidence:** none
+- **State:** planned
+- **Work evidence:** [T-005 build plan](../sprints/s0/sprint-plans/build-plan.md#t-005-compose-the-group-homepage), [T-006 build plan](../sprints/s0/sprint-plans/build-plan.md#t-006-add-the-about-and-entity-overview-pages)
 - **Completion evidence:** none
 - **Code evidence:** none
 - **Test evidence:** none
@@ -56,3 +56,4 @@ and for credibility before complexity (section 17).
 
 ## Transition history
 - 2026-12-13: created as `proposed`.
+- 2026-12-13: `proposed` → `planned`; accepted into sprint 0 with the build plan above.

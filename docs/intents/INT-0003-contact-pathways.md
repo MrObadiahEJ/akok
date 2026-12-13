@@ -2,8 +2,8 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0003
-- **State:** proposed
-- **Work evidence:** none
+- **State:** planned
+- **Work evidence:** [T-007 build plan](../sprints/s0/sprint-plans/build-plan.md#t-007-build-the-contact-page-and-validated-form)
 - **Completion evidence:** none
 - **Code evidence:** none
 - **Test evidence:** none
@@ -57,3 +57,4 @@ service.
 
 ## Transition history
 - 2026-12-13: created as `proposed`.
+- 2026-12-13: `proposed` → `planned`; accepted into sprint 0 with the build plan above.

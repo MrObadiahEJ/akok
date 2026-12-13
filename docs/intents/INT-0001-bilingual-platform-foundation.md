@@ -2,8 +2,8 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0001
-- **State:** proposed
-- **Work evidence:** none
+- **State:** planned
+- **Work evidence:** [T-001 build plan](../sprints/s0/sprint-plans/build-plan.md#t-001-scaffold-the-nextjs-application-shell), [T-002 build plan](../sprints/s0/sprint-plans/build-plan.md#t-002-add-the-typed-bilingual-content-layer), [T-003 build plan](../sprints/s0/sprint-plans/build-plan.md#t-003-build-the-design-system-and-brand-primitives), [T-004 build plan](../sprints/s0/sprint-plans/build-plan.md#t-004-assemble-the-global-chrome-and-locale-switcher)
 - **Completion evidence:** none
 - **Code evidence:** none
 - **Test evidence:** none
@@ -58,3 +58,4 @@ third-party runtime services.
 
 ## Transition history
 - 2026-12-13: created as `proposed`.
+- 2026-12-13: `proposed` → `planned`; accepted into sprint 0 with the build plan above.
