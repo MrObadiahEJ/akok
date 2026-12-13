@@ -6,20 +6,28 @@ domain. All commands run from the repository root.
 
 ## 1. Publish the repository
 
-The local repository already has the project history on the `dev` branch and a
-`main` branch for the corpus.
+The local repository has the project history on the `dev` branch. `main` holds
+only the Sprint 0 substrate commit — the site and the Pages workflow live on
+`dev` and reach `main` through the sprint checkpoint.
 
 ```bash
 # Create the empty repository on GitHub first (no README), then:
 git remote add origin git@github.com:<owner>/<repo>.git
-git push -u origin main
 git push -u origin dev
+git push -u origin main
+
+# Open a dev -> main pull request on GitHub and merge it.
+# The Pages workflow only exists on dev until that merge, so no deployment
+# can run before it. After the merge, main holds the site and the workflow.
 ```
+
+From then on, merge `dev` into `main` at each sprint boundary. Never push
+directly to `main` with unreviewed work.
 
 The Sprint Loops profile currently records provider `local-only`
 (`docs/work/remote-profile.md`). Convergence never rewrites an existing
-profile. To let future sprints open `dev → main` checkpoints, edit that file and
-set `provider: github` once `origin` exists, then run:
+profile. To let future sprints open `dev → main` checkpoints automatically, edit
+that file and set `provider: github` once `origin` exists, then run:
 
 ```bash
 bash scripts/check-substrate.sh   # expects substrate-complete
