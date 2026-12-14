@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/lib/metadata";
+
 import { UpdateList } from "@/components/updates/UpdateList";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -15,10 +17,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe = isLocale(locale) ? locale : defaultLocale;
-  return {
-    title: getDictionary(safe).meta.news.title,
-    description: getDictionary(safe).meta.news.description,
-  };
+  const t = getDictionary(safe);
+  return pageMetadata({
+    locale: safe,
+    route: routes.news,
+    title: t.meta.news.title,
+    description: t.meta.news.description,
+  });
 }
 
 export default async function NewsPage({

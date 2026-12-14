@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/lib/metadata";
+
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Prose } from "@/components/ui/Prose";
@@ -14,10 +16,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe = isLocale(locale) ? locale : defaultLocale;
-  return {
-    title: getDictionary(safe).meta.about.title,
-    description: getDictionary(safe).meta.about.description,
-  };
+  const t = getDictionary(safe);
+  return pageMetadata({
+    locale: safe,
+    route: routes.about,
+    title: t.meta.about.title,
+    description: t.meta.about.description,
+  });
 }
 
 export default async function AboutPage({

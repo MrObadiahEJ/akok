@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 
 import { ApproachList } from "@/components/home/ApproachList";
@@ -11,7 +13,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { entities } from "@/content/entities";
 import { featuredInitiatives } from "@/content/home";
-import { entityRoutes } from "@/content/site";
+import { entityRoutes,  routes } from "@/content/site";
 import { defaultLocale, isLocale, localizedPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 
@@ -23,7 +25,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const safe = isLocale(locale) ? locale : defaultLocale;
   const t = getDictionary(safe);
-  return { title: t.meta.home.title, description: t.meta.home.description };
+  return pageMetadata({
+    locale: safe,
+    route: routes.home,
+    title: t.meta.home.title,
+    description: t.meta.home.description,
+  });
 }
 
 function GroupIntro({ locale }: { locale: Locale }) {

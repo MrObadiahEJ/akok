@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { SiteShell } from "@/components/layout/SiteShell";
+import { WebsiteJsonLd } from "@/components/seo/WebsiteJsonLd";
+import { routes } from "@/content/site";
+import { localizedPublicUrl } from "@/lib/site-url";
 import {
   defaultLocale,
   isLocale,
@@ -32,8 +35,9 @@ export async function generateMetadata({
     icons: { icon: withBasePath("/favicon.svg") },
     alternates: {
       languages: {
-        en: withBasePath("/en/"),
-        fr: withBasePath("/fr/"),
+        en: localizedPublicUrl("en", routes.home),
+        fr: localizedPublicUrl("fr", routes.home),
+        "x-default": localizedPublicUrl("en", routes.home),
       },
     },
   };
@@ -53,6 +57,9 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className="h-full">
+      <head>
+        <WebsiteJsonLd />
+      </head>
       <body className="flex min-h-full flex-col">
         <SiteShell locale={locale} labels={dictionary}>
           {children}

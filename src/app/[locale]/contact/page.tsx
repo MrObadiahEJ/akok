@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -16,10 +18,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe = isLocale(locale) ? locale : defaultLocale;
-  return {
-    title: getDictionary(safe).meta.contact.title,
-    description: getDictionary(safe).meta.contact.description,
-  };
+  const t = getDictionary(safe);
+  return pageMetadata({
+    locale: safe,
+    route: routes.contact,
+    title: t.meta.contact.title,
+    description: t.meta.contact.description,
+  });
 }
 
 export default async function ContactPage({

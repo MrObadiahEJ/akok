@@ -83,3 +83,10 @@
 - **Completed:** 2026-12-13T23:49:04Z
 - **Files modified:** src/components/layout/NavLinks.tsx, src/components/layout/Header.tsx, src/components/layout/Footer.tsx, tests/unit/chrome.test.tsx
 - **Commit:** `f4ac5b4cc98821f42dd4c089e36c5a643978e0ee`
+
+## T-018 (sprint 2)
+- **Description:** Generate sitemap, robots, canonical and hreflang metadata
+- **Intent:** [INT-0008](../intents/INT-0008-discoverability.md)
+- **Completed:** 2026-12-14T00:03:48Z
+- **Files modified:** src/lib/site-url.ts, src/lib/metadata.ts, src/content/indexable.ts, src/app/sitemap.ts, src/app/robots.ts, src/components/seo/WebsiteJsonLd.tsx, src/app/[locale]/layout.tsx, src/app/[locale]/*/page.tsx, tests/unit/seo.test.tsx
+- **Commit:** PENDING

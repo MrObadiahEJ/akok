@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+import { routes } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
 import { EntityOverview } from "@/components/entity/EntityOverview";
 import { entities } from "@/content/entities";
 import { entityPages } from "@/content/entity-pages";
@@ -13,10 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe = isLocale(locale) ? locale : defaultLocale;
-  return {
+  return pageMetadata({
+    locale: safe,
+    route: routes.foundation,
     title: getDictionary(safe).meta.foundation.title,
     description: getDictionary(safe).meta.foundation.description,
-  };
+  });
 }
 
 export default async function FoundationPage({

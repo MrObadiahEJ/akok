@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+import { routes } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
 import { LegalSection } from "@/components/legal/LegalSection";
 import { getDictionary } from "@/i18n";
 import { defaultLocale, isLocale } from "@/i18n/config";
@@ -11,10 +14,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe = isLocale(locale) ? locale : defaultLocale;
-  return {
-    title: getDictionary(safe).meta.privacy.title,
-    description: getDictionary(safe).meta.privacy.description,
-  };
+  const t = getDictionary(safe);
+  return pageMetadata({
+    locale: safe,
+    route: routes.privacy,
+    title: t.meta.privacy.title,
+    description: t.meta.privacy.description,
+  });
 }
 
 export default async function PrivacyPage({
