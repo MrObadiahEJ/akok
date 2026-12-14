@@ -24,7 +24,7 @@ export function ContactBand({
       className="bg-paper-50 py-16 sm:py-20"
     >
       <Container>
-        <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 p-7 text-paper-50 sm:p-10 lg:p-12">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-paper-50/10 bg-ink-900 p-7 text-paper-50 sm:p-10 lg:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brass-500/10 blur-3xl"

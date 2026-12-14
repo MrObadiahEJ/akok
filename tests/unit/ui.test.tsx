@@ -37,6 +37,7 @@ describe("design system primitives", () => {
     expect(container.querySelector("img")).toBeNull();
     expect(monogram).not.toBeNull();
     expect(monogram).toHaveAttribute("aria-hidden", "true");
+    expect(monogram?.querySelector("circle")).toBeNull();
     expect(screen.getByRole("link")).toHaveAccessibleName("AKOK GROUP");
   });
 
@@ -63,12 +64,16 @@ describe("design system primitives", () => {
     expect(image).toHaveAttribute("loading", "lazy");
   });
 
-  it("test_entity_mark_does_not_use_the_traced_securite_file", () => {
+  it("test_entity_mark_uses_the_securite_artwork", () => {
     const { container } = render(
-      <EntityMark id="securite" initials="SE" accent="#22303f" label="Sécurité" />,
+      <EntityMark id="securite" initials="SE" accent="#3c5a76" label="Sécurité" />,
     );
+    const image = container.querySelector("img");
 
-    expect(container.querySelector("img")).toBeNull();
-    expect(screen.getByText("SE")).toBeInTheDocument();
+    expect(image).not.toBeNull();
+    expect(image).toHaveAttribute("aria-hidden", "true");
+    expect(image?.getAttribute("src")).toBe("/brand/akok-securite-192.webp");
+    expect(image).toHaveAttribute("width", "192");
+    expect(image).toHaveAttribute("height", "192");
   });
 });

@@ -80,7 +80,7 @@ export default async function ProjectsPage({
 
       <section aria-labelledby="projects-cta-title" className="pb-20">
         <Container>
-          <div className="flex flex-col gap-6 rounded-[var(--radius-card)] bg-ink-900 p-8 text-paper-50 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div className="flex flex-col gap-6 rounded-[var(--radius-card)] border border-paper-50/10 bg-ink-900 p-8 text-paper-50 sm:flex-row sm:items-center sm:justify-between sm:p-10">
             <div>
               <h2
                 id="projects-cta-title"

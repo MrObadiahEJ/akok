@@ -1,10 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import {
   groupPhoneDisplay,
   groupPhoneHref,
@@ -40,6 +41,43 @@ describe("locale switcher", () => {
       "aria-current",
       "true",
     );
+  });
+});
+
+describe("theme switch", () => {
+  beforeEach(() => {
+    document.documentElement.dataset.theme = "light";
+    document.documentElement.style.colorScheme = "";
+    window.localStorage.clear();
+  });
+
+  it("test_theme_switch_toggles_and_persists", async () => {
+    const user = userEvent.setup();
+    render(
+      <ThemeToggle
+        labels={{
+          switchToDark: en.nav.switchToDark,
+          switchToLight: en.nav.switchToLight,
+        }}
+      />,
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: en.nav.switchToDark }),
+    );
+
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(window.localStorage.getItem("akok-theme")).toBe("dark");
+    expect(
+      screen.getByRole("button", { name: en.nav.switchToLight }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(
+      screen.getByRole("button", { name: en.nav.switchToLight }),
+    );
+
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(window.localStorage.getItem("akok-theme")).toBe("light");
   });
 });
 

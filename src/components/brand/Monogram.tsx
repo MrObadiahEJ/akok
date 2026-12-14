@@ -1,9 +1,9 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The group monogram from the interface reference: a fine circular ring around
- * a serif "A". It is drawn in `currentColor`, so the surrounding plate decides
- * whether the mark reads gold on navy or brass on cream.
+ * The group monogram from the interface reference: a serif "A" in the gold
+ * accent with a dark outline, inside the rounded-square plate. There is no
+ * inner circle.
  *
  * The letterform is set in the display serif rather than traced, which keeps
  * the mark crisp at 32–48 px and consistent with the wordmark beside it. It is
@@ -17,21 +17,16 @@ export function Monogram({ className }: { className?: string }) {
       focusable="false"
       className={cn("block", className)}
     >
-      <circle
-        cx="24"
-        cy="24"
-        r="20.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.1"
-        opacity="0.55"
-      />
       <text
         x="24"
-        y="34"
+        y="35"
         textAnchor="middle"
         fill="currentColor"
-        fontSize="27"
+        stroke="var(--color-ink-950)"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        fontSize="31"
         fontWeight="500"
         style={{ fontFamily: "var(--font-display)" }}
       >

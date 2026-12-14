@@ -8,9 +8,8 @@ import type { EntityId } from "@/content/site";
  * derivatives because the foundation trace alone is 2.4 MB of paths and the
  * audience is mobile-first.
  *
- * `securite` is deliberately absent: the supplied trace loses the badge ring and
- * the arched lettering is illegible, so that entity keeps its typographic mark
- * until a vector master arrives (docs/BRAND_ASSETS.md).
+ * All three entity marks now ship, including AKOK Sécurité: the client asked
+ * for its supplied badge to be used in the interface.
  */
 export type BrandArtwork = {
   src: string;
@@ -34,6 +33,12 @@ export const entityArtwork: Partial<Record<EntityId, BrandArtwork>> = {
     src: "/brand/akok-immobilier-192.webp",
     width: 192,
     height: 182,
+    displaySize: 48,
+  },
+  securite: {
+    src: "/brand/akok-securite-192.webp",
+    width: 192,
+    height: 192,
     displaySize: 48,
   },
   foundation: {

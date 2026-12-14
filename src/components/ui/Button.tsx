@@ -9,12 +9,13 @@ const base =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-200";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink-900 text-paper-50 hover:bg-ink-800",
+  primary:
+    "bg-ink-900 text-paper-50 hover:bg-ink-800 dark:bg-brass-500 dark:text-ink-950 dark:hover:bg-brass-400",
   secondary:
-    "border border-ink-900/20 bg-transparent text-ink-900 hover:border-ink-900/45 hover:bg-paper-100",
+    "border border-ink-900/20 bg-transparent text-ink-900 hover:border-ink-900/45 hover:bg-paper-100 dark:border-paper-50/25 dark:text-paper-50 dark:hover:border-paper-50/50 dark:hover:bg-paper-50/10",
   brass: "bg-brass-500 text-ink-950 hover:bg-brass-400",
   quiet:
-    "text-ink-900 underline decoration-brass-500 decoration-2 underline-offset-4 hover:text-brass-700",
+    "text-ink-900 underline decoration-brass-500 decoration-2 underline-offset-4 hover:text-brass-700 dark:text-paper-50 dark:hover:text-brass-300",
   outlineLight:
     "border border-paper-50/30 text-paper-50 hover:border-paper-50/60 hover:bg-paper-50/10",
   outlineBrass:

@@ -114,7 +114,7 @@ function Initiatives({ locale }: { locale: Locale }) {
             return (
               <article
                 key={initiative.key}
-                className="flex flex-col rounded-[1.5rem] bg-ink-900 p-7 text-paper-50 sm:p-8"
+                className="flex flex-col rounded-[1.5rem] border border-paper-50/10 bg-ink-900 p-7 text-paper-50 sm:p-8"
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-full border border-brass-500/40 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brass-300">
