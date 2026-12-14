@@ -1,1 +1,106 @@
 # Completed Tasks Log (Append-Only)
+
+## T-001 (sprint 0)
+- **Description:** Scaffold the Next.js 16 static-export application shell and Vitest harness
+- **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
+- **Completed:** 2026-12-13T22:39:32Z
+- **Files modified:** package.json, package-lock.json, next.config.ts, tsconfig.json, postcss.config.mjs, .gitignore, .env.example, public/index.html, public/favicon.svg, src/app/globals.css, src/app/[locale]/layout.tsx, src/app/[locale]/page.tsx, vitest.config.mts, tests/setup.ts, tests/unit/config.test.ts
+- **Commit:** `26dea663ea7dc8e5813c862a42cce0bbeb52d121`
+
+## T-002 (sprint 0)
+- **Description:** Add the typed FR/EN content and dictionary layer
+- **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
+- **Completed:** 2026-12-13T22:41:42Z
+- **Files modified:** src/i18n/config.ts, src/i18n/index.ts, src/i18n/types.ts, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, src/lib/cn.ts, tests/unit/i18n.test.ts
+- **Commit:** `8866a2c7e72c0d1fdc491ef6d4ce8a2b8abf1c52`
+
+## T-003 (sprint 0)
+- **Description:** Build design tokens and brand/UI primitives
+- **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
+- **Completed:** 2026-12-13T22:41:45Z
+- **Files modified:** src/components/ui/Container.tsx, src/components/ui/Button.tsx, src/components/ui/SectionHeading.tsx, src/components/ui/Card.tsx, src/components/ui/Prose.tsx, src/components/brand/Wordmark.tsx, src/components/brand/EntityMark.tsx, tests/unit/ui.test.tsx
+- **Commit:** `9eee5c2a8bea631f6a81e771476b63a65cb3283e`
+
+## T-004 (sprint 0)
+- **Description:** Assemble global chrome and the locale switcher
+- **Intent:** [INT-0001](../intents/INT-0001-bilingual-platform-foundation.md)
+- **Completed:** 2026-12-13T22:44:22Z
+- **Files modified:** src/content/site.ts, src/components/layout/SkipLink.tsx, LocaleSwitcher.tsx, NavLinks.tsx, MobileMenu.tsx, Header.tsx, Footer.tsx, SiteShell.tsx, src/app/[locale]/layout.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/chrome.test.tsx
+- **Commit:** `f25d04c87e9eede30affb0fa00d1a650780b3ac4`
+
+## T-005 (sprint 0)
+- **Description:** Compose the group homepage sections
+- **Intent:** [INT-0002](../intents/INT-0002-group-identity-experience.md)
+- **Completed:** 2026-12-13T22:46:00Z
+- **Files modified:** src/content/entities.ts, src/content/home.ts, src/components/home/Hero.tsx, EntityGrid.tsx, ApproachList.tsx, UpdatesPreview.tsx, PartnershipPanel.tsx, ContactBand.tsx, src/app/[locale]/page.tsx, tests/unit/home.test.tsx, src/components/home/UpdatesPreview.tsx
+- **Commit:** `bdb3bac40adb3ef55cb5056ca10dbaeb5dff83ab`
+
+## T-006 (sprint 0)
+- **Description:** Add the about page and three entity overview pages
+- **Intent:** [INT-0002](../intents/INT-0002-group-identity-experience.md)
+- **Completed:** 2026-12-13T22:47:48Z
+- **Files modified:** src/content/entity-pages.ts, src/components/entity/EntityHero.tsx, ServiceList.tsx, PendingNotice.tsx, EntityOverview.tsx, src/app/[locale]/about/page.tsx, src/app/[locale]/immobilier/page.tsx, src/app/[locale]/securite/page.tsx, src/app/[locale]/foundation/page.tsx, tests/unit/entities.test.tsx
+- **Commit:** `7ce8baf2d7ec41b15639c15180423d63b463eb18`
+
+## T-008 (sprint 0)
+- **Description:** Add privacy and legal pages with pending-fact markers
+- **Intent:** [INT-0004](../intents/INT-0004-legal-and-privacy-pages.md)
+- **Completed:** 2026-12-13T22:48:46Z
+- **Files modified:** src/content/legal.ts, src/components/legal/LegalSection.tsx, src/app/[locale]/privacy/page.tsx, src/app/[locale]/legal/page.tsx, tests/unit/legal.test.tsx
+- **Commit:** `d0a93f17352b3df01b3ba08b8e78ea21180b4677`
+
+## T-007 (sprint 0)
+- **Description:** Build the contact page, six enquiry categories and validated form
+- **Intent:** [INT-0003](../intents/INT-0003-contact-pathways.md)
+- **Completed:** 2026-12-13T22:50:55Z
+- **Files modified:** src/content/contact.ts, src/lib/contact.ts, src/components/forms/ContactForm.tsx, FieldError.tsx, src/app/[locale]/contact/page.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/contact-form.test.tsx
+- **Commit:** `fba9f963e4a4b10573edada09a916fd96329f40c`
+
+## T-009 (sprint 0)
+- **Description:** Add the GitHub Pages workflow, export checks and project documentation
+- **Intent:** [INT-0005](../intents/INT-0005-github-pages-delivery.md)
+- **Completed:** 2026-12-13T23:01:17Z
+- **Files modified:** .github/workflows/deploy-pages.yml, public/.nojekyll, scripts/postbuild.mjs, scripts/check-export.mjs, scripts/serve-export.mjs, tests/e2e/static-export.test.ts, tests/integration/app-shell.test.tsx, README.md, docs/DEPLOYMENT.md, docs/PROJECT_VISION.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md, package.json, src/app/[locale]/layout.tsx
+- **Commit:** `9cd6347c07479ffd39587f50b30f2dc7e1d6b3f2`
+
+## T-015 (sprint 2)
+- **Description:** Build the project portfolio page derived from entity initiatives
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
+- **Completed:** 2026-12-13T23:48:36Z
+- **Files modified:** src/content/projects.ts, src/components/project/ProjectCard.tsx, src/app/[locale]/projects/page.tsx, src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, tests/unit/projects.test.tsx
+- **Commit:** `9a9a5e92f4f2740bf941313b049a3862777e5484`
+
+## T-016 (sprint 2)
+- **Description:** Build the updates page with an honest empty state
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
+- **Completed:** 2026-12-13T23:48:53Z
+- **Files modified:** src/content/updates.ts, src/components/updates/UpdateList.tsx, src/app/[locale]/news/page.tsx, src/components/home/UpdatesPreview.tsx, src/app/[locale]/page.tsx, tests/unit/updates.test.tsx
+- **Commit:** `73d101276c2fffae5b499f9631f1b37256ef54ea`
+
+## T-017 (sprint 2)
+- **Description:** Wire projects and updates through header, mobile menu and footer
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md)
+- **Completed:** 2026-12-13T23:49:04Z
+- **Files modified:** src/components/layout/NavLinks.tsx, src/components/layout/Header.tsx, src/components/layout/Footer.tsx, tests/unit/chrome.test.tsx
+- **Commit:** `f4ac5b4cc98821f42dd4c089e36c5a643978e0ee`
+
+## T-018 (sprint 2)
+- **Description:** Generate sitemap, robots, canonical and hreflang metadata
+- **Intent:** [INT-0008](../intents/INT-0008-discoverability.md)
+- **Completed:** 2026-12-14T00:03:48Z
+- **Files modified:** src/lib/site-url.ts, src/lib/metadata.ts, src/content/indexable.ts, src/app/sitemap.ts, src/app/robots.ts, src/components/seo/WebsiteJsonLd.tsx, src/app/[locale]/layout.tsx, src/app/[locale]/*/page.tsx, tests/unit/seo.test.tsx
+- **Commit:** `70e9a12f24662e70303b7769e75525b8505c4499`
+
+## T-019 (sprint 2)
+- **Description:** Isolate the base-path export suite and add the approved-claims registry
+- **Intent:** [INT-0008](../intents/INT-0008-discoverability.md)
+- **Completed:** 2026-12-14T00:03:59Z
+- **Files modified:** tests/e2e/export-lock.ts, tests/e2e/base-path-export.test.ts, tests/e2e/static-export.test.ts, tests/unit/export-lock.test.ts, src/content/approved-claims.ts, tests/unit/content-guard.test.ts
+- **Commit:** `3f7be4d1306f09ee928215feb2bc64f3665c9ee2`
+
+## T-020 (sprint 2)
+- **Description:** Document the new routes and metadata, and verify the export
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md), [INT-0008](../intents/INT-0008-discoverability.md)
+- **Completed:** 2026-12-14T00:13:23Z
+- **Files modified:** docs/BOOK_OF_INTENT.md, docs/DEPLOYMENT.md, README.md, .env.example, scripts/check-export.mjs, scripts/postbuild.mjs, tests/unit/deployment.test.ts, tests/unit/contact-form.test.tsx, tests/unit/export-lock.test.ts
+- **Commit:** `e0b63419ee98a27ea42b1999624a1a5db200f4ac`
