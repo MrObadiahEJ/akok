@@ -160,3 +160,10 @@
 - **Completed:** 2026-12-14T01:33:10Z
 - **Files modified:** src/components/home/EntityGrid.tsx, tests/unit/home.test.tsx
 - **Commit:** `f9e54f60fa5fc1d14de5764d97c724735d6f9600`
+
+## T-029 (sprint 3)
+- **Description:** Record the design direction, re-measure the browser review and verify
+- **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
+- **Completed:** 2026-12-14T01:33:11Z
+- **Files modified:** docs/DESIGN_DIRECTION.md, docs/QUALITY_REVIEW.md, docs/SUMMARY.md, README.md, tests/unit/deployment.test.ts
+- **Commit:** PENDING

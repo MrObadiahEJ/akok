@@ -78,7 +78,27 @@ desktop widths. The grid is now 3 / 2 / 2 / 2 / 3 and the link uses
 These belong to the client-review milestone (M5) or to a dedicated assistive
 technology pass, not to this record.
 
-## 6. Reproducing
+## 6. Sprint 4 re-measurement (after the institutional refresh)
+
+**Date:** 2026-12-14 · **Build:** sprint 4 working tree · same tooling.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Lighthouse accessibility, `/en/` | 100 | 100 |
+| Lighthouse accessibility, `/en/contact/` | — | 100 |
+| Horizontal overflow at 1215 px | 0 | 0 |
+| Utility bar at 1215 px | absent | visible, `hidden lg:block` |
+| Utility bar at 390 px | — | hidden (number in mobile menu) |
+| Focus ring, skip link | `2px solid rgb(127, 96, 42)` | unchanged |
+| Phone link | — | `tel:+237696220316` at 12 px in the bar, 24 px card on contact |
+| WhatsApp link | — | `https://wa.me/237696220316`, `rel="noreferrer noopener"` |
+
+One regression was introduced and fixed during the pass: the entity index
+numerals used `ink-400` on paper (≈3.1:1) and an `aria-label` on the card link
+duplicated the visible text, dropping the score to 96. The numerals moved to
+`ink-500` and the redundant label was removed; both routes returned to 100.
+
+## 7. Reproducing
 
 ```bash
 npm run build
