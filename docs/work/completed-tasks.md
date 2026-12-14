@@ -181,3 +181,10 @@
 - **Completed:** 2026-12-14T02:16:11Z
 - **Files modified:** src/components/brand/ArtworkMark.tsx, Wordmark.tsx, EntityMark.tsx, src/components/home/EntityGrid.tsx, src/components/entity/EntityHero.tsx, tests/unit/ui.test.tsx
 - **Commit:** `74f5d71549393605782681ebbce5a6f4be2f7cd7`
+
+## T-032 (sprint 4)
+- **Description:** Add the reveal system and the hero entrance
+- **Intent:** [INT-0014](../intents/INT-0014-motion.md)
+- **Completed:** 2026-12-14T02:16:29Z
+- **Files modified:** src/components/motion/Reveal.tsx, src/app/globals.css, src/components/home/Hero.tsx, src/components/home/ApproachList.tsx, src/app/[locale]/projects/page.tsx, tests/unit/motion.test.tsx
+- **Commit:** PENDING

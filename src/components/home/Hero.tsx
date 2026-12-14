@@ -23,18 +23,30 @@ export function Hero({
 
       <Container className="relative py-20 sm:py-28 lg:py-32">
         <div className="max-w-4xl">
-          <p className="eyebrow flex items-center gap-3 text-brass-300">
+          <p
+            className="eyebrow hero-rise flex items-center gap-3 text-brass-300"
+            style={{ "--hero-delay": "0ms" } as React.CSSProperties}
+          >
             <span aria-hidden="true" className="h-px w-10 shrink-0 bg-brass-400/70" />
             {copy.eyebrow}
           </p>
-          <h1 className="mt-6 max-w-3xl font-display text-4xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1
+            className="hero-rise mt-6 max-w-3xl font-display text-4xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl"
+            style={{ "--hero-delay": "70ms" } as React.CSSProperties}
+          >
             {copy.title}
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper-200/90">
+          <p
+            className="hero-rise mt-8 max-w-2xl text-lg leading-relaxed text-paper-200/90"
+            style={{ "--hero-delay": "140ms" } as React.CSSProperties}
+          >
             {copy.lead}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div
+            className="hero-rise mt-10 flex flex-wrap items-center gap-3"
+            style={{ "--hero-delay": "210ms" } as React.CSSProperties}
+          >
             <Button href={localizedPath(locale, `${routes.home}#entities`)} variant="brass">
               {copy.primaryCta}
             </Button>
@@ -47,7 +59,10 @@ export function Hero({
             </Button>
           </div>
 
-          <p className="mt-10 max-w-xl border-l-2 border-brass-500/60 pl-4 text-sm leading-relaxed text-paper-200/60">
+          <p
+            className="hero-rise mt-10 max-w-xl border-l-2 border-brass-500/60 pl-4 text-sm leading-relaxed text-paper-200/60"
+            style={{ "--hero-delay": "280ms" } as React.CSSProperties}
+          >
             {copy.statusNote}
           </p>
         </div>

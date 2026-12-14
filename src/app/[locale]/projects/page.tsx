@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { pageMetadata } from "@/lib/metadata";
 
+import { Reveal } from "@/components/motion/Reveal";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -60,10 +61,10 @@ export default async function ProjectsPage({
           </h2>
           {projects.length > 0 ? (
             <ul className="grid gap-8">
-              {projects.map((project) => (
-                <li key={project.id}>
+              {projects.map((project, index) => (
+                <Reveal as="li" key={project.id} delay={index * 70}>
                   <ProjectCard project={project} locale={safe} copy={copy} />
-                </li>
+                </Reveal>
               ))}
             </ul>
           ) : (
