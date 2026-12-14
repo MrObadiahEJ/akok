@@ -167,3 +167,10 @@
 - **Completed:** 2026-12-14T01:33:11Z
 - **Files modified:** docs/DESIGN_DIRECTION.md, docs/QUALITY_REVIEW.md, docs/SUMMARY.md, README.md, tests/unit/deployment.test.ts
 - **Commit:** `cdd5dfed3c3870cf1199674ab3d522c664e3e93e`
+
+## T-030 (sprint 4)
+- **Description:** Build the brand derivative pipeline and shipped assets
+- **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md)
+- **Completed:** 2026-12-14T02:16:11Z
+- **Files modified:** public/brand/*, scripts/build-brand-assets.sh, src/content/brand.ts, scripts/check-export.mjs, tests/unit/brand-assets.test.ts
+- **Commit:** PENDING
