@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { EntityMark } from "@/components/brand/EntityMark";
+import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { entities } from "@/content/entities";
@@ -35,7 +36,7 @@ export function EntityGrid({
           {entityIds.map((id, index) => {
             const entity = entities[id];
             return (
-              <li key={id} className="h-full">
+              <Reveal as="li" key={id} delay={index * 70} className="h-full">
                 <Link
                   href={localizedPath(locale, entityRoutes[id])}
                   className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-ink-900/10 bg-paper-50 p-7 pt-8 transition duration-200 hover:-translate-y-1 hover:border-ink-900/25 hover:shadow-[var(--shadow-lift)]"
@@ -53,6 +54,7 @@ export function EntityGrid({
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <EntityMark
+                    id={id}
                     initials={entity.initials}
                     accent={entity.accent}
                     label={entity.name[locale]}
@@ -71,7 +73,7 @@ export function EntityGrid({
                     <span aria-hidden="true">→</span>
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             );
           })}
         </ul>

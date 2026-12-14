@@ -175,7 +175,9 @@ for (const file of files) {
 }
 
 const referenceImages = walk(out).filter((file) =>
-  /(^|[\\/])logo[\\/].*\.(jpe?g|png)$/i.test(path.relative(out, file)),
+  /(^|[\\/])logo[\\/].*\.(jpe?g|png|svg|webp)$/i.test(
+    path.relative(out, file),
+  ),
 );
 if (referenceImages.length > 0) {
   problems.push(
@@ -184,6 +186,18 @@ if (referenceImages.length > 0) {
       .join(", ")}`,
   );
 }
+
+const brandAssets = [
+  "brand/akok-group-mark-128.webp",
+  "brand/akok-immobilier-192.webp",
+  "brand/akok-fondation-192.webp",
+];
+for (const asset of brandAssets) {
+  if (!existsSync(path.join(out, asset))) {
+    problems.push(`missing shipped brand derivative ${asset}`);
+  }
+}
+notes.push(`brand: ${brandAssets.length} derivatives`);
 
 if (problems.length > 0) {
   console.error(`check-export: ${problems.length} problem(s)`);

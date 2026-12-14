@@ -59,6 +59,7 @@ src/
     home/                # homepage sections
     layout/              # header, mobile menu, locale switcher, footer
     legal/               # shared legal document layout
+    motion/              # one-time reveal wrapper
     project/             # project portfolio cards
     seo/                 # structured data
     updates/             # updates list and empty state
@@ -111,8 +112,11 @@ domains and the optional contact endpoint.
 `npm run check:live` fetches the published site and asserts every route,
 locale, canonical, sitemap entry and the robots rules — a green build is not
 evidence that the site serves. The browser and accessibility measurements are
-recorded in [`docs/QUALITY_REVIEW.md`](docs/QUALITY_REVIEW.md), and the visual
-direction in [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md).
+recorded in [`docs/QUALITY_REVIEW.md`](docs/QUALITY_REVIEW.md), the visual
+direction in [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md) and the
+feature-by-feature status in [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md).
+Brand derivatives and the artwork pipeline are documented in
+[`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md).
 
 `SITE_URL` (origin only) turns relative canonical URLs and sitemap entries into
 absolute ones; unset, the build emits relative values rather than guessing a

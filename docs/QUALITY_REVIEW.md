@@ -98,7 +98,24 @@ numerals used `ink-400` on paper (≈3.1:1) and an `aria-label` on the card link
 duplicated the visible text, dropping the score to 96. The numerals moved to
 `ink-500` and the redundant label was removed; both routes returned to 100.
 
-## 7. Reproducing
+## 7. Sprint 5 re-measurement (artwork and motion)
+
+**Date:** 2026-12-14 · same tooling.
+
+| Check | Result |
+| --- | --- |
+| Header emblem | `/brand/akok-group-mark-128.webp`, intrinsic 128 × 106, `aria-hidden`, no lazy (priority) |
+| Entity marks | immobilier and foundation render 192 px WebP; sécurité keeps its typographic mark |
+| Intrinsic dimensions | every mark carries `width`/`height`; no layout shift observed |
+| Reveal behaviour | 4 sections start `pending`, become `visible` on scroll, never re-animate |
+| Horizontal overflow | 0 at 1215 px on `/en/` and `/fr/foundation/` |
+| Lighthouse `/en/` | 100 / 100 / 100 |
+| Brand payload | 27 kB total for three derivatives (was 2.6 MB for the raw traces) |
+
+Reduced-motion behaviour is asserted in `tests/unit/motion.test.tsx` (CSS media
+query plus the component's `matchMedia` branch), not emulated in the browser.
+
+## 8. Reproducing
 
 ```bash
 npm run build

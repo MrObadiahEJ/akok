@@ -43,6 +43,7 @@ export function EntityHero({
 
         <div className="mt-8 flex flex-wrap items-start gap-5">
           <EntityMark
+            id={entity.id}
             initials={entity.initials}
             accent={entity.accent}
             label={entity.name[locale]}

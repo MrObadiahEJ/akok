@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Dictionary } from "@/i18n/types";
@@ -20,7 +21,10 @@ export function ApproachList({
           lead={copy.lead}
         />
 
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2">
+        <Reveal
+          as="ol"
+          className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2"
+        >
           {copy.items.map((item, index) => (
             <li key={item.title} className="bg-paper-50 p-7 sm:p-8">
               <span className="text-xs font-semibold tracking-[0.2em] text-brass-600">
@@ -34,7 +38,7 @@ export function ApproachList({
               </p>
             </li>
           ))}
-        </ol>
+        </Reveal>
       </Container>
     </section>
   );
