@@ -13,9 +13,11 @@ import type { Dictionary } from "@/i18n/types";
 export function Header({
   locale,
   labels,
+  contactLabels,
 }: {
   locale: Locale;
   labels: Dictionary["nav"];
+  contactLabels: { phone: string; whatsapp: string };
 }) {
   const pathname = usePathname() ?? localizedPath(locale, "/");
   const items = primaryNavItems(locale, labels);
@@ -35,7 +37,12 @@ export function Header({
             pathname={pathname}
             labels={labels}
           />
-          <MobileMenu locale={locale} pathname={pathname} labels={labels} />
+          <MobileMenu
+            locale={locale}
+            pathname={pathname}
+            labels={labels}
+            contactLabels={contactLabels}
+          />
         </div>
       </Container>
     </header>

@@ -146,3 +146,10 @@
 - **Completed:** 2026-12-14T01:32:55Z
 - **Files modified:** src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, docs/BOOK_OF_INTENT.md
 - **Commit:** `c72a515a8a2bed770c72715f2b9e813368bdab2b`
+
+## T-027 (sprint 3)
+- **Description:** Add the institutional utility bar and section rules
+- **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
+- **Completed:** 2026-12-14T01:32:56Z
+- **Files modified:** src/components/layout/UtilityBar.tsx, src/components/layout/SiteShell.tsx, src/components/layout/Header.tsx, src/components/ui/SectionHeading.tsx, src/components/home/Hero.tsx, tests/unit/chrome.test.tsx
+- **Commit:** PENDING
