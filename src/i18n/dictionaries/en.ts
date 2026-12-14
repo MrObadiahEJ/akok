@@ -84,6 +84,7 @@ export const en = {
   actions: {
     discoverEntities: "Discover our entities",
     contactGroup: "Contact the group",
+    whatsapp: "Message on WhatsApp",
     viewProjects: "See all projects",
     viewUpdates: "See updates",
     backToProjects: "Back to projects",
@@ -253,6 +254,7 @@ export const en = {
       "AKOK Sécurité provides security and guarding services.",
       "The Love and Justice Foundation supports incarcerated people through legal, medical, psychological and material assistance.",
       "The group's stated positioning is responsible operations, practical solutions and sustainable development.",
+      "A public WhatsApp and telephone number is published on the contact page and in the footer.",
     ],
     valuesTitle: "Vision and values",
     valuesLead:
@@ -262,7 +264,7 @@ export const en = {
       "Official legal name, legal form and registration details",
       "Registered headquarters and postal address",
       "Date of establishment, directors and authorised representatives",
-      "Official telephone numbers, email addresses and social accounts",
+      "Official email addresses and social account links",
       "Legal relationship between the parent organisation and each entity",
     ],
     disclaimer:
@@ -322,9 +324,12 @@ export const en = {
     privacyLink: "privacy notice",
     provisionalNotice:
       "The published addresses are provisional. Confirm the official entity mailboxes with AKOK GROUP before launch.",
+    phoneLabel: "WhatsApp / Phone",
+    phoneBody:
+      "Reach the group directly on this number. For a written enquiry, the form routes your message to the right entity.",
     asideTitle: "Direct contacts",
     asideBody:
-      "Prefer email? Each entity has a provisional address that will be replaced by the official mailbox once confirmed.",
+      "Each entity also has a provisional address, which will be replaced by the official mailbox once confirmed.",
     responseNote:
       "Enquiries are answered by the relevant entity. Response times depend on the entity's current capacity.",
     submitLabel: "Send the message",

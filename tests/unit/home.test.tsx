@@ -82,3 +82,31 @@ describe.each(["en", "fr"] as const)("homepage (%s)", (locale) => {
     expect(screen.getByText(t.home.projects.prison.title)).toBeInTheDocument();
   });
 });
+
+describe("entity portfolio design", () => {
+  it.each(["en", "fr"] as const)(
+    "test_entity_cards_are_numbered (%s)",
+    async (locale) => {
+      const { container } = await renderHome(locale);
+      const numerals = [...container.querySelectorAll("[data-entity-index]")];
+
+      expect(numerals.map((node) => node.textContent)).toEqual(["01", "02", "03"]);
+      for (const numeral of numerals) {
+        expect(numeral).toHaveAttribute("aria-hidden", "true");
+      }
+    },
+  );
+
+  it("test_each_card_link_names_its_entity", async () => {
+    const t = getDictionary("en");
+    await renderHome("en");
+    const section = document.getElementById("entities") as HTMLElement;
+    const links = within(section).getAllByRole("link");
+
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      expect(link).toHaveAccessibleName(/AKOK|Love and Justice/);
+    }
+    expect(section).toHaveAccessibleName(t.home.entities.title);
+  });
+});

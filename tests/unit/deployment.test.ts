@@ -140,3 +140,23 @@ describe("real delivery documentation", () => {
     expect(deploymentDoc).toContain("mrobadiahej.github.io");
   });
 });
+
+describe("design direction record", () => {
+  const design = readFileSync(path.join(root, "docs", "DESIGN_DIRECTION.md"), "utf8");
+
+  it("test_design_direction_names_the_four_priority_references", () => {
+    for (const name of ["Tata Group", "Emaar", "Securitas", "Televerde"]) {
+      expect(design).toContain(name);
+    }
+  });
+
+  it("test_design_direction_states_the_type_scale_and_exclusions", () => {
+    expect(design).toContain("Type scale");
+    expect(design).toContain("deliberately not adopted");
+    expect(design).toContain("Photography");
+  });
+
+  it("test_design_direction_records_the_confirmed_phone", () => {
+    expect(design).toContain("+237 696 220 316");
+  });
+});

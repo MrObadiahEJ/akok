@@ -35,3 +35,27 @@ export const mailboxes: Record<EntityId | "group", string> = {
 };
 
 export const groupName = "AKOK GROUP";
+
+/**
+ * The group's confirmed public contact number, supplied by the client on
+ * 2026-12-14. One source for every surface: the readable form, the `tel:`
+ * target and the WhatsApp deep link are derived from it, so they cannot drift.
+ *
+ * Publishing a number is irreversible once indexed: this is the number the
+ * group is prepared to answer.
+ */
+export const groupPhone = {
+  dial: "+237696220316",
+  whatsapp: "237696220316",
+} as const;
+
+/** `+237696220316` → `+237 696 220 316`; leaves anything unexpected alone. */
+export function formatPhone(dial: string): string {
+  const match = dial.match(/^\+(\d{3})(\d{3})(\d{3})(\d{3})$/);
+  if (!match) return dial;
+  return `+${match[1]} ${match[2]} ${match[3]} ${match[4]}`;
+}
+
+export const groupPhoneDisplay = formatPhone(groupPhone.dial);
+export const groupPhoneHref = `tel:${groupPhone.dial}`;
+export const groupWhatsAppHref = `https://wa.me/${groupPhone.whatsapp}`;

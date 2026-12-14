@@ -23,7 +23,10 @@ export function Hero({
 
       <Container className="relative py-20 sm:py-28 lg:py-32">
         <div className="max-w-4xl">
-          <p className="eyebrow text-brass-300">{copy.eyebrow}</p>
+          <p className="eyebrow flex items-center gap-3 text-brass-300">
+            <span aria-hidden="true" className="h-px w-10 shrink-0 bg-brass-400/70" />
+            {copy.eyebrow}
+          </p>
           <h1 className="mt-6 max-w-3xl font-display text-4xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
             {copy.title}
           </h1>

@@ -5,7 +5,12 @@ import { describe, expect, it, vi } from "vitest";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { mailboxes } from "@/content/site";
+import {
+  groupPhoneDisplay,
+  groupPhoneHref,
+  groupWhatsAppHref,
+  mailboxes,
+} from "@/content/site";
 import { en } from "@/i18n/dictionaries/en";
 
 vi.mock("next/navigation", () => ({
@@ -40,7 +45,14 @@ describe("locale switcher", () => {
 
 describe("mobile menu", () => {
   it("test_mobile_menu_toggle_reflects_state", () => {
-    render(<MobileMenu locale="en" pathname="/en/" labels={en.nav} />);
+    render(
+      <MobileMenu
+        locale="en"
+        pathname="/en/"
+        labels={en.nav}
+        contactLabels={{ phone: en.contact.phoneLabel, whatsapp: en.actions.whatsapp }}
+      />,
+    );
 
     const toggle = screen.getByRole("button", { name: "Open menu" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -52,7 +64,14 @@ describe("mobile menu", () => {
 
   it("test_mobile_menu_closes_on_escape", async () => {
     const user = userEvent.setup();
-    render(<MobileMenu locale="en" pathname="/en/" labels={en.nav} />);
+    render(
+      <MobileMenu
+        locale="en"
+        pathname="/en/"
+        labels={en.nav}
+        contactLabels={{ phone: en.contact.phoneLabel, whatsapp: en.actions.whatsapp }}
+      />,
+    );
 
     const toggle = screen.getByRole("button", { name: "Open menu" });
     await user.click(toggle);
@@ -113,7 +132,14 @@ describe("navigation coverage for the new routes", () => {
 
   it("test_mobile_menu_lists_every_route_including_new_pages", async () => {
     const user = userEvent.setup();
-    render(<MobileMenu locale="fr" pathname="/fr/" labels={en.nav} />);
+    render(
+      <MobileMenu
+        locale="fr"
+        pathname="/fr/"
+        labels={en.nav}
+        contactLabels={{ phone: en.contact.phoneLabel, whatsapp: en.actions.whatsapp }}
+      />,
+    );
 
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     const nav = screen.getByRole("navigation", { name: "Main menu" });
@@ -132,7 +158,17 @@ describe("navigation coverage for the new routes", () => {
     const hrefs = within(nav)
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
-    expect(hrefs).toEqual(expected);
+    expect(hrefs.filter((href) => href?.startsWith("/fr"))).toEqual(expected);
+
+    // The panel also carries the confirmed group channel.
+    expect(within(nav).getByRole("link", { name: groupPhoneDisplay })).toHaveAttribute(
+      "href",
+      groupPhoneHref,
+    );
+    expect(within(nav).getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
+      "href",
+      groupWhatsAppHref,
+    );
   });
 
   it("test_footer_lists_projects_and_updates", () => {
@@ -190,3 +226,36 @@ describe("footer layout contract", () => {
     expect(mail.getAttribute("href")).toBe(`mailto:${mailboxes.group}`);
   });
 });
+
+describe("utility bar", () => {
+  it("test_utility_bar_shows_the_number_and_hides_below_lg", () => {
+    const { container } = renderShellForUtility();
+    const bar = container.querySelector("[data-utility-bar]") as HTMLElement;
+
+    expect(bar).not.toBeNull();
+    expect(bar.className).toContain("hidden");
+    expect(bar.className).toContain("lg:block");
+    expect(within(bar).getByRole("link", { name: groupPhoneDisplay })).toHaveAttribute(
+      "href",
+      groupPhoneHref,
+    );
+  });
+
+  it("test_skip_link_precedes_the_utility_bar", () => {
+    const { container } = renderShellForUtility();
+    const skip = screen.getByRole("link", { name: "Skip to content" });
+    const bar = container.querySelector("[data-utility-bar]") as Node;
+
+    expect(
+      skip.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+});
+
+function renderShellForUtility() {
+  return render(
+    <SiteShell locale="en" labels={en}>
+      <p>Content</p>
+    </SiteShell>,
+  );
+}

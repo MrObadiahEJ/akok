@@ -174,7 +174,8 @@ a provisional-notice banner.
 | M3 — Engagement | contact form, privacy and legal pages | delivered in Sprint 0 |
 | M4 — Delivery | Pages workflow, export verification, deployment docs | delivered in Sprint 0 |
 | M4b — Information architecture | project portfolio, updates index, sitemap, robots, canonical and hreflang | delivered in Sprint 2 |
-| M4c — Hosted delivery | repository published publicly, live-site checker, deployment guide | delivered in Sprint 3; **Pages enablement pending** |
+| M4c — Hosted delivery | repository published publicly, live-site checker, deployment guide | delivered in Sprint 3; Pages enabled and green in Sprint 4 |
+| M4d — Contact and identity | confirmed phone/WhatsApp number, institutional design pass | delivered in Sprint 4 |
 | M5 — Client review | replace placeholders with approved facts, logos, photographs and mailboxes | **blocked on client input** |
 | M6 — Publishing depth | news, project portfolio, galleries, impact reporting | future sprint, not planned |
 | M7 — Fundraising | donation flow only after legal, payment-provider and accountability approval | future, gated |
@@ -207,14 +208,14 @@ a provisional-notice banner.
 
 ### 7.1 Delivery state
 
-The repository is public at `github.com/MrObadiahEJ/akok`; `dev` and `main` are
-pushed and `main` carries the sprint checkpoint. The first Pages run failed at
-`actions/configure-pages` because Pages is not enabled on the repository — a
-one-time repository setting the workflow cannot make with the default
-`GITHUB_TOKEN`. Until it is set, the published URL
-(`https://mrobadiahej.github.io/akok/`) returns 404; `npm run check:live`
-reports that state rather than assuming success. Enabling Pages and re-running
-the workflow is the only remaining delivery step.
+The repository is public at `github.com/MrObadiahEJ/akok`; `dev` is unstable,
+`main` is stable, and `main` carries the sprint checkpoint. GitHub Pages is
+enabled (Source: GitHub Actions) and the workflow is green; the site serves at
+`https://mrobadiahej.github.io/akok/` and `npm run check:live` passes against it.
+A Vercel deployment of the same commit builds and passes the same checks at
+`https://akok-nine.vercel.app`; the Vercel project is not yet linked to the
+account, so its `main`-production / `dev`-preview policy is documented but not
+verified there.
 
 ## 8. Security and privacy decisions
 
@@ -233,9 +234,10 @@ the workflow is the only remaining delivery step.
 ## 9. Open questions for the client
 
 Group: official legal name and form; registration details; registered office;
-establishment date; directors and representatives; official telephone, email and
-social accounts; legal relationship between the parent and each entity; preferred
-default language; domain ownership and DNS access.
+establishment date; directors and representatives; official email addresses and
+social accounts (the telephone/WhatsApp number is confirmed); legal relationship
+between the parent and each entity; preferred default language; domain ownership
+and DNS access.
 
 Immobilier: official description; confirmed service catalogue; official name and
 status of the housing initiative; status of the five units in Soa; authorised

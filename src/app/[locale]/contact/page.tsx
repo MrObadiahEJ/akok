@@ -6,7 +6,15 @@ import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { enquiryCategories } from "@/content/contact";
-import { entityRoutes, entityIds, mailboxes, routes } from "@/content/site";
+import {
+  entityRoutes,
+  entityIds,
+  groupPhoneDisplay,
+  groupPhoneHref,
+  groupWhatsAppHref,
+  mailboxes,
+  routes,
+} from "@/content/site";
 import { entities as entityContent } from "@/content/entities";
 import { getDictionary } from "@/i18n";
 import { defaultLocale, isLocale, localizedPath } from "@/i18n/config";
@@ -77,7 +85,31 @@ export default async function ContactPage({
               {t.contact.asideBody}
             </p>
 
-            <ul className="mt-8 space-y-4">
+            <div className="mt-6 rounded-[var(--radius-card)] border border-ink-900/15 bg-ink-900 p-6 text-paper-50">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-paper-200/70">
+                {t.contact.phoneLabel}
+              </p>
+              <a
+                href={groupPhoneHref}
+                className="mt-3 inline-flex min-h-11 items-center font-display text-2xl leading-none tracking-tight text-paper-50 underline decoration-brass-500 decoration-2 underline-offset-4 hover:text-brass-300"
+              >
+                {groupPhoneDisplay}
+              </a>
+              <p className="mt-3 text-xs leading-relaxed text-paper-200/80">
+                {t.contact.phoneBody}
+              </p>
+              <a
+                href={groupWhatsAppHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-brass-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-400"
+              >
+                {t.actions.whatsapp}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <ul className="mt-6 space-y-4">
               {entityIds.map((id) => {
                 const entity = entityContent[id];
                 const count = enquiryCategories.filter(

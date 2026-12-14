@@ -32,7 +32,7 @@ export function EntityGrid({
         />
 
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
-          {entityIds.map((id) => {
+          {entityIds.map((id, index) => {
             const entity = entities[id];
             return (
               <li key={id} className="h-full">
@@ -42,18 +42,25 @@ export function EntityGrid({
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1"
+                    className="absolute inset-x-0 top-0 h-1 transition-[height] duration-200 group-hover:h-1.5"
                     style={{ backgroundColor: entity.accent }}
                   />
+                  <span
+                    aria-hidden="true"
+                    data-entity-index={index + 1}
+                    className="absolute right-6 top-6 font-display text-sm tracking-[0.28em] text-ink-500"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <EntityMark
                     initials={entity.initials}
                     accent={entity.accent}
                     label={entity.name[locale]}
                   />
-                  <h3 className="mt-5 font-display text-2xl leading-snug text-ink-900">
+                  <h3 className="mt-6 font-display text-[1.7rem] leading-[1.15] tracking-tight text-ink-900">
                     {entity.name[locale]}
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-ink-500">
+                  <p className="mt-2.5 text-sm font-medium text-ink-500">
                     {entity.tagline[locale]}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-ink-700">

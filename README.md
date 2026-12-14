@@ -79,9 +79,10 @@ tests/                   # unit, integration, end-to-end
   fails `npm run typecheck` and the dictionary-parity test.
 - **Entity facts** (names, taglines, services, pending items, initiatives) live
   in `src/content/entities.ts` and `src/content/entity-pages.ts`.
-- **Contact routes and mailboxes** live in `src/content/contact.ts` and
-  `src/content/site.ts`. Current mailboxes use the reserved `.example` domain:
-  they are placeholders, not real addresses.
+- **Contact routes, the confirmed phone/WhatsApp number and mailboxes** live in
+  `src/content/contact.ts` and `src/content/site.ts`. `groupPhone` is the single
+  source for the `tel:` and `wa.me` links. The current mailboxes use the
+  reserved `.example` domain: they are placeholders, not real addresses.
 - **Projects** are derived from the initiatives in `src/content/entity-pages.ts`
   by `src/content/projects.ts`, so the portfolio cannot claim more than the
   entity page. Publishing an approved project means adding a record with a
@@ -110,7 +111,8 @@ domains and the optional contact endpoint.
 `npm run check:live` fetches the published site and asserts every route,
 locale, canonical, sitemap entry and the robots rules — a green build is not
 evidence that the site serves. The browser and accessibility measurements are
-recorded in [`docs/QUALITY_REVIEW.md`](docs/QUALITY_REVIEW.md).
+recorded in [`docs/QUALITY_REVIEW.md`](docs/QUALITY_REVIEW.md), and the visual
+direction in [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md).
 
 `SITE_URL` (origin only) turns relative canonical URLs and sitemap entries into
 absolute ones; unset, the build emits relative values rather than guessing a

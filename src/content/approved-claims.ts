@@ -94,6 +94,10 @@ export const approvedNumbers: Array<{ value: string; reason: string }> = [
   { value: "237", reason: "Cameroon dialling code in a phone placeholder" },
   { value: "20", reason: "minimum message length enforced by the contact form" },
   { value: "404", reason: "HTTP status code on the not-found page" },
+  {
+    value: "237696220316",
+    reason: "client-confirmed group WhatsApp and telephone number (2026-12-14)",
+  },
   { value: "2026", reason: "content version year on the legal pages" },
 ];
 

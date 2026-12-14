@@ -40,10 +40,17 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "eyebrow mb-4",
+            "eyebrow mb-5 flex items-center gap-3",
             tone === "light" ? "text-brass-300" : "text-brass-600",
           )}
         >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "h-px w-8 shrink-0",
+              tone === "light" ? "bg-brass-400/70" : "bg-brass-600/50",
+            )}
+          />
           {eyebrow}
         </p>
       ) : null}
