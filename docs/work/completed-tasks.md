@@ -90,3 +90,10 @@
 - **Completed:** 2026-12-14T00:03:48Z
 - **Files modified:** src/lib/site-url.ts, src/lib/metadata.ts, src/content/indexable.ts, src/app/sitemap.ts, src/app/robots.ts, src/components/seo/WebsiteJsonLd.tsx, src/app/[locale]/layout.tsx, src/app/[locale]/*/page.tsx, tests/unit/seo.test.tsx
 - **Commit:** `70e9a12f24662e70303b7769e75525b8505c4499`
+
+## T-019 (sprint 2)
+- **Description:** Isolate the base-path export suite and add the approved-claims registry
+- **Intent:** [INT-0008](../intents/INT-0008-discoverability.md)
+- **Completed:** 2026-12-14T00:03:59Z
+- **Files modified:** tests/e2e/export-lock.ts, tests/e2e/base-path-export.test.ts, tests/e2e/static-export.test.ts, tests/unit/export-lock.test.ts, src/content/approved-claims.ts, tests/unit/content-guard.test.ts
+- **Commit:** PENDING

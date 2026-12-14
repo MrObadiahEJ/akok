@@ -6,6 +6,8 @@ import path from "node:path";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { acquireExportLock } from "./export-lock";
+
 const root = process.cwd();
 const out = path.join(root, "out");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
@@ -89,8 +91,10 @@ const contentTypes: Record<string, string> = {
 
 let server: Server;
 let origin = "";
+let release: (() => void) | undefined;
 
-beforeAll(() => {
+beforeAll(async () => {
+  release = await acquireExportLock();
   runBuild();
 }, 300_000);
 
@@ -122,9 +126,13 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
-  await new Promise<void>((resolve, reject) =>
-    server.close((error) => (error ? reject(error) : resolve())),
-  );
+  try {
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+  } finally {
+    release?.();
+  }
 });
 
 describe("static export", () => {
@@ -166,6 +174,73 @@ describe("static export", () => {
     expect(existsSync(path.join(out, ".nojekyll"))).toBe(true);
   });
 
+  it("test_export_contains_projects_and_updates_pages", () => {
+    for (const locale of ["en", "fr"]) {
+      for (const page of ["projects", "news"]) {
+        expect(
+          existsSync(path.join(out, locale, page, "index.html")),
+          `${locale}/${page}`,
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("test_export_contains_crawler_files", () => {
+    expect(existsSync(path.join(out, "sitemap.xml"))).toBe(true);
+    expect(existsSync(path.join(out, "robots.txt"))).toBe(true);
+  });
+
+  it("test_sitemap_lists_every_exported_route_once", () => {
+    const sitemap = readFileSync(path.join(out, "sitemap.xml"), "utf8");
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      (match) => match[1] as string,
+    );
+    const htmlRoutes = htmlFiles()
+      .filter((file) => !file.endsWith("404.html"))
+      .map((file) => path.dirname(path.relative(out, file)))
+      .filter((dir) => dir === "en" || dir === "fr" || dir.includes(path.sep))
+      .map((dir) => `/${dir.split(path.sep).join("/")}/`);
+
+    expect(new Set(locs).size).toBe(locs.length);
+    for (const route of htmlRoutes) {
+      expect(locs, route).toContain(route);
+    }
+  });
+
+  it("test_robots_allows_crawling_without_inventing_a_domain", () => {
+    const robots = readFileSync(path.join(out, "robots.txt"), "utf8");
+
+    expect(robots).toContain("User-Agent: *");
+    expect(robots).toContain("Allow: /");
+    expect(robots).not.toMatch(/Sitemap:\s*http/i);
+  });
+
+  it("test_pages_emit_canonical_and_hreflang_alternates", () => {
+    const pages = ["en", "fr", "en/projects", "fr/news", "en/legal"];
+    for (const page of pages) {
+      const html = readFileSync(
+        path.join(out, `${page}/index.html`),
+        "utf8",
+      );
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      expect(canonical, page).toBe(`/${page}/`);
+
+      const alternates = [...html.matchAll(/<link rel="alternate"[^>]*>/g)].map(
+        (match) => match[0],
+      );
+      const languages = alternates.map(
+        (tag) => tag.match(/hreflang="([^"]+)"/i)?.[1],
+      );
+      expect(languages, page).toEqual(
+        expect.arrayContaining(["en", "fr", "x-default"]),
+      );
+      for (const tag of alternates) {
+        const href = tag.match(/href="([^"]+)"/)?.[1];
+        if (href) expect(targetExists(href), `${page} -> ${href}`).toBe(true);
+      }
+    }
+  });
+
   it("test_export_has_no_image_optimizer_urls", () => {
     const offenders = htmlFiles().filter((file) =>
       readFileSync(file, "utf8").includes("/_next/image"),
@@ -198,6 +273,10 @@ describe("served site", () => {
     "/fr/",
     "/en/about/",
     "/fr/about/",
+    "/en/projects/",
+    "/fr/projects/",
+    "/en/news/",
+    "/fr/news/",
     "/en/immobilier/",
     "/fr/immobilier/",
     "/en/securite/",
@@ -240,43 +319,5 @@ describe("served site", () => {
     const french = await (await fetch(`${origin}${frenchHref}`)).text();
     expect(htmlLang(french)).toBe("fr");
     expect(hrefForLang(french, "en")).toBe("/en/securite/");
-  });
-});
-
-describe("base path export", () => {
-  beforeAll(() => {
-    runBuild({ NEXT_PUBLIC_BASE_PATH: "/akok" });
-  }, 300_000);
-
-  afterAll(() => {
-    // Leave the working tree with a default export for `npm run preview`.
-    runBuild();
-  }, 300_000);
-
-  it("test_base_path_build_prefixes_internal_links", () => {
-    const offenders: string[] = [];
-    for (const file of htmlFiles()) {
-      for (const link of links(readFileSync(file, "utf8"))) {
-        if (!isInternal(link)) continue;
-        if (!link.startsWith("/akok/")) {
-          offenders.push(`${path.relative(out, file)} -> ${link}`);
-        }
-      }
-    }
-    expect(offenders).toEqual([]);
-    expect(readFileSync(path.join(out, "en", "index.html"), "utf8")).toContain(
-      'href="/akok/en/',
-    );
-  });
-
-  it("test_base_path_export_internal_links_resolve", () => {
-    const broken: string[] = [];
-    for (const file of htmlFiles()) {
-      for (const link of links(readFileSync(file, "utf8"))) {
-        if (!isInternal(link)) continue;
-        if (!targetExists(link, "/akok")) broken.push(`${path.relative(out, file)} -> ${link}`);
-      }
-    }
-    expect(broken).toEqual([]);
   });
 });
