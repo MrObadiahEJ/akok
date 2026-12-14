@@ -194,4 +194,4 @@
 - **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md), [INT-0014](../intents/INT-0014-motion.md)
 - **Completed:** 2026-12-14T02:16:29Z
 - **Files modified:** docs/FEATURE_STATUS.md, docs/BRAND_ASSETS.md, docs/SUMMARY.md, README.md, tests/unit/feature-status.test.ts, tests/unit/deployment.test.ts
-- **Commit:** PENDING
+- **Commit:** `95efbb76a86df5a4c2796bad35e4b8fc6b69e963`
