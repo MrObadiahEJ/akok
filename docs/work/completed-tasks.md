@@ -89,4 +89,4 @@
 - **Intent:** [INT-0008](../intents/INT-0008-discoverability.md)
 - **Completed:** 2026-12-14T00:03:48Z
 - **Files modified:** src/lib/site-url.ts, src/lib/metadata.ts, src/content/indexable.ts, src/app/sitemap.ts, src/app/robots.ts, src/components/seo/WebsiteJsonLd.tsx, src/app/[locale]/layout.tsx, src/app/[locale]/*/page.tsx, tests/unit/seo.test.tsx
-- **Commit:** PENDING
+- **Commit:** `70e9a12f24662e70303b7769e75525b8505c4499`
