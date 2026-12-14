@@ -190,6 +190,7 @@ if (referenceImages.length > 0) {
 const brandAssets = [
   "brand/akok-group-mark-128.webp",
   "brand/akok-immobilier-192.webp",
+  "brand/akok-securite-192.webp",
   "brand/akok-fondation-192.webp",
 ];
 for (const asset of brandAssets) {

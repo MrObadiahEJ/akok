@@ -178,7 +178,7 @@ describe("vercel documentation", () => {
 describe("brand assets document", () => {
   const brand = readFileSync(path.join(root, "docs", "BRAND_ASSETS.md"), "utf8");
 
-  it("test_brand_document_names_all_four_sources_and_three_derivatives", () => {
+  it("test_brand_document_names_all_four_sources_and_derivatives", () => {
     for (const file of [
       "akok-group.svg",
       "akok-immobilier-investissement.svg",
@@ -186,14 +186,16 @@ describe("brand assets document", () => {
       "akok-securite.svg",
       "akok-group-mark-128.webp",
       "akok-immobilier-192.webp",
+      "akok-securite-192.webp",
       "akok-fondation-192.webp",
     ]) {
       expect(brand).toContain(file);
     }
   });
 
-  it("test_brand_document_states_the_securite_limitation_and_rebuild", () => {
-    expect(brand).toMatch(/illegible/i);
+  it("test_brand_document_states_securite_is_shipped_and_rebuild", () => {
+    expect(brand).toMatch(/akok-securite-192\.webp/);
+    expect(brand).toMatch(/client asked/i);
     expect(brand).toContain("scripts/build-brand-assets.sh");
     expect(brand).toContain("2.49 MB");
   });

@@ -83,17 +83,22 @@ Contrast: small text on paper uses `brass-600` (4.8:1) or `ink-500` (#566b80,
 utility bar uses `paper-200` on `ink-950`. The Lighthouse accessibility score is
 100 on the reviewed routes.
 
+Dark theme: `paper-50` cards become `#10243a`, the `paper-100` canvas becomes
+`#0a1727`, and ink text flips to the paper scale. Navy sections keep their
+`ink` surfaces, so the bands keep their hierarchy; hover, border and notice
+variants are remapped in the unlayered tail of `globals.css`.
+
 ## 6. Entity treatment
 
-- Immobilier: terracotta accent and a roof glyph, the housing initiative in the
-  foreground.
-- Sécurité: slate accent and a checked shield, the shortest copy, the quotation
-  action emphasised.
-- Foundation: sage accent and a heart, support areas as a plain list, the
-  proposal notice adjacent to the initiative rather than buried.
+- Immobilier: terracotta accent and the supplied emblem, the housing initiative
+  in the foreground.
+- Sécurité: slate accent and the supplied badge, the shortest copy, the
+  quotation action emphasised.
+- Foundation: sage accent and the supplied circular badge, support areas as a
+  plain list, the proposal notice adjacent to the initiative rather than buried.
 
 The three cards share structure so the portfolio reads as one group; only the
-accent, glyph, chip and copy differ.
+accent, mark, chip and copy differ.
 
 ## 7. Open design questions
 

@@ -59,9 +59,17 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`h-full ${inter.variable} ${playfair.variable}`}
     >
       <head>
+        <script
+          // Set the stored theme before paint so a dark-mode visitor never
+          // sees the cream canvas flash first. Defaults to the light brand.
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("akok-theme");if(t!=="dark"&&t!=="light")t="light";var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t;}catch(e){}})();`,
+          }}
+        />
         <WebsiteJsonLd />
       </head>
       <body className="flex min-h-full flex-col">

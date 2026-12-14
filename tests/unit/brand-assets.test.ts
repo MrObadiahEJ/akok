@@ -10,6 +10,7 @@ const logoDir = path.join(root, "public", "logo");
 const derivatives = [
   "akok-group-mark-128.webp",
   "akok-immobilier-192.webp",
+  "akok-securite-192.webp",
   "akok-fondation-192.webp",
 ];
 
@@ -56,6 +57,7 @@ describe("brand derivatives", () => {
     const expected: Record<string, number> = {
       "akok-group-mark-128.webp": 128,
       "akok-immobilier-192.webp": 192,
+      "akok-securite-192.webp": 192,
       "akok-fondation-192.webp": 192,
     };
 
@@ -95,8 +97,6 @@ describe("brand derivatives", () => {
     for (const file of derivatives) {
       expect(source).toContain(file);
     }
-    // Sécurité is deliberately absent from the map.
-    expect(source).not.toContain("akok-securite");
   });
 
   it("test_export_check_guards_the_source_derivative_boundary", () => {

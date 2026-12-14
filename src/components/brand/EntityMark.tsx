@@ -6,11 +6,9 @@ import { cn } from "@/lib/cn";
 /**
  * Entity mark.
  *
- * If the client supplied a usable derivative, it renders on a paper plate (the
- * traces carry a light background). Otherwise the mark stays typographic:
- * `securite`'s trace loses the badge ring and its arched lettering is
- * illegible, so painting it beside clean type would look broken rather than
- * official.
+ * Every entity now renders its supplied mark on a light plate: the traces carry
+ * white or black canvases, so the plate keeps them legible in both themes. The
+ * fallback stays typographic for any future entity without usable artwork.
  */
 export function EntityMark({
   id,
@@ -31,10 +29,10 @@ export function EntityMark({
     return (
       <span
         className={cn(
-          "inline-grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-ink-900/10 bg-paper-50 p-1.5",
+          "inline-grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-ink-900/10 p-1.5",
           className,
         )}
-        title={label}
+        style={{ backgroundColor: "var(--brand-plate)" }}
       >
         <ArtworkMark artwork={artwork} decorative className="size-full" />
       </span>

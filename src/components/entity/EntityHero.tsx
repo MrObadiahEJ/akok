@@ -53,7 +53,13 @@ export function EntityHero({
             <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.06] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
               {entity.name[locale]}
             </h1>
-            <p className="mt-3 inline-flex rounded-full px-3.5 py-1.5 text-xs font-medium" style={{ backgroundColor: entity.accentSoft, color: entity.accent }}>
+            <p
+              className="entity-chip mt-3 inline-flex rounded-full px-3.5 py-1.5 text-xs font-medium"
+              style={{
+                "--chip-accent": entity.accent,
+                "--chip-soft": entity.accentSoft,
+              } as React.CSSProperties}
+            >
               {entity.chip[locale]}
             </p>
           </div>

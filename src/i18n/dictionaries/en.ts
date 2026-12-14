@@ -80,6 +80,8 @@ export const en = {
     english: "English",
     french: "Français",
     switchTo: "Switch to",
+    switchToDark: "Switch to dark theme",
+    switchToLight: "Switch to light theme",
   },
   actions: {
     discoverEntities: "Discover our entities",

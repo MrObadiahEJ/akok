@@ -82,6 +82,8 @@ export const fr: Dictionary = {
     english: "English",
     french: "Français",
     switchTo: "Passer en",
+    switchToDark: "Passer au thème sombre",
+    switchToLight: "Passer au thème clair",
   },
   actions: {
     discoverEntities: "Découvrir nos entités",

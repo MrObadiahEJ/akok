@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { EntityIcon } from "@/components/brand/EntityIcon";
+import { EntityMark } from "@/components/brand/EntityMark";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -54,23 +54,19 @@ export function EntityGrid({
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  <span
-                    aria-hidden="true"
-                    className="grid size-14 place-items-center rounded-2xl"
-                    style={{
-                      backgroundColor: entity.accentSoft,
-                      color: entity.accent,
-                    }}
-                  >
-                    <EntityIcon id={id} />
-                  </span>
+                  <EntityMark
+                    id={id}
+                    initials={entity.initials}
+                    accent={entity.accent}
+                    label={entity.name[locale]}
+                  />
 
                   <span
-                    className="mt-6 inline-flex w-fit rounded-full px-3.5 py-1.5 text-xs font-medium"
+                    className="entity-chip mt-6 inline-flex w-fit rounded-full px-3.5 py-1.5 text-xs font-medium"
                     style={{
-                      backgroundColor: entity.accentSoft,
-                      color: entity.accent,
-                    }}
+                      "--chip-accent": entity.accent,
+                      "--chip-soft": entity.accentSoft,
+                    } as React.CSSProperties}
                   >
                     {entity.chip[locale]}
                   </span>

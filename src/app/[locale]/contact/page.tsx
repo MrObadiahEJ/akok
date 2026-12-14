@@ -85,7 +85,7 @@ export default async function ContactPage({
               {t.contact.asideBody}
             </p>
 
-            <div className="mt-6 rounded-[1.5rem] bg-ink-900 p-6 text-paper-50">
+            <div className="mt-6 rounded-[1.5rem] border border-paper-50/10 bg-ink-900 p-6 text-paper-50">
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-brass-300/80">
                 {t.contact.phoneLabel}
               </p>

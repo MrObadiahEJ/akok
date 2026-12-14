@@ -55,8 +55,13 @@ inkscape --export-type=png --export-filename="$TMP/fond-512.png" --export-width=
 convert "$TMP/fond-512.png" -resize 192x -strip -quality 82 -define webp:method=6 \
   "$OUT/akok-fondation-192.webp"
 
-# 4. Sécurité is deliberately absent: the trace loses the badge ring and the
-#    arched lettering is illegible. The entity keeps its typographic mark until
-#    a vector master is supplied. See docs/BRAND_ASSETS.md.
+# 4. Sécurité: the trace is transparent; trim to the badge, fit it inside a
+#    square canvas and ship it like the other entity marks. The client asked for
+#    the supplied badge to appear in the interface.
+inkscape --export-type=png --export-filename="$TMP/sec-1024.png" --export-width=1024 \
+  "$SRC/akok-securite.svg" >/dev/null 2>&1
+convert "$TMP/sec-1024.png" -trim +repage -resize 192x192 -background none \
+  -gravity center -extent 192x192 -strip -quality 74 -define webp:method=6 \
+  "$OUT/akok-securite-192.webp"
 
 printf 'build-brand-assets: wrote %s\n' "$(cd "$OUT" && ls -1 | tr '\n' ' ')"

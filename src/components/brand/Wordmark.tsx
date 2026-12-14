@@ -40,7 +40,7 @@ export function Wordmark({
       <span className="flex flex-col">
         <span
           className={cn(
-            "font-display text-[1.05rem] leading-none tracking-tight sm:text-[1.15rem]",
+            "font-display text-[0.95rem] leading-none tracking-tight whitespace-nowrap sm:text-[1.15rem]",
             tone === "light" ? "text-paper-50" : "text-ink-900",
           )}
         >
@@ -56,7 +56,7 @@ export function Wordmark({
         {subtitle ? (
           <span
             className={cn(
-              "mt-1.5 text-[0.5rem] font-medium uppercase tracking-[0.26em] sm:text-[0.55rem]",
+              "mt-1.5 text-[0.5rem] font-medium uppercase tracking-[0.26em] max-[359px]:hidden sm:text-[0.55rem]",
               tone === "light" ? "text-brass-300/80" : "text-ink-500",
             )}
           >

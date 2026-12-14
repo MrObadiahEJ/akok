@@ -115,7 +115,23 @@ duplicated the visible text, dropping the score to 96. The numerals moved to
 Reduced-motion behaviour is asserted in `tests/unit/motion.test.tsx` (CSS media
 query plus the component's `matchMedia` branch), not emulated in the browser.
 
-## 8. Reproducing
+## 8. Interface restyle and theme switch re-measurement
+
+**Date:** 2026-12-14 · **Build:** post-restyle working tree · Chromium at 430 px
+and desktop width.
+
+| Check | Result |
+| --- | --- |
+| Header lockup | Gold monogram with dark outline on the rounded navy plate, no inner circle; theme switch + menu fit at 375 px |
+| Entity marks | All three supplied marks render as 192 px WebP; sécurité now uses `akok-securite-192.webp` on the light plate |
+| Brand payload | ~39 kB total for four derivatives (was 2.6 MB for the raw traces) |
+| Theme switch | Header button toggles `data-theme`, persists to `localStorage` (`akok-theme`) and is applied before paint by the root layout script |
+| Light/dark coverage | Verified `/fr/`, `/fr/contact/`, `/fr/immobilier/` and `/fr/about/` at 430 px; navy bands stay navy, cream canvas and cards flip, text and chips remain legible |
+| Focus ring | Dual ring: 2 px `ink-950` outline plus a 4 px `brass-400` halo, readable on both surfaces |
+| Horizontal overflow | None observed at 430 px; 320 px header keeps the wordmark on one line |
+| Reduced motion | Existing CSS contract unchanged |
+
+## 9. Reproducing
 
 ```bash
 npm run build
