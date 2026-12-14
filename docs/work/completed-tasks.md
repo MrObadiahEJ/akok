@@ -188,3 +188,10 @@
 - **Completed:** 2026-12-14T02:16:29Z
 - **Files modified:** src/components/motion/Reveal.tsx, src/app/globals.css, src/components/home/Hero.tsx, src/components/home/ApproachList.tsx, src/app/[locale]/projects/page.tsx, tests/unit/motion.test.tsx
 - **Commit:** `be9b8647e3e5d9edbe5d0dfd2f80137a8b69849d`
+
+## T-033 (sprint 4)
+- **Description:** Publish the feature-status audit and brand documentation
+- **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md), [INT-0014](../intents/INT-0014-motion.md)
+- **Completed:** 2026-12-14T02:16:29Z
+- **Files modified:** docs/FEATURE_STATUS.md, docs/BRAND_ASSETS.md, docs/SUMMARY.md, README.md, tests/unit/feature-status.test.ts, tests/unit/deployment.test.ts
+- **Commit:** PENDING

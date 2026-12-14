@@ -13,6 +13,8 @@
 - [Deployment](DEPLOYMENT.md)
 - [Quality review](QUALITY_REVIEW.md)
 - [Design direction](DESIGN_DIRECTION.md)
+- [Feature status](FEATURE_STATUS.md)
+- [Brand assets](BRAND_ASSETS.md)
 - [Project Vision](PROJECT_VISION.md)
 - [Sprint 1](sprints/s1/sprint-meta.md)
 - [Sprint 2](sprints/s2/sprint-meta.md)

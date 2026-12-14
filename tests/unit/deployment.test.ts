@@ -174,3 +174,39 @@ describe("vercel documentation", () => {
     expect(deploymentDoc).toContain("github.com/apps/vercel");
   });
 });
+
+describe("brand assets document", () => {
+  const brand = readFileSync(path.join(root, "docs", "BRAND_ASSETS.md"), "utf8");
+
+  it("test_brand_document_names_all_four_sources_and_three_derivatives", () => {
+    for (const file of [
+      "akok-group.svg",
+      "akok-immobilier-investissement.svg",
+      "akok-fondation.svg",
+      "akok-securite.svg",
+      "akok-group-mark-128.webp",
+      "akok-immobilier-192.webp",
+      "akok-fondation-192.webp",
+    ]) {
+      expect(brand).toContain(file);
+    }
+  });
+
+  it("test_brand_document_states_the_securite_limitation_and_rebuild", () => {
+    expect(brand).toMatch(/illegible/i);
+    expect(brand).toContain("scripts/build-brand-assets.sh");
+    expect(brand).toContain("2.49 MB");
+  });
+});
+
+describe("feature status document", () => {
+  const status = readFileSync(path.join(root, "docs", "FEATURE_STATUS.md"), "utf8");
+
+  it("test_feature_status_states_the_four_lenses", () => {
+    for (const phrase of ["Lens A", "Lens B", "Lens C", "Lens D"]) {
+      expect(status).toContain(phrase);
+    }
+    expect(status).toContain("97%");
+    expect(status).toContain("51%");
+  });
+});
