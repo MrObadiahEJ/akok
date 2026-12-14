@@ -118,3 +118,10 @@
 - **Completed:** 2026-12-14T00:44:36Z
 - **Files modified:** docs/QUALITY_REVIEW.md, docs/SUMMARY.md, README.md, tests/unit/deployment.test.ts
 - **Commit:** `0221479ffb79277b7cd1a9ca4fab20c8b2505b50`
+
+## T-023 (sprint 2)
+- **Description:** Add the deployed-site checker and its unit tests
+- **Intent:** [INT-0010](../intents/INT-0010-hosted-delivery.md)
+- **Completed:** 2026-12-14T00:45:39Z
+- **Files modified:** scripts/check-live.mjs, scripts/check-live.d.mts, package.json, tests/unit/live-check.test.ts
+- **Commit:** PENDING

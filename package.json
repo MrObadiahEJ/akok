@@ -2,7 +2,7 @@
   "name": "akok-group",
   "version": "0.1.0",
   "private": true,
-  "description": "AKOK GROUP corporate platform — bilingual (FR/EN) static site.",
+  "description": "AKOK GROUP corporate platform \u2014 bilingual (FR/EN) static site.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,7 +13,8 @@
     "test:integration": "vitest run tests/integration",
     "test:e2e": "vitest run tests/e2e",
     "check:export": "node scripts/check-export.mjs",
-    "preview": "node scripts/serve-export.mjs"
+    "preview": "node scripts/serve-export.mjs",
+    "check:live": "node scripts/check-live.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
