@@ -116,6 +116,52 @@ from `src/lib/metadata.ts`. A new route must be added to `src/content/site.ts`
 and `src/content/indexable.ts`, and `check:export` then fails if the export or
 sitemap lacks it.
 
+## 4.2 Vercel (secondary host)
+
+Vercel runs the same static export with no base path, because a Vercel project
+serves from the domain root.
+
+Verified state (2026-12-14):
+
+| Item | Value |
+| --- | --- |
+| Project | `ej-816d/akok`, linked with `vercel link` |
+| Production URL | `https://akok-nine.vercel.app` |
+| Deployment | `main` at sprint 4, `vercel deploy --prod` |
+| Live check | `check-live: OK — 43 requests; sitemap: 20 URLs` |
+| Git connection | **not connected**: the Vercel GitHub App is not installed on the account |
+
+One manual step unlocks automatic deployments: install the Vercel GitHub App at
+<https://github.com/apps/vercel> for the `MrObadiahEJ/akok` repository, then run
+`vercel git connect` once. Until then, deploys are manual (`vercel deploy --prod`)
+and the branch policy below is documented but not enforced by Vercel.
+
+Intended policy, matching the repository:
+
+| Branch | Vercel environment |
+| --- | --- |
+| `main` | Production |
+| `dev` | Preview (every push gets a preview URL) |
+
+Linking steps once authenticated:
+
+```bash
+vercel login                 # browser or email, interactive
+cd <repo>
+vercel link                  # create/select the "akok" project
+vercel git connect           # connect github.com/MrObadiahEJ/akok
+vercel env add SITE_URL production   # https://<the-chosen-domain>, origin only
+```
+
+Then in the dashboard set **Settings → Git → Production Branch** to `main`.
+Vercel builds `npm run build` and serves `out/`; `NEXT_PUBLIC_BASE_PATH` must be
+left unset for Vercel.
+
+Plan note: the Vercel **Hobby** plan is limited to personal, non-commercial use
+and allows model training on project content. A commercial client site belongs
+on **Pro**, or stays on GitHub Pages. This is a contractual decision for the
+client, not a technical one.
+
 ## 5. Custom domain
 
 1. Add the domain in **Settings → Pages → Custom domain** (this writes a

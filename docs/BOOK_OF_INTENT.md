@@ -212,10 +212,11 @@ The repository is public at `github.com/MrObadiahEJ/akok`; `dev` is unstable,
 `main` is stable, and `main` carries the sprint checkpoint. GitHub Pages is
 enabled (Source: GitHub Actions) and the workflow is green; the site serves at
 `https://mrobadiahej.github.io/akok/` and `npm run check:live` passes against it.
-A Vercel deployment of the same commit builds and passes the same checks at
-`https://akok-nine.vercel.app`; the Vercel project is not yet linked to the
-account, so its `main`-production / `dev`-preview policy is documented but not
-verified there.
+A Vercel project (`ej-816d/akok`) serves the same build at
+`https://akok-nine.vercel.app` and passes the same live checks. Its repository
+connection is pending installation of the Vercel GitHub App, so the
+`main`-production / `dev`-preview policy is documented but not yet enforced
+there; production is currently deployed manually with `vercel deploy --prod`.
 
 ## 8. Security and privacy decisions
 

@@ -160,3 +160,17 @@ describe("design direction record", () => {
     expect(design).toContain("+237 696 220 316");
   });
 });
+
+describe("vercel documentation", () => {
+  it("test_deployment_docs_describe_the_vercel_policy", () => {
+    expect(deploymentDoc).toContain("Vercel");
+    expect(deploymentDoc).toContain("Production Branch");
+    expect(deploymentDoc).toContain("vercel link");
+    expect(deploymentDoc).toContain("non-commercial");
+  });
+
+  it("test_deployment_docs_state_the_missing_git_connection", () => {
+    expect(deploymentDoc).toMatch(/not connected/i);
+    expect(deploymentDoc).toContain("github.com/apps/vercel");
+  });
+});
