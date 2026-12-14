@@ -180,4 +180,4 @@
 - **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md)
 - **Completed:** 2026-12-14T02:16:11Z
 - **Files modified:** src/components/brand/ArtworkMark.tsx, Wordmark.tsx, EntityMark.tsx, src/components/home/EntityGrid.tsx, src/components/entity/EntityHero.tsx, tests/unit/ui.test.tsx
-- **Commit:** PENDING
+- **Commit:** `74f5d71549393605782681ebbce5a6f4be2f7cd7`
