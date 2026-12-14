@@ -168,28 +168,28 @@
 - **Files modified:** docs/DESIGN_DIRECTION.md, docs/QUALITY_REVIEW.md, docs/SUMMARY.md, README.md, tests/unit/deployment.test.ts
 - **Commit:** `cdd5dfed3c3870cf1199674ab3d522c664e3e93e`
 
-## T-030 (sprint 4)
+## T-030 (sprint 5)
 - **Description:** Build the brand derivative pipeline and shipped assets
 - **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md)
 - **Completed:** 2026-12-14T02:16:11Z
 - **Files modified:** public/brand/*, scripts/build-brand-assets.sh, src/content/brand.ts, scripts/check-export.mjs, tests/unit/brand-assets.test.ts
 - **Commit:** `c12ea12a76c95a15ceb58ddbc3c1d834588e2ff3`
 
-## T-031 (sprint 4)
+## T-031 (sprint 5)
 - **Description:** Integrate the supplied marks with the securite fallback
 - **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md)
 - **Completed:** 2026-12-14T02:16:11Z
 - **Files modified:** src/components/brand/ArtworkMark.tsx, Wordmark.tsx, EntityMark.tsx, src/components/home/EntityGrid.tsx, src/components/entity/EntityHero.tsx, tests/unit/ui.test.tsx
 - **Commit:** `74f5d71549393605782681ebbce5a6f4be2f7cd7`
 
-## T-032 (sprint 4)
+## T-032 (sprint 5)
 - **Description:** Add the reveal system and the hero entrance
 - **Intent:** [INT-0014](../intents/INT-0014-motion.md)
 - **Completed:** 2026-12-14T02:16:29Z
 - **Files modified:** src/components/motion/Reveal.tsx, src/app/globals.css, src/components/home/Hero.tsx, src/components/home/ApproachList.tsx, src/app/[locale]/projects/page.tsx, tests/unit/motion.test.tsx
 - **Commit:** `be9b8647e3e5d9edbe5d0dfd2f80137a8b69849d`
 
-## T-033 (sprint 4)
+## T-033 (sprint 5)
 - **Description:** Publish the feature-status audit and brand documentation
 - **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md), [INT-0014](../intents/INT-0014-motion.md)
 - **Completed:** 2026-12-14T02:16:29Z
