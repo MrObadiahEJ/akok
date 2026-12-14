@@ -160,3 +160,16 @@ describe("design direction record", () => {
     expect(design).toContain("+237 696 220 316");
   });
 });
+
+describe("vercel documentation", () => {
+  it("test_deployment_docs_describe_the_vercel_policy", () => {
+    expect(deploymentDoc).toContain("Vercel");
+    expect(deploymentDoc).toContain("Production Branch");
+    expect(deploymentDoc).toContain("vercel link");
+    expect(deploymentDoc).toContain("non-commercial");
+  });
+
+  it("test_deployment_docs_do_not_claim_vercel_is_linked", () => {
+    expect(deploymentDoc).toMatch(/not linked/i);
+  });
+});

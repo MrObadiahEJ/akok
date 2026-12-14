@@ -116,6 +116,40 @@ from `src/lib/metadata.ts`. A new route must be added to `src/content/site.ts`
 and `src/content/indexable.ts`, and `check:export` then fails if the export or
 sitemap lacks it.
 
+## 4.2 Vercel (secondary host)
+
+Vercel runs the same static export with no base path, because a Vercel project
+serves from the domain root. Verified state: a deployment of `main` builds and
+passes `npm run check:live` at `https://akok-nine.vercel.app`. The project is
+**not linked** to the account yet; linking needs an authenticated CLI session
+(`vercel login`).
+
+Intended policy, matching the repository:
+
+| Branch | Vercel environment |
+| --- | --- |
+| `main` | Production |
+| `dev` | Preview (every push gets a preview URL) |
+
+Linking steps once authenticated:
+
+```bash
+vercel login                 # browser or email, interactive
+cd <repo>
+vercel link                  # create/select the "akok" project
+vercel git connect           # connect github.com/MrObadiahEJ/akok
+vercel env add SITE_URL production   # https://<the-chosen-domain>, origin only
+```
+
+Then in the dashboard set **Settings → Git → Production Branch** to `main`.
+Vercel builds `npm run build` and serves `out/`; `NEXT_PUBLIC_BASE_PATH` must be
+left unset for Vercel.
+
+Plan note: the Vercel **Hobby** plan is limited to personal, non-commercial use
+and allows model training on project content. A commercial client site belongs
+on **Pro**, or stays on GitHub Pages. This is a contractual decision for the
+client, not a technical one.
+
 ## 5. Custom domain
 
 1. Add the domain in **Settings → Pages → Custom domain** (this writes a
