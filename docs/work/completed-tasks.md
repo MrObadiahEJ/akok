@@ -152,4 +152,4 @@
 - **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
 - **Completed:** 2026-12-14T01:32:56Z
 - **Files modified:** src/components/layout/UtilityBar.tsx, src/components/layout/SiteShell.tsx, src/components/layout/Header.tsx, src/components/ui/SectionHeading.tsx, src/components/home/Hero.tsx, tests/unit/chrome.test.tsx
-- **Commit:** PENDING
+- **Commit:** `3bdc2af4ec09653ee52546253f9c685129e9ce64`
