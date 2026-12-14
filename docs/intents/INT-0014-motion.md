@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0014
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-032 build plan](../sprints/s5/sprint-plans/build-plan.md#t-032-add-the-reveal-system-and-the-hero-entrance)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s5/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Brand assets](../BRAND_ASSETS.md), [Feature status](../FEATURE_STATUS.md) (written in T-033)
+- **Completion evidence:** [T-032 completion](../work/completed-tasks.md#t-032-sprint-5), [T-033 completion](../work/completed-tasks.md#t-033-sprint-5)
+- **Code evidence:** [Reveal](../../src/components/motion/Reveal.tsx), [motion CSS](../../src/app/globals.css)
+- **Test evidence:** [Sprint 5 test report](../sprints/s5/sprint-tests/test-report.md)
+- **Documentation evidence:** [Feature status](../FEATURE_STATUS.md), [Quality review §7](../QUALITY_REVIEW.md)
 
 ## Intent
 Add motion that supports hierarchy and orientation, in the register of the
@@ -67,3 +67,5 @@ reduced-motion path a single media query.
 ## Transition history
 - 2026-12-14: created as `proposed` after the client asked for animation.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 5.
+- 2026-12-14: `planned` → `active`; started in sprint 5 (T-032).
+- 2026-12-14: `active` → `realized`; reveal and hero entrance ship with no-JS and reduced-motion guarantees; 205 tests passed at a20636c.

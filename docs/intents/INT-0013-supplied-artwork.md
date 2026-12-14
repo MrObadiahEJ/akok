@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0013
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-030 build plan](../sprints/s5/sprint-plans/build-plan.md#t-030-build-the-brand-derivative-pipeline), [T-031 build plan](../sprints/s5/sprint-plans/build-plan.md#t-031-integrate-the-marks)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s5/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Brand assets](../BRAND_ASSETS.md), [Feature status](../FEATURE_STATUS.md) (written in T-033)
+- **Completion evidence:** [T-030 completion](../work/completed-tasks.md#t-030-sprint-5), [T-031 completion](../work/completed-tasks.md#t-031-sprint-5), [T-033 completion](../work/completed-tasks.md#t-033-sprint-5)
+- **Code evidence:** [brand derivatives](../../public/brand), [artwork map](../../src/content/brand.ts), [ArtworkMark](../../src/components/brand/ArtworkMark.tsx)
+- **Test evidence:** [Sprint 5 test report](../sprints/s5/sprint-tests/test-report.md)
+- **Documentation evidence:** [Brand assets](../BRAND_ASSETS.md)
 
 ## Intent
 The client supplied four traced SVG files in `public/logo/` on 2026-12-14. This
@@ -70,3 +70,5 @@ without discarding the vector masters.
 ## Transition history
 - 2026-12-14: created as `proposed` after the client added the traced SVGs.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 5.
+- 2026-12-14: `planned` → `active`; started in sprint 5 (T-030).
+- 2026-12-14: `active` → `realized`; three derivatives ship (27 kB), sécurité fallback documented, 205 tests passed at a20636c.
