@@ -30,19 +30,45 @@ describe("design system primitives", () => {
     expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
   });
 
-  it("test_wordmark_is_typographic_and_names_the_group", () => {
+  it("test_wordmark_shows_the_group_emblem_and_names_the_link_once", () => {
     const { container } = render(<Wordmark href="/en/" />);
+    const images = container.querySelectorAll("img");
 
-    expect(container.querySelector("img")).toBeNull();
-    expect(screen.getByText("AKOK GROUP")).toBeInTheDocument();
+    expect(images).toHaveLength(1);
+    expect(images[0]).toHaveAttribute("aria-hidden", "true");
+    expect(images[0]?.getAttribute("src")).toBe("/brand/akok-group-mark-128.webp");
+    expect(screen.getByRole("link")).toHaveAccessibleName("AKOK GROUP");
   });
 
-  it("test_entity_mark_exposes_no_image", () => {
+  it("test_entity_mark_keeps_initials_when_no_artwork_is_available", () => {
     const { container } = render(
-      <EntityMark initials="IM" accent="#0b2e59" label="Immobilier" />,
+      <EntityMark initials="SE" accent="#22303f" label="Sécurité" />,
     );
 
     expect(container.querySelector("img")).toBeNull();
-    expect(screen.getByText("IM")).toBeInTheDocument();
+    expect(screen.getByText("SE")).toBeInTheDocument();
+  });
+
+  it("test_entity_mark_uses_artwork_when_supplied", () => {
+    const { container } = render(
+      <EntityMark id="immobilier" initials="IM" accent="#0b2e59" label="Immobilier" />,
+    );
+    const image = container.querySelector("img");
+
+    expect(image).not.toBeNull();
+    expect(image).toHaveAttribute("aria-hidden", "true");
+    expect(image?.getAttribute("src")).toBe("/brand/akok-immobilier-192.webp");
+    expect(image).toHaveAttribute("width", "192");
+    expect(image).toHaveAttribute("height", "182");
+    expect(image).toHaveAttribute("loading", "lazy");
+  });
+
+  it("test_entity_mark_does_not_use_the_traced_securite_file", () => {
+    const { container } = render(
+      <EntityMark id="securite" initials="SE" accent="#22303f" label="Sécurité" />,
+    );
+
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByText("SE")).toBeInTheDocument();
   });
 });

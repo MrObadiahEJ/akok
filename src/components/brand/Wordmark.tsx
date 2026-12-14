@@ -1,11 +1,16 @@
 import Link from "next/link";
 
+import { ArtworkMark } from "@/components/brand/ArtworkMark";
+import { groupMark } from "@/content/brand";
 import { cn } from "@/lib/cn";
 
 /**
- * Typographic wordmark. The client's logo artwork is not in the repository
- * yet, so this deliberately renders text and a letter mark instead of an
- * image: redrawing a supplied logo is outside the brand rules in the brief.
+ * Group lockup: the client's emblem next to the typographic wordmark.
+ *
+ * The emblem is decorative here (the wordmark text carries the name), so it is
+ * hidden from assistive technology and the link keeps a single accessible name.
+ * On the dark footer the emblem sits on a paper plate: the traced mark is dark
+ * navy and would otherwise merge into the background.
  */
 export function Wordmark({
   label = "AKOK GROUP",
@@ -21,15 +26,19 @@ export function Wordmark({
   const content = (
     <>
       <span
-        aria-hidden="true"
         className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-lg border text-sm font-semibold tracking-tight",
+          "grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl",
           tone === "light"
-            ? "border-paper-50/25 bg-paper-50/10 text-brass-300"
-            : "border-ink-900/15 bg-ink-900 text-brass-300",
+            ? "bg-paper-50 ring-1 ring-paper-50/20"
+            : "bg-paper-50 ring-1 ring-ink-900/10",
         )}
       >
-        AK
+        <ArtworkMark
+          artwork={groupMark}
+          decorative
+          priority
+          className="size-9"
+        />
       </span>
       <span className="flex flex-col leading-none">
         <span
@@ -56,7 +65,7 @@ export function Wordmark({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} aria-label={label}>
         {content}
       </Link>
     );

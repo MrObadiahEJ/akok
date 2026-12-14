@@ -174,3 +174,10 @@
 - **Completed:** 2026-12-14T02:16:11Z
 - **Files modified:** public/brand/*, scripts/build-brand-assets.sh, src/content/brand.ts, scripts/check-export.mjs, tests/unit/brand-assets.test.ts
 - **Commit:** `c12ea12a76c95a15ceb58ddbc3c1d834588e2ff3`
+
+## T-031 (sprint 4)
+- **Description:** Integrate the supplied marks with the securite fallback
+- **Intent:** [INT-0013](../intents/INT-0013-supplied-artwork.md)
+- **Completed:** 2026-12-14T02:16:11Z
+- **Files modified:** src/components/brand/ArtworkMark.tsx, Wordmark.tsx, EntityMark.tsx, src/components/home/EntityGrid.tsx, src/components/entity/EntityHero.tsx, tests/unit/ui.test.tsx
+- **Commit:** PENDING
