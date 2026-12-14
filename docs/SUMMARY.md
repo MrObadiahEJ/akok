@@ -11,6 +11,7 @@
 - [Sprint 0](sprints/s0/sprint-meta.md)
 - [Book of Intent](BOOK_OF_INTENT.md)
 - [Deployment](DEPLOYMENT.md)
+- [Quality review](QUALITY_REVIEW.md)
 - [Project Vision](PROJECT_VISION.md)
 - [Sprint 1](sprints/s1/sprint-meta.md)
 - [Sprint 2](sprints/s2/sprint-meta.md)

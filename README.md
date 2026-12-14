@@ -41,6 +41,7 @@ npm run test:unit    # fast feedback loop
 npm run build        # static export into out/
 npm run preview      # serve out/ at http://localhost:4173
 npm run check:export # verify routes, links, sitemap, robots and 404 in out/
+npm run check:live   # verify the deployed site behaves like the export
 ```
 
 `npm run build` runs `scripts/postbuild.mjs`, which writes `out/.nojekyll` and a
@@ -100,11 +101,20 @@ approval remains a human control.
 
 ## Deployment
 
-See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for repository setup, the GitHub
-Pages workflow, the `NEXT_PUBLIC_BASE_PATH` and `SITE_URL` variables, custom
-domains and the optional contact endpoint. `SITE_URL` (origin only) turns
-relative canonical URLs and sitemap entries into absolute ones; unset, the build
-emits relative values rather than guessing a domain.
+The site publishes to <https://mrobadiahej.github.io/akok/> from
+[`github.com/MrObadiahEJ/akok`](https://github.com/MrObadiahEJ/akok). See
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the one-time Pages enablement
+step, the workflow, the `NEXT_PUBLIC_BASE_PATH` and `SITE_URL` variables, custom
+domains and the optional contact endpoint.
+
+`npm run check:live` fetches the published site and asserts every route,
+locale, canonical, sitemap entry and the robots rules — a green build is not
+evidence that the site serves. The browser and accessibility measurements are
+recorded in [`docs/QUALITY_REVIEW.md`](docs/QUALITY_REVIEW.md).
+
+`SITE_URL` (origin only) turns relative canonical URLs and sitemap entries into
+absolute ones; unset, the build emits relative values rather than guessing a
+domain.
 
 ## Project governance
 
