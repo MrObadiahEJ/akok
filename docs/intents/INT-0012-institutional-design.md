@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0012
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-027 build plan](../sprints/s4/sprint-plans/build-plan.md#t-027-raise-the-type-scale-and-add-the-utility-bar), [T-028 build plan](../sprints/s4/sprint-plans/build-plan.md#t-028-restyle-the-entity-portfolio), [T-029 build plan](../sprints/s4/sprint-plans/build-plan.md#t-029-record-the-direction-re-measure-and-close)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s4/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Design direction](../DESIGN_DIRECTION.md), [Quality review](../QUALITY_REVIEW.md) (updated in T-029)
+- **Completion evidence:** [T-027 completion](../work/completed-tasks.md#t-027-sprint-4), [T-028 completion](../work/completed-tasks.md#t-028-sprint-4), [T-029 completion](../work/completed-tasks.md#t-029-sprint-4)
+- **Code evidence:** [utility bar](../../src/components/layout/UtilityBar.tsx), [entity grid](../../src/components/home/EntityGrid.tsx), [tokens](../../src/app/globals.css)
+- **Test evidence:** [Sprint 4 test report](../sprints/s4/sprint-tests/test-report.md)
+- **Documentation evidence:** [Design direction](../DESIGN_DIRECTION.md), [Quality review §6](../QUALITY_REVIEW.md)
 
 ## Intent
 The client supplied a set of international references and named four priorities:
@@ -70,3 +70,5 @@ from hierarchy and restraint, not from more components.
 - 2026-12-14: created as `proposed` with the client's reference list and four
   named priorities.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 4 with the build plan above.
+- 2026-12-14: `planned` → `active`; implementation started in sprint 4 (T-027).
+- 2026-12-14: `active` → `realized`; utility bar, section rules and numbered portfolio shipped, Lighthouse back to 100; 176 tests passed at 7295118.

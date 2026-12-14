@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0011
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-025 build plan](../sprints/s4/sprint-plans/build-plan.md#t-025-publish-the-group-phonewhatsapp-number), [T-026 build plan](../sprints/s4/sprint-plans/build-plan.md#t-026-correct-the-confirmed-and-pending-lists)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s4/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Design direction](../DESIGN_DIRECTION.md), [Quality review](../QUALITY_REVIEW.md) (updated in T-029)
+- **Completion evidence:** [T-025 completion](../work/completed-tasks.md#t-025-sprint-4), [T-026 completion](../work/completed-tasks.md#t-026-sprint-4)
+- **Code evidence:** [site content](../../src/content/site.ts), [contact page](../../src/app/[locale]/contact/page.tsx), [footer](../../src/components/layout/Footer.tsx)
+- **Test evidence:** [Sprint 4 test report](../sprints/s4/sprint-tests/test-report.md)
+- **Documentation evidence:** [Design direction §2](../DESIGN_DIRECTION.md), [Book §7.1](../BOOK_OF_INTENT.md)
 
 ## Intent
 The client supplied the group's official mobile/WhatsApp number on 2026-12-14:
@@ -65,3 +65,5 @@ so it gives visitors a real way to reach the group today.
 ## Transition history
 - 2026-12-14: created as `proposed` after the client supplied the number.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 4 with the build plan above.
+- 2026-12-14: `planned` → `active`; implementation started in sprint 4 (T-025).
+- 2026-12-14: `active` → `realized`; number published from one source in both locales, links verified, pending statements corrected; 176 tests passed at 7295118.
