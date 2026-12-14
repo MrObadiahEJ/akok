@@ -2,7 +2,14 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Container } from "@/components/ui/Container";
-import { routes, entityRoutes, mailboxes } from "@/content/site";
+import {
+  routes,
+  entityRoutes,
+  mailboxes,
+  groupPhoneDisplay,
+  groupPhoneHref,
+  groupWhatsAppHref,
+} from "@/content/site";
 import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
@@ -117,6 +124,24 @@ export function Footer({
             {t.footer.contactHeading}
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
+            <li>
+              <a
+                href={groupPhoneHref}
+                className="font-medium text-paper-200 transition-colors hover:text-brass-300"
+              >
+                {groupPhoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a
+                href={groupWhatsAppHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="text-paper-200/80 transition-colors hover:text-brass-300"
+              >
+                {t.actions.whatsapp}
+              </a>
+            </li>
             <li>
               <a
                 href={`mailto:${mailboxes.group}`}

@@ -3,6 +3,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { NavLinks, navItems } from "@/components/layout/NavLinks";
+import {
+  groupPhoneDisplay,
+  groupPhoneHref,
+  groupWhatsAppHref,
+} from "@/content/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 import { cn } from "@/lib/cn";
@@ -11,10 +16,12 @@ export function MobileMenu({
   locale,
   pathname,
   labels,
+  contactLabels,
 }: {
   locale: Locale;
   pathname: string;
   labels: Dictionary["nav"];
+  contactLabels: { phone: string; whatsapp: string };
 }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -79,6 +86,26 @@ export function MobileMenu({
               onNavigate={() => setOpen(false)}
               className="flex-col items-stretch gap-0"
             />
+            <div className="mt-4 border-t border-ink-900/10 pt-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">
+                {contactLabels.phone}
+              </p>
+              <a
+                href={groupPhoneHref}
+                className="mt-2 inline-flex min-h-11 items-center font-display text-xl text-ink-900"
+              >
+                {groupPhoneDisplay}
+              </a>
+              <a
+                href={groupWhatsAppHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-1 flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-900"
+              >
+                {contactLabels.whatsapp}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </nav>
         </div>
       ) : null}

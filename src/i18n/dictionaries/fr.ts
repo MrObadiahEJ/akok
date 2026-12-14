@@ -86,6 +86,7 @@ export const fr: Dictionary = {
   actions: {
     discoverEntities: "Découvrir nos entités",
     contactGroup: "Contacter le groupe",
+    whatsapp: "Écrire sur WhatsApp",
     viewProjects: "Voir tous les projets",
     viewUpdates: "Voir les actualités",
     backToProjects: "Retour aux projets",
@@ -256,6 +257,7 @@ export const fr: Dictionary = {
       "AKOK Sécurité fournit des services de sécurité et de gardiennage.",
       "La Love and Justice Foundation accompagne les personnes incarcérées par une assistance juridique, médicale, psychologique et matérielle.",
       "Le positionnement annoncé du groupe repose sur des opérations responsables, des solutions concrètes et un développement durable.",
+      "Un numéro WhatsApp et téléphone public est publié sur la page de contact et dans le pied de page.",
     ],
     valuesTitle: "Vision et valeurs",
     valuesLead:
@@ -265,7 +267,7 @@ export const fr: Dictionary = {
       "Dénomination légale officielle, forme juridique et informations d'immatriculation",
       "Siège social enregistré et adresse postale",
       "Date de création, dirigeants et représentants habilités",
-      "Numéros de téléphone, adresses électroniques et comptes sociaux officiels",
+      "Adresses électroniques officielles et liens vers les comptes sociaux",
       "Relation juridique entre l'organisation mère et chaque entité",
     ],
     disclaimer:
@@ -328,9 +330,12 @@ export const fr: Dictionary = {
     privacyLink: "politique de confidentialité",
     provisionalNotice:
       "Les adresses publiées sont provisoires. Confirmez les boîtes officielles de chaque entité avec AKOK GROUP avant la mise en ligne.",
+    phoneLabel: "WhatsApp / Téléphone",
+    phoneBody:
+      "Joignez le groupe directement à ce numéro. Pour une demande écrite, le formulaire oriente votre message vers la bonne entité.",
     asideTitle: "Contacts directs",
     asideBody:
-      "Vous préférez écrire ? Chaque entité dispose d'une adresse provisoire qui sera remplacée par la boîte officielle après confirmation.",
+      "Chaque entité dispose aussi d'une adresse provisoire, qui sera remplacée par la boîte officielle après confirmation.",
     responseNote:
       "Les demandes sont traitées par l'entité concernée. Les délais de réponse dépendent de sa capacité actuelle.",
     submitLabel: "Envoyer le message",

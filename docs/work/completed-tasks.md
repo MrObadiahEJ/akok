@@ -132,3 +132,10 @@
 - **Completed:** 2026-12-14T00:45:39Z
 - **Files modified:** docs/DEPLOYMENT.md, README.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md
 - **Commit:** `1b097d676559366d70d3e235fb273d4606d3436a`
+
+## T-025 (sprint 3)
+- **Description:** Publish the group phone and WhatsApp number from one source
+- **Intent:** [INT-0011](../intents/INT-0011-official-contact-details.md)
+- **Completed:** 2026-12-14T01:32:35Z
+- **Files modified:** src/content/site.ts, src/components/layout/Footer.tsx, src/components/layout/MobileMenu.tsx, src/app/[locale]/contact/page.tsx, src/i18n/dictionaries/*.ts, src/content/approved-claims.ts, tests/unit/contact-details.test.tsx
+- **Commit:** PENDING
