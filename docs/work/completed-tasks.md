@@ -153,3 +153,10 @@
 - **Completed:** 2026-12-14T01:32:56Z
 - **Files modified:** src/components/layout/UtilityBar.tsx, src/components/layout/SiteShell.tsx, src/components/layout/Header.tsx, src/components/ui/SectionHeading.tsx, src/components/home/Hero.tsx, tests/unit/chrome.test.tsx
 - **Commit:** `3bdc2af4ec09653ee52546253f9c685129e9ce64`
+
+## T-028 (sprint 3)
+- **Description:** Restyle the entity portfolio as a numbered institutional set
+- **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
+- **Completed:** 2026-12-14T01:33:10Z
+- **Files modified:** src/components/home/EntityGrid.tsx, tests/unit/home.test.tsx
+- **Commit:** PENDING
