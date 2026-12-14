@@ -1,62 +1,68 @@
 import Link from "next/link";
 
-import { ArtworkMark } from "@/components/brand/ArtworkMark";
-import { groupMark } from "@/content/brand";
+import { Monogram } from "@/components/brand/Monogram";
 import { cn } from "@/lib/cn";
 
 /**
- * Group lockup: the client's emblem next to the typographic wordmark.
+ * Group lockup from the client's interface reference: the gold monogram on a
+ * framed navy plate, followed by a two-line wordmark.
  *
- * The emblem is decorative here (the wordmark text carries the name), so it is
- * hidden from assistive technology and the link keeps a single accessible name.
- * On the dark footer the emblem sits on a paper plate: the traced mark is dark
- * navy and would otherwise merge into the background.
+ * "AKOK" stays in the paper colour and "GROUP" in gold, while the city line
+ * sits under the name in wide-tracked capitals. The link keeps a single
+ * accessible name, so screen readers hear "AKOK GROUP" once instead of the
+ * three stacked fragments.
  */
 export function Wordmark({
   label = "AKOK GROUP",
   href,
   tone = "dark",
+  subtitle,
   className,
 }: {
   label?: string;
   href?: string;
   tone?: "dark" | "light";
+  subtitle?: string;
   className?: string;
 }) {
   const content = (
     <>
       <span
         className={cn(
-          "grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl",
+          "grid size-11 shrink-0 place-items-center rounded-xl border sm:size-12",
           tone === "light"
-            ? "bg-paper-50 ring-1 ring-paper-50/20"
-            : "bg-paper-50 ring-1 ring-ink-900/10",
+            ? "border-brass-500/45 bg-ink-950/40 text-brass-400"
+            : "border-brass-600/40 bg-paper-100 text-brass-600",
         )}
       >
-        <ArtworkMark
-          artwork={groupMark}
-          decorative
-          priority
-          className="size-9"
-        />
+        <Monogram className="size-8" />
       </span>
-      <span className="flex flex-col leading-none">
+      <span className="flex flex-col">
         <span
           className={cn(
-            "font-display text-lg tracking-tight",
+            "font-display text-[1.05rem] leading-none tracking-tight sm:text-[1.15rem]",
             tone === "light" ? "text-paper-50" : "text-ink-900",
           )}
         >
-          {label}
+          {label.split(" ").map((word, index) => (
+            <span key={word + index}>
+              {index > 0 ? " " : null}
+              <span className={index > 0 ? "text-brass-400" : undefined}>
+                {word}
+              </span>
+            </span>
+          ))}
         </span>
-        <span
-          className={cn(
-            "mt-1 text-[0.625rem] font-semibold uppercase tracking-[0.22em]",
-            tone === "light" ? "text-paper-200/70" : "text-ink-500",
-          )}
-        >
-          Group
-        </span>
+        {subtitle ? (
+          <span
+            className={cn(
+              "mt-1.5 text-[0.5rem] font-medium uppercase tracking-[0.26em] sm:text-[0.55rem]",
+              tone === "light" ? "text-brass-300/80" : "text-ink-500",
+            )}
+          >
+            {subtitle}
+          </span>
+        ) : null}
       </span>
     </>
   );

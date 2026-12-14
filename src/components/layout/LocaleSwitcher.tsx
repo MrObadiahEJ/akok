@@ -27,9 +27,9 @@ export function LocaleSwitcher({
     <nav
       aria-label={labels.languageLabel}
       className={cn(
-        "inline-flex items-center rounded-full border p-1",
+        "inline-flex items-center rounded-xl border p-1",
         tone === "light"
-          ? "border-paper-50/25 bg-paper-50/10"
+          ? "border-paper-50/20 bg-paper-50/5"
           : "border-ink-900/15 bg-paper-100",
         className,
       )}
@@ -45,13 +45,13 @@ export function LocaleSwitcher({
             aria-current={isCurrent ? "true" : undefined}
             aria-label={code === "en" ? labels.english : labels.french}
             className={cn(
-              "rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
+              "rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
               isCurrent
                 ? tone === "light"
-                  ? "bg-paper-50 text-ink-950"
+                  ? "bg-brass-500 text-ink-950"
                   : "bg-ink-900 text-paper-50"
                 : tone === "light"
-                  ? "text-paper-200 hover:text-paper-50"
+                  ? "text-paper-200/80 hover:text-paper-50"
                   : "text-ink-600 hover:text-ink-900",
             )}
           >

@@ -54,11 +54,13 @@ function currentPath(pathname: string): string {
 export function NavLinks({
   items,
   pathname,
+  tone = "dark",
   className,
   onNavigate,
 }: {
   items: NavItem[];
   pathname: string;
+  tone?: "dark" | "light";
   className?: string;
   onNavigate?: () => void;
 }) {
@@ -75,10 +77,14 @@ export function NavLinks({
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-ink-900/5 text-ink-900"
-                  : "text-ink-600 hover:text-ink-900",
+                "inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors",
+                tone === "light"
+                  ? isActive
+                    ? "bg-paper-50/10 text-paper-50"
+                    : "text-paper-200/80 hover:bg-paper-50/5 hover:text-paper-50"
+                  : isActive
+                    ? "bg-ink-900/5 text-ink-900"
+                    : "text-ink-600 hover:text-ink-900",
               )}
             >
               {item.label}

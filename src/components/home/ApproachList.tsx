@@ -9,10 +9,7 @@ export function ApproachList({
   copy: Dictionary["home"]["approach"];
 }) {
   return (
-    <section
-      aria-labelledby="approach-title"
-      className="bg-paper-50 py-20 sm:py-24"
-    >
+    <section aria-labelledby="approach-title" className="bg-paper-100 py-20 sm:py-24">
       <Container>
         <SectionHeading
           id="approach-title"
@@ -23,10 +20,14 @@ export function ApproachList({
 
         <Reveal
           as="ol"
-          className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2"
+          className="mt-12 grid gap-4 sm:grid-cols-2"
+          delay={80}
         >
           {copy.items.map((item, index) => (
-            <li key={item.title} className="bg-paper-50 p-7 sm:p-8">
+            <li
+              key={item.title}
+              className="rounded-[1.25rem] border border-ink-900/[0.06] bg-paper-50 p-6 sm:p-7"
+            >
               <span className="text-xs font-semibold tracking-[0.2em] text-brass-600">
                 {String(index + 1).padStart(2, "0")}
               </span>

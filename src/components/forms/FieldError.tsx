@@ -6,7 +6,7 @@ export function FieldError({
   children: React.ReactNode;
 }) {
   return (
-    <p id={id} className="mt-1.5 text-xs font-medium text-rust-600">
+    <p id={id} className="mt-1.5 text-xs font-medium text-rust-300">
       {children}
     </p>
   );

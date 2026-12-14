@@ -3,8 +3,8 @@ import { cn } from "@/lib/cn";
 type Level = 1 | 2 | 3;
 
 const sizes: Record<Level, string> = {
-  1: "text-4xl leading-[1.05] sm:text-5xl lg:text-6xl",
-  2: "text-3xl leading-tight sm:text-4xl",
+  1: "text-4xl leading-[1.06] sm:text-5xl lg:text-6xl",
+  2: "text-[2rem] leading-[1.12] sm:text-4xl lg:text-[2.75rem]",
   3: "text-xl leading-snug sm:text-2xl",
 };
 
@@ -40,17 +40,10 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "eyebrow mb-5 flex items-center gap-3",
+            "eyebrow mb-5",
             tone === "light" ? "text-brass-300" : "text-brass-600",
           )}
         >
-          <span
-            aria-hidden="true"
-            className={cn(
-              "h-px w-8 shrink-0",
-              tone === "light" ? "bg-brass-400/70" : "bg-brass-600/50",
-            )}
-          />
           {eyebrow}
         </p>
       ) : null}

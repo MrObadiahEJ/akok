@@ -8,41 +8,49 @@
  */
 @theme {
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --font-display:
-    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-    "Times New Roman", serif;
+    var(--font-playfair), "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, "Times New Roman", serif;
 
-  --color-ink-950: #070c14;
-  --color-ink-900: #0d1522;
-  --color-ink-800: #16202f;
-  --color-ink-700: #22303f;
-  --color-ink-600: #3a4a5c;
-  --color-ink-500: #5b6b7d;
-  --color-ink-400: #8593a3;
+  /*
+   * Palette sampled from the client's interface reference: deep navy surfaces,
+   * a warm gold accent, a soft cream canvas and near-white cards. The `ink`
+   * scale doubles as text and background; `paper` doubles as canvas and card.
+   */
+  --color-ink-950: #091726;
+  --color-ink-900: #122437;
+  --color-ink-800: #1a3049;
+  --color-ink-700: #2b4560;
+  --color-ink-600: #47607a;
+  --color-ink-500: #566b80;
+  --color-ink-400: #93a5b7;
 
-  --color-paper-50: #fcfaf6;
-  --color-paper-100: #f6f2ea;
-  --color-paper-200: #ece5d8;
-  --color-paper-300: #ddd3c1;
+  --color-paper-50: #fbf9f4;
+  --color-paper-100: #f4f0e6;
+  --color-paper-200: #eae3d5;
+  --color-paper-300: #dcd2be;
 
-  --color-brass-200: #f0e2c2;
-  --color-brass-300: #e3c98f;
-  --color-brass-400: #d4b06a;
-  --color-brass-500: #c09a4f;
-  --color-brass-600: #7f602a;
-  --color-brass-700: #5f4719;
+  --color-brass-200: #f7e8c1;
+  --color-brass-300: #eed69b;
+  --color-brass-400: #e3bd6d;
+  --color-brass-500: #d5a64d;
+  --color-brass-600: #8a631d;
+  --color-brass-700: #785418;
 
-  --color-forest-400: #5f9b74;
-  --color-forest-600: #2f6a4a;
-  --color-forest-800: #14402c;
+  --color-forest-400: #7aa386;
+  --color-forest-600: #4c7559;
+  --color-forest-800: #2c4a37;
 
-  --color-rust-400: #c4683f;
-  --color-rust-600: #9a4526;
+  --color-rust-300: #e8a184;
+  --color-rust-400: #c26a4c;
+  --color-rust-600: #94432b;
 
-  --radius-card: 1rem;
-  --shadow-lift: 0 1px 2px rgb(7 12 20 / 0.06), 0 24px 48px -32px rgb(7 12 20 / 0.35);
+  --radius-card: 1.5rem;
+  --shadow-lift:
+    0 1px 2px rgb(9 23 38 / 0.05), 0 22px 44px -30px rgb(9 23 38 / 0.4);
+  --shadow-bar: 0 18px 40px -28px rgb(9 23 38 / 0.75);
 }
 
 @layer base {
@@ -61,8 +69,19 @@
     background-color: var(--color-paper-50);
     color: var(--color-ink-900);
     font-family: var(--font-sans);
+    font-feature-settings: "cv05" 1, "cv11" 1;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -71,9 +90,10 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brass-600);
-    outline-offset: 3px;
-    border-radius: 2px;
+    /* Dual ring: the navy outline reads on paper, the brass halo on navy. */
+    outline: 2px solid var(--color-ink-950);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-brass-400);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -123,9 +143,9 @@
   }
 
   .eyebrow {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
   }
 

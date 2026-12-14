@@ -14,9 +14,9 @@ export function PartnershipPanel({
   actions: Dictionary["actions"];
 }) {
   return (
-    <section aria-labelledby="partnership-title" className="bg-paper-50 py-20 sm:py-24">
+    <section aria-labelledby="partnership-title" className="bg-paper-100 py-20 sm:py-24">
       <Container>
-        <div className="grid gap-8 rounded-[var(--radius-card)] border border-ink-900/10 bg-paper-100 p-8 sm:p-12 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-8 rounded-[1.5rem] border border-ink-900/[0.06] bg-paper-50 p-8 shadow-[0_1px_2px_rgb(9_23_38/0.04)] sm:p-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-8">
             <p className="eyebrow text-brass-600">{copy.eyebrow}</p>
             <h2

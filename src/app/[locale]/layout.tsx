@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { WebsiteJsonLd } from "@/components/seo/WebsiteJsonLd";
 import { routes } from "@/content/site";
+import { inter, playfair } from "@/lib/fonts";
 import { localizedPublicUrl } from "@/lib/site-url";
 import {
   defaultLocale,
@@ -56,7 +57,10 @@ export default async function LocaleLayout({
   const dictionary = getDictionary(locale);
 
   return (
-    <html lang={locale} className="h-full">
+    <html
+      lang={locale}
+      className={`h-full ${inter.variable} ${playfair.variable}`}
+    >
       <head>
         <WebsiteJsonLd />
       </head>

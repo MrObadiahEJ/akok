@@ -118,17 +118,18 @@ export const fr: Dictionary = {
   },
   home: {
     hero: {
-      eyebrow: "AKOK GROUP",
-      title: "Un groupe, trois engagements : construire, protéger, accompagner.",
-      lead: "AKOK GROUP réunit le développement immobilier, les services de sécurité et des initiatives à impact social autour d'un engagement commun : des opérations responsables, des solutions concrètes et un développement durable.",
-      primaryCta: "Découvrir nos entités",
-      secondaryCta: "Contacter le groupe",
+      eyebrow: "Holding multi-activités · Yaoundé, Cameroun",
+      title: "Bâtir, protéger et élever durablement en Afrique centrale.",
+      lead: "Ancré à Yaoundé, AKOK GROUP fédère trois entités complémentaires au service des familles, des institutions et des entreprises : le développement immobilier, les services de sécurité et des initiatives à impact social.",
+      primaryCta: "Découvrir AKOK Immobilier",
+      secondaryCta: "Explorer AKOK Sécurité",
+      tertiaryCta: "Love and Justice Foundation",
       statusNote:
         "Première version publique. Les informations confirmées sont signalées comme telles ; les projets encore en cours d'approbation sont présentés comme des propositions.",
     },
     intro: {
-      eyebrow: "Le groupe",
-      title: "Une plateforme pour trois activités complémentaires",
+      eyebrow: "Gouvernance & ancrage",
+      title: "Une signature de confiance",
       body: "AKOK GROUP coordonne une entreprise immobilière, une entreprise de services de sécurité et une fondation à impact social. Chaque entité conserve son identité, ses services et son canal de contact, tout en partageant l'exigence d'opérations responsables du groupe.",
       secondBody:
         "Ce site est le point d'entrée principal du groupe. Il présente l'organisation, explique chaque activité et oriente chaque demande vers la bonne équipe.",
@@ -139,9 +140,9 @@ export const fr: Dictionary = {
       ],
     },
     entities: {
-      eyebrow: "Nos entités",
-      title: "Trois entités, trois missions",
-      lead: "Choisissez l'activité qui vous concerne. Chaque section présente le périmètre de l'entité, ses limites actuelles et la manière de la joindre.",
+      eyebrow: "Architecture du groupe",
+      title: "Nos trois piliers d'activité",
+      lead: "Sélectionnez une entité pour consulter son offre détaillée, ses limites actuelles et son espace de prise de contact dédié.",
     },
     projects: {
       eyebrow: "Initiatives phares",

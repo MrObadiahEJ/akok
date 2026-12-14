@@ -30,13 +30,13 @@ describe("design system primitives", () => {
     expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
   });
 
-  it("test_wordmark_shows_the_group_emblem_and_names_the_link_once", () => {
+  it("test_wordmark_shows_the_group_monogram_and_names_the_link_once", () => {
     const { container } = render(<Wordmark href="/en/" />);
-    const images = container.querySelectorAll("img");
+    const monogram = container.querySelector("svg");
 
-    expect(images).toHaveLength(1);
-    expect(images[0]).toHaveAttribute("aria-hidden", "true");
-    expect(images[0]?.getAttribute("src")).toBe("/brand/akok-group-mark-128.webp");
+    expect(container.querySelector("img")).toBeNull();
+    expect(monogram).not.toBeNull();
+    expect(monogram).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("link")).toHaveAccessibleName("AKOK GROUP");
   });
 
