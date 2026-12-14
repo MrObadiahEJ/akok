@@ -125,3 +125,10 @@
 - **Completed:** 2026-12-14T00:45:39Z
 - **Files modified:** scripts/check-live.mjs, scripts/check-live.d.mts, package.json, tests/unit/live-check.test.ts
 - **Commit:** `27377dc42bf1c05af4faa5d1e59bfcadcab96995`
+
+## T-024 (sprint 2)
+- **Description:** Document the real remote, the Pages setting and the live check
+- **Intent:** [INT-0010](../intents/INT-0010-hosted-delivery.md)
+- **Completed:** 2026-12-14T00:45:39Z
+- **Files modified:** docs/DEPLOYMENT.md, README.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md
+- **Commit:** PENDING

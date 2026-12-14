@@ -1,52 +1,51 @@
 # Deployment — GitHub Pages
 
-The site is a static export (`out/`) and needs no server. This guide covers a
-GitHub Pages project site (`https://<user>.github.io/<repo>/`) and a custom
-domain. All commands run from the repository root.
+The site is a static export (`out/`) and needs no server. It is published from
+**`github.com/MrObadiahEJ/akok`** as a GitHub Pages project site:
 
-## 1. Publish the repository
-
-The local repository has the project history on the `dev` branch. `main` holds
-only the Sprint 0 substrate commit — the site and the Pages workflow live on
-`dev` and reach `main` through the sprint checkpoint.
-
-```bash
-# Create the empty repository on GitHub first (no README), then:
-git remote add origin git@github.com:<owner>/<repo>.git
-git push -u origin dev
-git push -u origin main
-
-# Open a dev -> main pull request on GitHub and merge it.
-# The Pages workflow only exists on dev until that merge, so no deployment
-# can run before it. After the merge, main holds the site and the workflow.
+```
+https://mrobadiahej.github.io/akok/
 ```
 
-From then on, merge `dev` into `main` at each sprint boundary. Never push
-directly to `main` with unreviewed work.
+All commands run from the repository root.
 
-The Sprint Loops profile currently records provider `local-only`
-(`docs/work/remote-profile.md`). Convergence never rewrites an existing
-profile. To let future sprints open `dev → main` checkpoints automatically, edit
-that file and set `provider: github` once `origin` exists, then run:
+## 1. Repository state
+
+| Branch | Role |
+| --- | --- |
+| `main` | published branch; the Pages workflow runs only here |
+| `dev` | work branch; every sprint lands here first |
+
+`main` carries the sprint checkpoint merge. Opening a pull request from `dev` to
+`main` and merging it is the publishing action; the protocol's remote profile
+(`docs/work/remote-profile.md`) records `provider: github` and
+`mergePolicy: human-approve`.
 
 ```bash
-bash scripts/check-substrate.sh   # expects substrate-complete
+git switch dev && git push origin dev
+# Open dev -> main on GitHub and merge, or locally:
+git switch main && git merge --no-ff dev && git push origin main
 ```
 
-## 2. Enable GitHub Pages
+## 2. Enable Pages (one-time, required)
+
+The workflow cannot do this with the default `GITHUB_TOKEN`; the first run
+failed at **Configure Pages** for exactly this reason.
 
 1. Repository → **Settings** → **Pages**.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Re-run the workflow: **Actions → Deploy to GitHub Pages → Re-run all jobs**
+   (or push any commit to `main`).
 
 No branch or folder selection is needed: `.github/workflows/deploy-pages.yml`
-builds, tests, verifies and publishes the export.
+builds, tests, verifies and publishes the artifact.
 
-## 3. How the sub-path is handled
+## 3. The sub-path, and why it matters here
 
-A project site is served from `/<repo>/`. The workflow reads the path from
-`actions/configure-pages` and passes it to the build as
-`NEXT_PUBLIC_BASE_PATH`. `next.config.ts` applies it as `basePath`, so links and
-assets are prefixed automatically. Do not hard-code a repository name.
+A project site is served from `/akok/`. `actions/configure-pages` reports that
+path and the workflow passes it as `NEXT_PUBLIC_BASE_PATH`; `next.config.ts`
+applies it as `basePath`, so every link and asset is prefixed. The value for
+this repository is `/akok`.
 
 Local equivalents:
 
@@ -54,113 +53,121 @@ Local equivalents:
 # Root-relative build (custom domain or user site)
 npm run build && npm run preview          # http://localhost:4173/en/
 
-# Project-site build
-NEXT_PUBLIC_BASE_PATH=/akok-group npm run build
-NEXT_PUBLIC_BASE_PATH=/akok-group npm run preview
-# http://localhost:4173/akok-group/en/
+# Exactly what Pages builds
+NEXT_PUBLIC_BASE_PATH=/akok npm run build
+NEXT_PUBLIC_BASE_PATH=/akok npm run preview
+# http://localhost:4173/akok/en/
 ```
 
-`npm run check:export` verifies that every internal link resolves, that all 20
-public routes exist, that `sitemap.xml` lists each one exactly once, that
-`robots.txt` does not advertise a guessed origin, that no image-optimizer URL
-survived the export and that the client reference images were pruned. Use it
-with the same environment variables as the build:
+## 4. Verification
+
+Three layers, each answering a different question:
+
+| Command | Question |
+| --- | --- |
+| `npm test` | does the code behave (unit, integration, export suites)? |
+| `npm run check:export` | are the files in `out/` complete and internally consistent? |
+| `npm run check:live` | does the **served** site behave like the export? |
+
+`check:export` verifies all 20 routes, the sitemap (one `<loc>` per route, all
+resolving), `robots.txt` (no guessed origin), link integrity, the absence of
+image-optimizer URLs and that the client reference images were pruned. Use it
+with the same environment as the build:
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/akok-group npm run check:export
-SITE_URL=https://example.org npm run check:export -- --site-url https://example.org
+NEXT_PUBLIC_BASE_PATH=/akok npm run check:export
+SITE_URL=https://mrobadiahej.github.io npm run check:export -- --site-url https://mrobadiahej.github.io
 ```
 
-### 3.1 Canonical URLs, sitemap and robots
+`check:live` fetches the deployed site (default
+`https://mrobadiahej.github.io/akok`, override with an argument) and asserts 20
+routes return 200 with the right `<html lang>`, each page has a canonical link,
+every sitemap entry resolves, `robots.txt` allows crawling, an unknown path
+returns 404, and a GitHub sign-in page is never mistaken for the site:
 
-`SITE_URL` is an optional public origin (`https://example.org`, no path). It
-changes three outputs:
+```bash
+npm run check:live                                  # the deployed project site
+npm run check:live -- http://localhost:4173          # the local preview
+```
+
+If Pages is disabled, this command fails with 404s and prints the setting to
+change — that is the correct signal, not a code defect.
+
+### 4.1 Canonical URLs, sitemap and robots
+
+`SITE_URL` is an optional public **origin** (`https://mrobadiahej.github.io`, no
+path). It changes three outputs:
 
 | `SITE_URL` | canonical / hreflang | `sitemap.xml` | `robots.txt` |
 | --- | --- | --- | --- |
-| unset | relative URLs (`/en/projects/`) | relative `<loc>` entries | no `Sitemap:` line |
-| set | absolute URLs (`https://example.org/en/projects/`) | absolute `<loc>` entries | `Sitemap: https://example.org/sitemap.xml` |
+| unset | relative URLs (`/akok/en/projects/`) | relative `<loc>` entries | no `Sitemap:` line |
+| set | absolute URLs (`https://mrobadiahej.github.io/akok/en/projects/`) | absolute `<loc>` entries | `Sitemap: …/sitemap.xml` |
 
-Relative output is valid and is the honest default while the domain is
-unconfirmed: the build never invents an origin. Set it in the Pages workflow as
-a repository variable once the final address is known:
+Relative output is valid, so the default build is honest while the domain is
+unconfirmed. To publish absolute URLs, add a repository variable:
 
 ```bash
 # Settings → Secrets and variables → Actions → Variables → New repository variable
-SITE_URL=https://akokgroup.example
+SITE_URL=https://mrobadiahej.github.io
 ```
 
-The sitemap is generated from `src/content/indexable.ts`, and each page's
-canonical and `hreflang` come from `src/lib/metadata.ts`. Adding a route means
-adding it to `src/content/site.ts` and `src/content/indexable.ts`; the export
-check then fails if it is missing from `out/` or from the sitemap.
+The sitemap comes from `src/content/indexable.ts`; canonical and `hreflang` come
+from `src/lib/metadata.ts`. A new route must be added to `src/content/site.ts`
+and `src/content/indexable.ts`, and `check:export` then fails if the export or
+sitemap lacks it.
 
-## 4. Custom domain
+## 5. Custom domain
 
 1. Add the domain in **Settings → Pages → Custom domain** (this writes a
-   `CNAME` file into the published artifact; the workflow keeps working).
-2. At the DNS provider, point the domain at GitHub Pages using the records the
-   provider documents. GitHub's documented values, not guessed ones, must be
-   used; typical shapes are:
-   - apex/root domain → `A` records to GitHub Pages addresses, or an `ALIAS`/
-     `ANAME` record where the provider supports it;
-   - `www` → `CNAME` to `<owner>.github.io`.
+   `CNAME` into the artifact).
+2. At the DNS provider, use GitHub's documented records, not guessed ones:
+   - apex/root → `A` records to GitHub Pages addresses, or `ALIAS`/`ANAME`
+     where supported;
+   - `www` → `CNAME` to `mrobadiahej.github.io`.
 3. Enable **Enforce HTTPS** once the certificate is issued.
 
-With a custom domain, `configure-pages` reports an empty base path and the site
-is built root-relative. Update the protocol's `docs/work/remote-profile.md` and
-this document if the canonical address changes.
+With a custom domain, `configure-pages` reports an empty base path, the site is
+built root-relative, and `SITE_URL` becomes the domain origin. Update
+`docs/work/remote-profile.md` and this document when the address changes.
 
-## 5. Contact form endpoint (optional)
-
-The contact form works without a backend in two modes:
+## 6. Contact form endpoint (optional)
 
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Behaviour |
 | --- | --- |
 | empty / unset | opens the visitor's mail client with a pre-filled message addressed to the selected entity |
 | set to an HTTPS URL | `POST` JSON to that endpoint (name, email, phone, category, message, consent, recipient, locale) |
 
-To enable endpoint delivery on Pages:
+The value is a public build-time variable and appears in client code; it must
+not contain a secret. Provider-side spam protection and data-processing terms
+must be reviewed before launch. The six enquiry categories and the provisional
+`.example` mailboxes live in `src/content/contact.ts` and `src/content/site.ts`.
 
-1. Create the endpoint with a form provider that accepts JSON POST and supports
-   spam protection (for example Formspree, Web3Forms or a serverless function).
-2. Repository → **Settings → Secrets and variables → Actions → Variables →
-   New repository variable**.
-3. Name it `NEXT_PUBLIC_CONTACT_ENDPOINT` and set the URL.
-4. Re-run the workflow.
+## 7. First-deploy checklist
 
-The value is a public build-time variable (it appears in client code); it must
-not contain a secret. Provider-side spam protection and data processing terms
-must be reviewed before launch.
-
-The six enquiry categories and their provisional mailboxes live in
-`src/content/contact.ts` and `src/content/site.ts`. Replace the `.example`
-addresses with the client's official mailboxes before publication.
-
-## 6. First-deploy checklist
-
-- [ ] Repository exists and `main` is pushed.
-- [ ] Pages source is **GitHub Actions**.
+- [x] Repository is public and `main` is pushed.
+- [ ] **Pages source is `GitHub Actions`** — the one manual step.
 - [ ] Workflow run is green (`Actions → Deploy to GitHub Pages`).
-- [ ] `/en/` and `/fr/` load under the published address.
+- [ ] `https://mrobadiahej.github.io/akok/en/` and `/fr/` load.
+- [ ] `npm run check:live` exits 0.
 - [ ] Language switch keeps the current page.
 - [ ] Contact form opens a mail draft with the right recipient (or posts to the
       configured endpoint).
 - [ ] `/en/privacy/`, `/fr/privacy/`, `/en/legal/`, `/fr/legal/` load.
 - [ ] `/en/projects/`, `/fr/projects/`, `/en/news/`, `/fr/news/` load.
-- [ ] `sitemap.xml` and `robots.txt` are published; `SITE_URL` is set when a
-      final domain exists.
+- [ ] `sitemap.xml` and `robots.txt` are published.
 - [ ] `404.html` renders for an unknown path.
 - [ ] Placeholder mailboxes, pending legal text and provisional accents have
       been reviewed with the client.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| CSS/JS 404s on a project site | build ran without the base path | re-run with `NEXT_PUBLIC_BASE_PATH=/<repo>` |
-| Broken links after renaming the repo | stale build artifact | push a new commit or re-run the workflow |
+| Run fails at **Configure Pages** | Pages not enabled on the repository | Settings → Pages → Source → GitHub Actions, then re-run |
+| `check:live` returns 404 everywhere | Pages disabled, or the deploy never succeeded | fix the run first; the checker targets the live site |
+| CSS/JS 404s on the project site | build ran without the base path | build with `NEXT_PUBLIC_BASE_PATH=/akok` |
+| Broken links after renaming the repo | stale build artifact | re-run the workflow |
 | `_next/` paths 404 | `.nojekyll` missing | ensure `scripts/postbuild.mjs` ran; check `out/.nojekyll` |
-| Pages deployment rejected | Pages source not set to Actions | Settings → Pages → Source → GitHub Actions |
+| Sitemap lists paths without `/akok` | `SITE_URL` includes a path, or the base path is unset | `SITE_URL` is an origin only; set `NEXT_PUBLIC_BASE_PATH=/akok` |
 | Contact mail opens with the wrong address | placeholder mailboxes not replaced | edit `src/content/site.ts` |
 | Custom domain loops | DNS not propagated or HTTPS not enforced yet | verify records, then enable HTTPS |
