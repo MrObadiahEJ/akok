@@ -104,3 +104,31 @@
 - **Completed:** 2026-12-14T00:13:23Z
 - **Files modified:** docs/BOOK_OF_INTENT.md, docs/DEPLOYMENT.md, README.md, .env.example, scripts/check-export.mjs, scripts/postbuild.mjs, tests/unit/deployment.test.ts, tests/unit/contact-form.test.tsx, tests/unit/export-lock.test.ts
 - **Commit:** `e0b63419ee98a27ea42b1999624a1a5db200f4ac`
+
+## T-021 (sprint 3)
+- **Description:** Fix the footer mailbox layout and lock the contract
+- **Intent:** [INT-0009](../intents/INT-0009-presentation-fixes.md)
+- **Completed:** 2026-12-14T00:44:35Z
+- **Files modified:** src/components/layout/Footer.tsx, tests/unit/chrome.test.tsx
+- **Commit:** `9323b9a86c028d9c1b9f0d3fb3b13eaee817bcb3`
+
+## T-022 (sprint 3)
+- **Description:** Record the browser accessibility and responsive review
+- **Intent:** [INT-0009](../intents/INT-0009-presentation-fixes.md)
+- **Completed:** 2026-12-14T00:44:36Z
+- **Files modified:** docs/QUALITY_REVIEW.md, docs/SUMMARY.md, README.md, tests/unit/deployment.test.ts
+- **Commit:** `0221479ffb79277b7cd1a9ca4fab20c8b2505b50`
+
+## T-023 (sprint 3)
+- **Description:** Add the deployed-site checker and its unit tests
+- **Intent:** [INT-0010](../intents/INT-0010-hosted-delivery.md)
+- **Completed:** 2026-12-14T00:45:39Z
+- **Files modified:** scripts/check-live.mjs, scripts/check-live.d.mts, package.json, tests/unit/live-check.test.ts
+- **Commit:** `27377dc42bf1c05af4faa5d1e59bfcadcab96995`
+
+## T-024 (sprint 3)
+- **Description:** Document the real remote, the Pages setting and the live check
+- **Intent:** [INT-0010](../intents/INT-0010-hosted-delivery.md)
+- **Completed:** 2026-12-14T00:45:39Z
+- **Files modified:** docs/DEPLOYMENT.md, README.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md
+- **Commit:** `1b097d676559366d70d3e235fb273d4606d3436a`

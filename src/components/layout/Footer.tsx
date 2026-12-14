@@ -70,7 +70,7 @@ export function Footer({
   return (
     <footer className="mt-24 bg-ink-950 text-paper-200">
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <Wordmark tone="light" href={localizedPath(locale, routes.home)} />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper-200/80">
             {t.footer.tagline}
@@ -112,7 +112,7 @@ export function Footer({
           <FooterColumn title={t.footer.legalHeading} links={legalLinks} />
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-3">
           <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-paper-200/60">
             {t.footer.contactHeading}
           </h2>
@@ -120,7 +120,7 @@ export function Footer({
             <li>
               <a
                 href={`mailto:${mailboxes.group}`}
-                className="break-all text-paper-200 transition-colors hover:text-brass-300"
+                className="break-words text-paper-200 transition-colors hover:text-brass-300"
               >
                 {mailboxes.group}
               </a>

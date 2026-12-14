@@ -41,7 +41,7 @@ describe("deployment documentation", () => {
       "GitHub Actions",
       "NEXT_PUBLIC_BASE_PATH",
       "Custom domain",
-      "local-only",
+      "remote-profile.md",
       "NEXT_PUBLIC_CONTACT_ENDPOINT",
     ]) {
       expect(deploymentDoc).toContain(phrase);
@@ -56,7 +56,7 @@ describe("discoverability documentation", () => {
 
   it("test_deployment_docs_explain_site_url", () => {
     expect(deploymentDoc).toContain("SITE_URL");
-    expect(deploymentDoc).toMatch(/optional public origin/i);
+    expect(deploymentDoc).toMatch(/optional public \*\*origin\*\*/i);
     expect(deploymentDoc).toContain("sitemap.xml");
     expect(deploymentDoc).toContain("robots.txt");
   });
@@ -79,5 +79,64 @@ describe("discoverability documentation", () => {
     expect(readme).toContain("src/content/indexable.ts");
     expect(readme).toContain("src/content/updates.ts");
     expect(readme).toContain("src/content/approved-claims.ts");
+  });
+});
+
+describe("quality review record", () => {
+  const review = readFileSync(path.join(root, "docs", "QUALITY_REVIEW.md"), "utf8");
+
+  it("test_quality_review_states_viewports_routes_and_date", () => {
+    expect(review).toContain("2026-12-14");
+    expect(review).toContain("1215 px");
+    expect(review).toContain("390");
+    for (const route of ["/en/", "/fr/news/", "/en/projects/", "/en/contact/"]) {
+      expect(review).toContain(route);
+    }
+  });
+
+  it("test_quality_review_records_the_measured_focus_ring", () => {
+    expect(review).toContain("2px solid rgb(127, 96, 42)");
+    expect(review).toContain("skip link");
+    expect(review).toContain("wordmark");
+  });
+
+  it("test_quality_review_names_what_remains_unmeasured", () => {
+    for (const phrase of ["Screen-reader", "zoom", "High Contrast"]) {
+      expect(review).toContain(phrase);
+    }
+  });
+
+  it("test_quality_review_records_the_footer_defect_and_fix", () => {
+    expect(review).toContain("break-all");
+    expect(review).toContain("break-words");
+    expect(review).toContain("184");
+  });
+});
+
+describe("live check documentation", () => {
+  it("test_live_check_script_is_wired_into_package_json", () => {
+    const pkg = readFileSync(path.join(root, "package.json"), "utf8");
+    expect(pkg).toContain('"check:live"');
+    expect(pkg).toContain("scripts/check-live.mjs");
+  });
+});
+
+describe("real delivery documentation", () => {
+  it("test_deployment_docs_name_the_real_repository_and_url", () => {
+    expect(deploymentDoc).toContain("github.com/MrObadiahEJ/akok");
+    expect(deploymentDoc).toContain("https://mrobadiahej.github.io/akok/");
+    expect(deploymentDoc).toContain("/akok");
+  });
+
+  it("test_deployment_docs_give_the_pages_enablement_step", () => {
+    expect(deploymentDoc).toContain("**Settings**");
+    expect(deploymentDoc).toContain("**Pages**");
+    expect(deploymentDoc).toContain("GitHub Actions");
+    expect(deploymentDoc).toContain("Re-run all jobs");
+  });
+
+  it("test_deployment_docs_describe_the_live_check", () => {
+    expect(deploymentDoc).toContain("npm run check:live");
+    expect(deploymentDoc).toContain("mrobadiahej.github.io");
   });
 });

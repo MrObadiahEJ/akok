@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { mailboxes } from "@/content/site";
 import { en } from "@/i18n/dictionaries/en";
 
 vi.mock("next/navigation", () => ({
@@ -151,5 +152,41 @@ describe("navigation coverage for the new routes", () => {
       "href",
       "/en/news",
     );
+  });
+});
+
+describe("footer layout contract", () => {
+  const renderShell = () =>
+    render(
+      <SiteShell locale="en" labels={en}>
+        <p>Content</p>
+      </SiteShell>,
+    );
+
+  it("test_footer_grid_columns_are_three_two_two_two_three", () => {
+    const { container } = renderShell();
+    const footer = container.querySelector("footer") as HTMLElement;
+    const grid = footer.querySelector(".container-page") as HTMLElement;
+    const columns = [...grid.children].map(
+      (child) => child.className.match(/lg:col-span-\d+/)?.[0],
+    );
+
+    expect(columns).toEqual([
+      "lg:col-span-3",
+      "lg:col-span-2",
+      "lg:col-span-2",
+      "lg:col-span-2",
+      "lg:col-span-3",
+    ]);
+    expect(grid.className).toContain("lg:grid-cols-12");
+  });
+
+  it("test_footer_mail_link_wraps_at_word_boundaries", () => {
+    const { container } = renderShell();
+    const mail = container.querySelector('a[href^="mailto:"]') as HTMLElement;
+
+    expect(mail.className).toContain("break-words");
+    expect(mail.className).not.toContain("break-all");
+    expect(mail.getAttribute("href")).toBe(`mailto:${mailboxes.group}`);
   });
 });
