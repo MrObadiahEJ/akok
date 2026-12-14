@@ -139,3 +139,10 @@
 - **Completed:** 2026-12-14T01:32:35Z
 - **Files modified:** src/content/site.ts, src/components/layout/Footer.tsx, src/components/layout/MobileMenu.tsx, src/app/[locale]/contact/page.tsx, src/i18n/dictionaries/*.ts, src/content/approved-claims.ts, tests/unit/contact-details.test.tsx
 - **Commit:** `b4495903d57cb509d8824b3d9150383296e67d62`
+
+## T-026 (sprint 3)
+- **Description:** Correct the confirmed and pending lists for the phone number
+- **Intent:** [INT-0011](../intents/INT-0011-official-contact-details.md)
+- **Completed:** 2026-12-14T01:32:55Z
+- **Files modified:** src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, docs/BOOK_OF_INTENT.md
+- **Commit:** PENDING
