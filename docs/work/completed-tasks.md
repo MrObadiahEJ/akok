@@ -159,4 +159,4 @@
 - **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
 - **Completed:** 2026-12-14T01:33:10Z
 - **Files modified:** src/components/home/EntityGrid.tsx, tests/unit/home.test.tsx
-- **Commit:** PENDING
+- **Commit:** `f9e54f60fa5fc1d14de5764d97c724735d6f9600`
