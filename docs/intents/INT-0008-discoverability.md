@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0008
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-018 build plan](../sprints/s2/sprint-plans/build-plan.md#t-018-generate-sitemap-robots-canonical-and-hreflang-metadata), [T-019 build plan](../sprints/s2/sprint-plans/build-plan.md#t-019-isolate-the-base-path-build-and-add-the-approved-claims-registry)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s2/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Book of Intent](../BOOK_OF_INTENT.md), [Deployment](../DEPLOYMENT.md) (updated in T-020)
+- **Completion evidence:** [T-018 completion](../work/completed-tasks.md#t-018-sprint-2), [T-019 completion](../work/completed-tasks.md#t-019-sprint-2), [T-020 completion](../work/completed-tasks.md#t-020-sprint-2)
+- **Code evidence:** [sitemap](../../src/app/sitemap.ts), [robots](../../src/app/robots.ts), [metadata helper](../../src/lib/metadata.ts), [site url](../../src/lib/site-url.ts), [approved claims](../../src/content/approved-claims.ts)
+- **Test evidence:** [Sprint 2 test report](../sprints/s2/sprint-tests/test-report.md)
+- **Documentation evidence:** [Deployment §3.1](../DEPLOYMENT.md), [Book of Intent §3.7](../BOOK_OF_INTENT.md)
 
 ## Intent
 Make the exported site discoverable and make its verification trustworthy as the
@@ -69,3 +69,5 @@ value of every subsequent green run.
 ## Transition history
 - 2026-12-14: created as `proposed`.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 2 with the build plan above.
+- 2026-12-14: `planned` → `active`; implementation started in sprint 2 (T-018).
+- 2026-12-14: `active` → `realized`; sitemap, robots, canonical/hreflang, export isolation and the claims registry all verified; 137 tests passed at c5774ec.

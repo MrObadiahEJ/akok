@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0007
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-015 build plan](../sprints/s2/sprint-plans/build-plan.md#t-015-build-the-project-portfolio-page), [T-016 build plan](../sprints/s2/sprint-plans/build-plan.md#t-016-build-the-updates-page-with-an-honest-empty-state), [T-017 build plan](../sprints/s2/sprint-plans/build-plan.md#t-017-wire-the-new-routes-through-navigation-and-locale-switching)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s2/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Book of Intent](../BOOK_OF_INTENT.md), [Deployment](../DEPLOYMENT.md) (updated in T-020)
+- **Completion evidence:** [T-015 completion](../work/completed-tasks.md#t-015-sprint-2), [T-016 completion](../work/completed-tasks.md#t-016-sprint-2), [T-017 completion](../work/completed-tasks.md#t-017-sprint-2), [T-020 completion](../work/completed-tasks.md#t-020-sprint-2)
+- **Code evidence:** [project content](../../src/content/projects.ts), [updates content](../../src/content/updates.ts), [projects page](../../src/app/[locale]/projects/page.tsx), [news page](../../src/app/[locale]/news/page.tsx)
+- **Test evidence:** [Sprint 2 test report](../sprints/s2/sprint-tests/test-report.md)
+- **Documentation evidence:** [Book of Intent §3.6](../BOOK_OF_INTENT.md), [README](../../README.md)
 
 ## Intent
 Complete the information architecture the vision describes but Phase 1 deferred:
@@ -70,3 +70,5 @@ section after launch. It also removes the dead end where the homepage says
 ## Transition history
 - 2026-12-14: created as `proposed` to cover the deferred Phase 1 IA items.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 2 with the build plan above.
+- 2026-12-14: `planned` → `active`; implementation started in sprint 2 (T-015).
+- 2026-12-14: `active` → `realized`; both routes ship in both locales with proposal labels, an explicit empty state and navigation coverage; 137 tests passed at c5774ec.
