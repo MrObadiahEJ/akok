@@ -174,6 +174,7 @@ a provisional-notice banner.
 | M3 — Engagement | contact form, privacy and legal pages | delivered in Sprint 0 |
 | M4 — Delivery | Pages workflow, export verification, deployment docs | delivered in Sprint 0 |
 | M4b — Information architecture | project portfolio, updates index, sitemap, robots, canonical and hreflang | delivered in Sprint 2 |
+| M4c — Hosted delivery | repository published publicly, live-site checker, deployment guide | delivered in Sprint 3; **Pages enablement pending** |
 | M5 — Client review | replace placeholders with approved facts, logos, photographs and mailboxes | **blocked on client input** |
 | M6 — Publishing depth | news, project portfolio, galleries, impact reporting | future sprint, not planned |
 | M7 — Fundraising | donation flow only after legal, payment-provider and accountability approval | future, gated |
@@ -203,6 +204,17 @@ a provisional-notice banner.
   text, CSS and the Next.js runtime needed for the menu and form.
 - Images, when supplied, must be optimized and given meaningful alternative
   text; decorative graphics stay `aria-hidden`.
+
+### 7.1 Delivery state
+
+The repository is public at `github.com/MrObadiahEJ/akok`; `dev` and `main` are
+pushed and `main` carries the sprint checkpoint. The first Pages run failed at
+`actions/configure-pages` because Pages is not enabled on the repository — a
+one-time repository setting the workflow cannot make with the default
+`GITHUB_TOKEN`. Until it is set, the published URL
+(`https://mrobadiahej.github.io/akok/`) returns 404; `npm run check:live`
+reports that state rather than assuming success. Enabling Pages and re-running
+the workflow is the only remaining delivery step.
 
 ## 8. Security and privacy decisions
 
@@ -242,6 +254,10 @@ Projects and updates: an approved project record for each initiative, including
 its official name, status, authorisations, partners, funding model and schedule;
 which entity may publish first; an approved first announcement, if any; the
 publishing cadence and who signs off each update; whether a feed is wanted.
+
+Delivery: who administers the GitHub repository and its Pages setting; whether a
+custom domain is planned and who controls its DNS; whether an approved first
+release should be announced.
 
 Brand and delivery: production logo files (vector or transparent raster); domain
 and extension; hosting ownership; official mailboxes; final accent colours;

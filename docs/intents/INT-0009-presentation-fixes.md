@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0009
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-021 build plan](../sprints/s3/sprint-plans/build-plan.md#t-021-fix-the-footer-mailbox-layout), [T-022 build plan](../sprints/s3/sprint-plans/build-plan.md#t-022-record-the-browser-review)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s3/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Quality review](../QUALITY_REVIEW.md), [Deployment](../DEPLOYMENT.md) (written in T-022/T-024)
+- **Completion evidence:** [T-021 completion](../work/completed-tasks.md#t-021-sprint-3), [T-022 completion](../work/completed-tasks.md#t-022-sprint-3)
+- **Code evidence:** [Footer](../../src/components/layout/Footer.tsx), [chrome tests](../../tests/unit/chrome.test.tsx)
+- **Test evidence:** [Sprint 3 test report](../sprints/s3/sprint-tests/test-report.md)
+- **Documentation evidence:** [Quality review](../QUALITY_REVIEW.md)
 
 ## Intent
 Fix the presentation defects found in the first real browser review of the
@@ -61,3 +61,5 @@ while calling the release "done" would overstate the evidence.
 - 2026-12-14: created as `proposed` from the first browser review of the public
   build.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 3 with the build plan above.
+- 2026-12-14: `planned` → `active`; implementation started in sprint 3 (T-021).
+- 2026-12-14: `active` → `realized`; mailbox fixed and measured, browser review recorded, 157 tests passed at 438789d.

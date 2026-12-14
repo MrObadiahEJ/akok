@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0010
-- **State:** planned
+- **State:** realized
 - **Work evidence:** [T-023 build plan](../sprints/s3/sprint-plans/build-plan.md#t-023-add-the-deployed-site-checker), [T-024 build plan](../sprints/s3/sprint-plans/build-plan.md#t-024-document-the-real-delivery-state)
-- **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** [test plan](../sprints/s3/sprint-plans/test-plan.md)
-- **Documentation evidence:** [Quality review](../QUALITY_REVIEW.md), [Deployment](../DEPLOYMENT.md) (written in T-022/T-024)
+- **Completion evidence:** [T-023 completion](../work/completed-tasks.md#t-023-sprint-3), [T-024 completion](../work/completed-tasks.md#t-024-sprint-3)
+- **Code evidence:** [Live checker](../../scripts/check-live.mjs), [tests](../../tests/unit/live-check.test.ts)
+- **Test evidence:** [Sprint 3 test report](../sprints/s3/sprint-tests/test-report.md)
+- **Documentation evidence:** [Deployment](../DEPLOYMENT.md), [Book §7.1](../BOOK_OF_INTENT.md)
 
 ## Intent
 The repository is now public at `github.com/MrObadiahEJ/akok`, `dev` and `main`
@@ -77,3 +77,5 @@ deployment.
 - 2026-12-14: created as `proposed` after the first hosted run failed at
   `Configure Pages`.
 - 2026-12-14: `proposed` → `planned`; accepted into sprint 3 with the build plan above.
+- 2026-12-14: `planned` → `active`; implementation started in sprint 3 (T-023).
+- 2026-12-14: `active` → `realized`; checker verified against the local preview and documented; the hosted run remains blocked on the Pages setting, recorded as such.
