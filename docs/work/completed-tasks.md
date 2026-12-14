@@ -133,35 +133,35 @@
 - **Files modified:** docs/DEPLOYMENT.md, README.md, docs/BOOK_OF_INTENT.md, docs/SUMMARY.md
 - **Commit:** `1b097d676559366d70d3e235fb273d4606d3436a`
 
-## T-025 (sprint 3)
+## T-025 (sprint 4)
 - **Description:** Publish the group phone and WhatsApp number from one source
 - **Intent:** [INT-0011](../intents/INT-0011-official-contact-details.md)
 - **Completed:** 2026-12-14T01:32:35Z
 - **Files modified:** src/content/site.ts, src/components/layout/Footer.tsx, src/components/layout/MobileMenu.tsx, src/app/[locale]/contact/page.tsx, src/i18n/dictionaries/*.ts, src/content/approved-claims.ts, tests/unit/contact-details.test.tsx
 - **Commit:** `b4495903d57cb509d8824b3d9150383296e67d62`
 
-## T-026 (sprint 3)
+## T-026 (sprint 4)
 - **Description:** Correct the confirmed and pending lists for the phone number
 - **Intent:** [INT-0011](../intents/INT-0011-official-contact-details.md)
 - **Completed:** 2026-12-14T01:32:55Z
 - **Files modified:** src/i18n/dictionaries/en.ts, src/i18n/dictionaries/fr.ts, docs/BOOK_OF_INTENT.md
 - **Commit:** `c72a515a8a2bed770c72715f2b9e813368bdab2b`
 
-## T-027 (sprint 3)
+## T-027 (sprint 4)
 - **Description:** Add the institutional utility bar and section rules
 - **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
 - **Completed:** 2026-12-14T01:32:56Z
 - **Files modified:** src/components/layout/UtilityBar.tsx, src/components/layout/SiteShell.tsx, src/components/layout/Header.tsx, src/components/ui/SectionHeading.tsx, src/components/home/Hero.tsx, tests/unit/chrome.test.tsx
 - **Commit:** `3bdc2af4ec09653ee52546253f9c685129e9ce64`
 
-## T-028 (sprint 3)
+## T-028 (sprint 4)
 - **Description:** Restyle the entity portfolio as a numbered institutional set
 - **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
 - **Completed:** 2026-12-14T01:33:10Z
 - **Files modified:** src/components/home/EntityGrid.tsx, tests/unit/home.test.tsx
 - **Commit:** `f9e54f60fa5fc1d14de5764d97c724735d6f9600`
 
-## T-029 (sprint 3)
+## T-029 (sprint 4)
 - **Description:** Record the design direction, re-measure the browser review and verify
 - **Intent:** [INT-0012](../intents/INT-0012-institutional-design.md)
 - **Completed:** 2026-12-14T01:33:11Z
