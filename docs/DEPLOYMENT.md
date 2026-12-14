@@ -60,13 +60,40 @@ NEXT_PUBLIC_BASE_PATH=/akok-group npm run preview
 # http://localhost:4173/akok-group/en/
 ```
 
-`npm run check:export` verifies that every internal link resolves, that
-`.nojekyll` exists and that no image-optimizer URL survived the export. Use it
-with the same environment variable as the build:
+`npm run check:export` verifies that every internal link resolves, that all 20
+public routes exist, that `sitemap.xml` lists each one exactly once, that
+`robots.txt` does not advertise a guessed origin, that no image-optimizer URL
+survived the export and that the client reference images were pruned. Use it
+with the same environment variables as the build:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/akok-group npm run check:export
+SITE_URL=https://example.org npm run check:export -- --site-url https://example.org
 ```
+
+### 3.1 Canonical URLs, sitemap and robots
+
+`SITE_URL` is an optional public origin (`https://example.org`, no path). It
+changes three outputs:
+
+| `SITE_URL` | canonical / hreflang | `sitemap.xml` | `robots.txt` |
+| --- | --- | --- | --- |
+| unset | relative URLs (`/en/projects/`) | relative `<loc>` entries | no `Sitemap:` line |
+| set | absolute URLs (`https://example.org/en/projects/`) | absolute `<loc>` entries | `Sitemap: https://example.org/sitemap.xml` |
+
+Relative output is valid and is the honest default while the domain is
+unconfirmed: the build never invents an origin. Set it in the Pages workflow as
+a repository variable once the final address is known:
+
+```bash
+# Settings → Secrets and variables → Actions → Variables → New repository variable
+SITE_URL=https://akokgroup.example
+```
+
+The sitemap is generated from `src/content/indexable.ts`, and each page's
+canonical and `hreflang` come from `src/lib/metadata.ts`. Adding a route means
+adding it to `src/content/site.ts` and `src/content/indexable.ts`; the export
+check then fails if it is missing from `out/` or from the sitemap.
 
 ## 4. Custom domain
 
@@ -120,6 +147,9 @@ addresses with the client's official mailboxes before publication.
 - [ ] Contact form opens a mail draft with the right recipient (or posts to the
       configured endpoint).
 - [ ] `/en/privacy/`, `/fr/privacy/`, `/en/legal/`, `/fr/legal/` load.
+- [ ] `/en/projects/`, `/fr/projects/`, `/en/news/`, `/fr/news/` load.
+- [ ] `sitemap.xml` and `robots.txt` are published; `SITE_URL` is set when a
+      final domain exists.
 - [ ] `404.html` renders for an unknown path.
 - [ ] Placeholder mailboxes, pending legal text and provisional accents have
       been reviewed with the client.

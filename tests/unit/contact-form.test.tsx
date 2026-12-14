@@ -188,6 +188,7 @@ describe("contact content", () => {
     expect(assignments.sort()).toEqual([
       "NEXT_PUBLIC_BASE_PATH",
       "NEXT_PUBLIC_CONTACT_ENDPOINT",
+      "SITE_URL",
     ]);
   });
 });

@@ -10,8 +10,13 @@
  *
  * Links are prefixed with NEXT_PUBLIC_BASE_PATH so the page works on a project
  * site (`/repo/`) and on a custom domain alike.
+ *
+ * It also removes `out/logo/`: `public/logo/` holds the client's reference
+ * images for the brand artwork, which are provenance for the design work, not
+ * site assets. Next copies everything under `public/` verbatim, so the export
+ * is pruned here and `check-export` fails if the folder ever ships again.
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const out = path.join(process.cwd(), "out");
@@ -61,4 +66,5 @@ const notFound = `<!doctype html>
 await mkdir(out, { recursive: true });
 await writeFile(path.join(out, ".nojekyll"), "");
 await writeFile(path.join(out, "404.html"), notFound);
-console.log("postbuild: wrote out/.nojekyll and out/404.html");
+await rm(path.join(out, "logo"), { recursive: true, force: true });
+console.log("postbuild: wrote out/.nojekyll and out/404.html; pruned reference images");

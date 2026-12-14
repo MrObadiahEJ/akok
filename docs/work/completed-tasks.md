@@ -97,3 +97,10 @@
 - **Completed:** 2026-12-14T00:03:59Z
 - **Files modified:** tests/e2e/export-lock.ts, tests/e2e/base-path-export.test.ts, tests/e2e/static-export.test.ts, tests/unit/export-lock.test.ts, src/content/approved-claims.ts, tests/unit/content-guard.test.ts
 - **Commit:** `3f7be4d1306f09ee928215feb2bc64f3665c9ee2`
+
+## T-020 (sprint 2)
+- **Description:** Document the new routes and metadata, and verify the export
+- **Intent:** [INT-0007](../intents/INT-0007-projects-and-updates.md), [INT-0008](../intents/INT-0008-discoverability.md)
+- **Completed:** 2026-12-14T00:13:23Z
+- **Files modified:** docs/BOOK_OF_INTENT.md, docs/DEPLOYMENT.md, README.md, .env.example, scripts/check-export.mjs, scripts/postbuild.mjs, tests/unit/deployment.test.ts, tests/unit/contact-form.test.tsx, tests/unit/export-lock.test.ts
+- **Commit:** PENDING

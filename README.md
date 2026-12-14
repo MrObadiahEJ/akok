@@ -40,7 +40,7 @@ npm test             # unit + integration + end-to-end (builds the export itself
 npm run test:unit    # fast feedback loop
 npm run build        # static export into out/
 npm run preview      # serve out/ at http://localhost:4173
-npm run check:export # verify links, .nojekyll and 404.html in out/
+npm run check:export # verify routes, links, sitemap, robots and 404 in out/
 ```
 
 `npm run build` runs `scripts/postbuild.mjs`, which writes `out/.nojekyll` and a
@@ -58,6 +58,9 @@ src/
     home/                # homepage sections
     layout/              # header, mobile menu, locale switcher, footer
     legal/               # shared legal document layout
+    project/             # project portfolio cards
+    seo/                 # structured data
+    updates/             # updates list and empty state
     ui/                  # design-system primitives
   content/               # structured, bilingual editorial data
   i18n/                  # locale config and en/fr dictionaries
@@ -78,16 +81,30 @@ tests/                   # unit, integration, end-to-end
 - **Contact routes and mailboxes** live in `src/content/contact.ts` and
   `src/content/site.ts`. Current mailboxes use the reserved `.example` domain:
   they are placeholders, not real addresses.
+- **Projects** are derived from the initiatives in `src/content/entity-pages.ts`
+  by `src/content/projects.ts`, so the portfolio cannot claim more than the
+  entity page. Publishing an approved project means adding a record with a
+  status other than `proposal` and an approval reference.
+- **Updates** live in `src/content/updates.ts` and ship empty: no announcement
+  has been approved. Adding an entry renders it on `/en/news/` and `/fr/news/`
+  with no layout change.
+- **Public routes** are listed in `src/content/indexable.ts`; the sitemap and
+  the export checks read that list, so a new page must be added there too.
 
 Never add a corporate fact that the client has not confirmed. The `content
-guard` test fails if the corpus starts asserting registration numbers, a
-founding year, a street address or an ISO certification.
+guard` runs in two directions: a denylist rejects registration numbers, founding
+years, street addresses and certification claims, and the approved-claims
+registry (`src/content/approved-claims.ts`) rejects any unregistered number or
+entity name. It proves derivation from the approved corpus, not truth — editorial
+approval remains a human control.
 
 ## Deployment
 
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for repository setup, the GitHub
-Pages workflow, the `NEXT_PUBLIC_BASE_PATH` variable, custom domains and the
-optional contact endpoint.
+Pages workflow, the `NEXT_PUBLIC_BASE_PATH` and `SITE_URL` variables, custom
+domains and the optional contact endpoint. `SITE_URL` (origin only) turns
+relative canonical URLs and sitemap entries into absolute ones; unset, the build
+emits relative values rather than guessing a domain.
 
 ## Project governance
 

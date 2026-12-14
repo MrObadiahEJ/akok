@@ -34,8 +34,14 @@ without a redesign.
 - Entity overview pages for AKOK Immobilier & Investissement, AKOK Sécurité and
   the Love and Justice Foundation, including their strategic initiatives.
 - Contact page with six routed enquiry categories and a validated form.
+- Project portfolio page gathering the group's stated initiatives, each labelled
+  as a proposal with its outstanding confirmations.
+- Updates page with an honest empty state, ready for the client's first approved
+  announcement.
 - Privacy notice and legal notice in both languages.
 - GitHub Pages deployment with a base-path-aware build.
+- Discoverability basics: generated `sitemap.xml`, `robots.txt`, per-page
+  canonical URLs and reciprocal `hreflang` alternates.
 - Accessibility, performance and SEO fundamentals (semantic landmarks, one
   `h1` per page, keyboard operation, metadata, no tracking scripts).
 
@@ -43,8 +49,8 @@ without a redesign.
 
 - A CMS or admin interface.
 - Online donation or crowdfunding collection.
-- Project, news and gallery detail pages beyond the homepage previews and
-  entity initiative blocks.
+- Project and news *detail* pages, galleries and individual update permalinks;
+  the portfolio and updates index pages are delivered in Sprint 2.
 - Recruitment application workflows.
 - Analytics or marketing pixels.
 - Authentication, client accounts or enquiry tracking.
@@ -58,8 +64,9 @@ not implied by this document.
 
 ### 3.1 One application, path-based entity sections
 
-`/en` and `/fr` route trees contain `/about`, `/immobilier`, `/securite`,
-`/foundation`, `/contact`, `/privacy` and `/legal`. Entity routes keep the
+`/en` and `/fr` route trees contain `/about`, `/projects`, `/news`,
+`/immobilier`, `/securite`, `/foundation`, `/contact`, `/privacy` and `/legal`.
+Entity routes keep the
 brand name in both languages, because the entities are proper names; only the
 surrounding copy is translated. Paths were chosen over subdomains for the first
 release: one deployment, one navigation model, one design system, one
@@ -103,7 +110,24 @@ so the site uses typographic wordmarks and letter marks. Redrawing or
 approximating a supplied logo is prohibited by the brief; the placeholders are
 labelled as provisional in this Book and in the README.
 
-### 3.6 Provisional accents
+### 3.6 Proposals, not projects
+
+The project portfolio is generated from the initiatives already described in
+`src/content/entity-pages.ts`; it adds no prose of its own beyond structural
+labels. A record leaves `proposal` status only when the client confirms it in
+writing and an approval reference is recorded. The updates page is shipped with
+an empty module (`src/content/updates.ts`) and says plainly that nothing has been
+approved, rather than inventing a first post.
+
+### 3.7 Relative metadata until the domain is confirmed
+
+`SITE_URL` is an optional build variable holding an origin only. When it is
+unset, canonical URLs, `hreflang` targets and sitemap entries stay relative and
+`robots.txt` omits a `Sitemap:` line. This is valid, and it avoids publishing a
+guessed domain as if it were the client's. Structured data is a `WebSite` node
+only: no legal name, address, registration or contact detail is expressed there.
+
+### 3.8 Provisional accents
 
 Entity accent colours (navy/brass for Immobilier, charcoal for Sécurité, green
 for the Foundation) communicate distinction without claiming to reproduce the
@@ -131,6 +155,11 @@ The site must not state, and the `content guard` test rejects:
 - approval, funding or a delivery date for either strategic initiative;
 - identifiable beneficiary information.
 
+Since Sprint 2 the guard also works in the opposite direction: every published
+number and entity name must exist in `src/content/approved-claims.ts`. That
+proves the copy derives from the approved corpus; it does not prove the corpus is
+correct, which stays a human approval (see §6).
+
 Provisional mailboxes use the reserved `.example` domain and are visibly labelled
 as provisional. Project descriptions carry a proposal notice. Legal pages carry
 a provisional-notice banner.
@@ -144,6 +173,7 @@ a provisional-notice banner.
 | M2 — Group presentation | homepage, about, three entity overviews | delivered in Sprint 0 |
 | M3 — Engagement | contact form, privacy and legal pages | delivered in Sprint 0 |
 | M4 — Delivery | Pages workflow, export verification, deployment docs | delivered in Sprint 0 |
+| M4b — Information architecture | project portfolio, updates index, sitemap, robots, canonical and hreflang | delivered in Sprint 2 |
 | M5 — Client review | replace placeholders with approved facts, logos, photographs and mailboxes | **blocked on client input** |
 | M6 — Publishing depth | news, project portfolio, galleries, impact reporting | future sprint, not planned |
 | M7 — Fundraising | donation flow only after legal, payment-provider and accountability approval | future, gated |
@@ -208,15 +238,27 @@ and capacity; authorised photographs and materials; partners and institutional
 authorisations; official name and status of the agricultural initiative; funding
 model and accountability; approved donation and partnership contacts.
 
+Projects and updates: an approved project record for each initiative, including
+its official name, status, authorisations, partners, funding model and schedule;
+which entity may publish first; an approved first announcement, if any; the
+publishing cadence and who signs off each update; whether a feed is wanted.
+
 Brand and delivery: production logo files (vector or transparent raster); domain
 and extension; hosting ownership; official mailboxes; final accent colours;
-whether a form provider is authorised and which one.
+whether a form provider is authorised and which one. The client supplied
+reference images on 2026-12-14; the vector reconstruction was paused at the
+client's request and remains deferred (INT-0006).
+
+Discoverability: the final public origin for `SITE_URL`; whether the client wants
+search-console verification, an Open Graph image set or an RSS/Atom feed.
 
 ## 10. Definition of done for Phase 1
 
 Phase 1 is ready for client review when:
 
 - all pages render in both languages and every internal link resolves;
+- the sitemap lists every public route once and `robots.txt` names no guessed
+  domain;
 - the static export builds from a clean checkout with no secrets;
 - the Pages workflow publishes successfully;
 - no unconfirmed corporate or legal detail is presented as fact;

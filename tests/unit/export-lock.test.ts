@@ -1,14 +1,20 @@
 // @vitest-environment node
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import {
-  acquireExportLock,
-  LOCK_DIR,
-  removeLock,
-} from "../e2e/export-lock";
+// Point the lock at a private directory: this file runs in parallel with the
+// export suites, and releasing the shared lock here would let two Next builds
+// collide.
+process.env.AKOK_EXPORT_LOCK_DIR = mkdtempSync(
+  path.join(tmpdir(), "akok-export-lock-test-"),
+);
+
+const { acquireExportLock, LOCK_DIR, removeLock } = await import(
+  "../e2e/export-lock"
+);
 
 function writeLock(pid: number) {
   mkdirSync(LOCK_DIR, { recursive: true });

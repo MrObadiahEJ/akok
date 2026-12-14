@@ -48,3 +48,36 @@ describe("deployment documentation", () => {
     }
   });
 });
+
+describe("discoverability documentation", () => {
+  const book = readFileSync(path.join(root, "docs", "BOOK_OF_INTENT.md"), "utf8");
+  const readme = readFileSync(path.join(root, "README.md"), "utf8");
+  const envExample = readFileSync(path.join(root, ".env.example"), "utf8");
+
+  it("test_deployment_docs_explain_site_url", () => {
+    expect(deploymentDoc).toContain("SITE_URL");
+    expect(deploymentDoc).toMatch(/optional public origin/i);
+    expect(deploymentDoc).toContain("sitemap.xml");
+    expect(deploymentDoc).toContain("robots.txt");
+  });
+
+  it("test_env_example_documents_site_url_without_a_value", () => {
+    expect(envExample).toContain("SITE_URL=");
+    const line = envExample
+      .split("\n")
+      .find((entry) => entry.startsWith("SITE_URL="));
+    expect(line).toBe("SITE_URL=");
+  });
+
+  it("test_book_records_the_new_information_architecture", () => {
+    expect(book).toContain("project portfolio");
+    expect(book).toContain("Updates page");
+    expect(book).toContain("M4b");
+  });
+
+  it("test_readme_lists_the_new_route_sources", () => {
+    expect(readme).toContain("src/content/indexable.ts");
+    expect(readme).toContain("src/content/updates.ts");
+    expect(readme).toContain("src/content/approved-claims.ts");
+  });
+});
