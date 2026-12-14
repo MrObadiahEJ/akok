@@ -15,11 +15,15 @@ coverage/
 .env.local
 .env*.local
 
+# vercel
+.vercel
+
 # generated book output
 docs/book/
 
 # os
 .DS_Store
+
 # >>> sprint-loops >>>
 # The Book is tracked. Ignore only transient helper output.
 *.tmp

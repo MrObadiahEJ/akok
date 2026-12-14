@@ -119,10 +119,22 @@ sitemap lacks it.
 ## 4.2 Vercel (secondary host)
 
 Vercel runs the same static export with no base path, because a Vercel project
-serves from the domain root. Verified state: a deployment of `main` builds and
-passes `npm run check:live` at `https://akok-nine.vercel.app`. The project is
-**not linked** to the account yet; linking needs an authenticated CLI session
-(`vercel login`).
+serves from the domain root.
+
+Verified state (2026-12-14):
+
+| Item | Value |
+| --- | --- |
+| Project | `ej-816d/akok`, linked with `vercel link` |
+| Production URL | `https://akok-nine.vercel.app` |
+| Deployment | `main` at sprint 4, `vercel deploy --prod` |
+| Live check | `check-live: OK — 43 requests; sitemap: 20 URLs` |
+| Git connection | **not connected**: the Vercel GitHub App is not installed on the account |
+
+One manual step unlocks automatic deployments: install the Vercel GitHub App at
+<https://github.com/apps/vercel> for the `MrObadiahEJ/akok` repository, then run
+`vercel git connect` once. Until then, deploys are manual (`vercel deploy --prod`)
+and the branch policy below is documented but not enforced by Vercel.
 
 Intended policy, matching the repository:
 

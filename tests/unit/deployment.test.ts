@@ -169,7 +169,8 @@ describe("vercel documentation", () => {
     expect(deploymentDoc).toContain("non-commercial");
   });
 
-  it("test_deployment_docs_do_not_claim_vercel_is_linked", () => {
-    expect(deploymentDoc).toMatch(/not linked/i);
+  it("test_deployment_docs_state_the_missing_git_connection", () => {
+    expect(deploymentDoc).toMatch(/not connected/i);
+    expect(deploymentDoc).toContain("github.com/apps/vercel");
   });
 });
