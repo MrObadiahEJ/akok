@@ -110,7 +110,7 @@
 - **Intent:** [INT-0009](../intents/INT-0009-presentation-fixes.md)
 - **Completed:** 2026-12-14T00:44:35Z
 - **Files modified:** src/components/layout/Footer.tsx, tests/unit/chrome.test.tsx
-- **Commit:** PENDING
+- **Commit:** `9323b9a86c028d9c1b9f0d3fb3b13eaee817bcb3`
 
 ## T-022 (sprint 2)
 - **Description:** Record the browser accessibility and responsive review
