@@ -96,4 +96,4 @@
 - **Intent:** [INT-0008](../intents/INT-0008-discoverability.md)
 - **Completed:** 2026-12-14T00:03:59Z
 - **Files modified:** tests/e2e/export-lock.ts, tests/e2e/base-path-export.test.ts, tests/e2e/static-export.test.ts, tests/unit/export-lock.test.ts, src/content/approved-claims.ts, tests/unit/content-guard.test.ts
-- **Commit:** PENDING
+- **Commit:** `3f7be4d1306f09ee928215feb2bc64f3665c9ee2`
