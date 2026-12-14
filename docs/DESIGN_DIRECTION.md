@@ -1,9 +1,9 @@
 # Design direction
 
-**Status:** applied in Sprint 4, reviewed 2026-12-14.
+**Status:** retuned to the client's interface reference, 2026-12-14.
 **Scope:** the group platform as it exists today — typography, rhythm, colour and
-entity presentation. It is not a logo or photography brief; both remain pending
-(INT-0006, milestone M5).
+entity presentation. The header monogram follows the reference; the client's
+traced entity emblems remain the artwork masters (INT-0006, milestone M5).
 
 ## 1. Reference set
 
@@ -47,15 +47,18 @@ Corporation (parent identity).
 
 ## 4. Type scale
 
+Both families are self-hosted variable fonts (`src/lib/fonts.ts`) so the static
+export makes no third-party request.
+
 | Role | Utility | Size (mobile → desktop) | Family |
 | --- | --- | --- | --- |
-| Page title (`h1`) | `text-4xl sm:text-5xl lg:text-6xl` | 36 → 60 px | display serif |
-| Hero title | `text-4xl sm:text-6xl lg:text-7xl` | 36 → 72 px | display serif |
-| Section (`h2`) | `text-3xl sm:text-4xl` | 30 → 36 px | display serif |
-| Card title (`h3`) | `text-[1.7rem]` | 27 px | display serif |
-| Eyebrow | `.eyebrow` | 11–12 px, 0.18 em tracking | sans, uppercase |
-| Body | `text-base` / `text-lg` | 16 / 18 px | sans |
-| Small print | `text-xs` / `text-sm` | 12 / 14 px | sans |
+| Page title (`h1`) | `text-4xl sm:text-5xl lg:text-6xl` | 36 → 60 px | Playfair Display |
+| Hero title | `text-[2.6rem] sm:text-6xl lg:text-7xl` | 42 → 72 px | Playfair Display |
+| Section (`h2`) | `text-[2rem] sm:text-4xl lg:text-[2.75rem]` | 32 → 44 px | Playfair Display |
+| Card title (`h3`) | `text-[1.75rem]` | 28 px | Playfair Display |
+| Eyebrow | `.eyebrow` | 11 px, 0.22 em tracking | Inter, uppercase |
+| Body | `text-base` / `text-lg` | 16 / 18 px | Inter |
+| Small print | `text-xs` / `text-sm` | 12 / 14 px | Inter |
 
 Rules:
 
@@ -69,25 +72,28 @@ Rules:
 
 | Token | Role |
 | --- | --- |
-| `ink-950` / `ink-900` | Institutional surfaces, footer, hero |
-| `paper-50` / `paper-100` | Working surfaces and alternating sections |
-| `brass-500` | The only accent: actions, rules, active states |
-| Entity accents | Navy (Immobilier), charcoal (Sécurité), forest (Foundation) — provisional until official artwork |
+| `ink-950` (#091726) / `ink-900` (#122437) | Institutional surfaces, header band, footer, hero |
+| `paper-50` (#fbf9f4) / `paper-100` (#f4f0e6) | Near-white cards and the cream canvas |
+| `brass-500` (#d5a64d) | The single accent: primary actions, rules, active states |
+| `brass-600` (#8a631d) | Small gold text on paper (eyebrows, numerals) |
+| Entity accents | Terracotta `#a2503a` (Immobilier), slate `#3c5a76` (Sécurité), sage `#487051` (Foundation) — provisional until official artwork |
 
-Contrast: small text on paper uses `brass-600` (#7f602a, 5.6:1); the entity
-numerals use `ink-500`; the utility bar uses `paper-200` on `ink-950`. The
-Lighthouse accessibility score is 100 on the reviewed routes.
+Contrast: small text on paper uses `brass-600` (4.8:1) or `ink-500` (#566b80,
+4.8:1); secondary copy on navy uses `paper-200` at 55% or higher (≥4.7:1); the
+utility bar uses `paper-200` on `ink-950`. The Lighthouse accessibility score is
+100 on the reviewed routes.
 
 ## 6. Entity treatment
 
-- Immobilier: navy accent, the wider editorial card, housing initiative in the
+- Immobilier: terracotta accent and a roof glyph, the housing initiative in the
   foreground.
-- Sécurité: charcoal accent, the shortest copy, the quotation action emphasised.
-- Foundation: forest accent, support areas as a plain list, the proposal notice
-  adjacent to the initiative rather than buried.
+- Sécurité: slate accent and a checked shield, the shortest copy, the quotation
+  action emphasised.
+- Foundation: sage accent and a heart, support areas as a plain list, the
+  proposal notice adjacent to the initiative rather than buried.
 
 The three cards share structure so the portfolio reads as one group; only the
-accent, index and copy differ.
+accent, glyph, chip and copy differ.
 
 ## 7. Open design questions
 

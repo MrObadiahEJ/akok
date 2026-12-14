@@ -33,7 +33,7 @@ const fieldOrder: ContactField[] = [
 ];
 
 const inputClass =
-  "min-h-11 w-full rounded-lg border border-ink-900/15 bg-paper-50 px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brass-500 focus:outline-none";
+  "min-h-11 w-full rounded-xl border border-paper-50/15 bg-paper-50/[0.06] px-4 py-3 text-sm text-paper-50 placeholder:text-paper-300/60 focus:border-brass-400 focus:outline-none focus:ring-2 focus:ring-brass-400/25";
 
 export function ContactForm({
   locale,
@@ -134,7 +134,7 @@ export function ContactForm({
     errors[field] ? `${uid}-${field}-error` : undefined;
 
   const errorClass = (field: ContactField) =>
-    cn(inputClass, errors[field] && "border-rust-600 bg-rust-400/5");
+    cn(inputClass, errors[field] && "border-rust-400 bg-rust-400/10");
 
   const statusMessage =
     status === "success"
@@ -151,7 +151,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor={`${uid}-name`}
-            className="mb-1.5 block text-sm font-medium text-ink-800"
+            className="mb-1.5 block text-sm font-medium text-paper-100"
           >
             {copy.fields.name} <span aria-hidden="true">*</span>
           </label>
@@ -176,7 +176,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor={`${uid}-email`}
-            className="mb-1.5 block text-sm font-medium text-ink-800"
+            className="mb-1.5 block text-sm font-medium text-paper-100"
           >
             {copy.fields.email} <span aria-hidden="true">*</span>
           </label>
@@ -203,7 +203,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor={`${uid}-phone`}
-            className="mb-1.5 block text-sm font-medium text-ink-800"
+            className="mb-1.5 block text-sm font-medium text-paper-100"
           >
             {copy.fields.phone}
           </label>
@@ -222,7 +222,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor={`${uid}-category`}
-            className="mb-1.5 block text-sm font-medium text-ink-800"
+            className="mb-1.5 block text-sm font-medium text-paper-100"
           >
             {copy.fields.category} <span aria-hidden="true">*</span>
           </label>
@@ -234,7 +234,7 @@ export function ContactForm({
             onChange={(event) => update("category", event.target.value)}
             aria-invalid={Boolean(errors.category)}
             aria-describedby={describedBy("category")}
-            className={errorClass("category")}
+            className={errorClass("category") + " [&>option]:bg-paper-50 [&>option]:text-ink-900"}
           >
             {enquiryCategories.map((category) => (
               <option key={category.id} value={category.id}>
@@ -253,7 +253,7 @@ export function ContactForm({
       <div>
         <label
           htmlFor={`${uid}-message`}
-          className="mb-1.5 block text-sm font-medium text-ink-800"
+          className="mb-1.5 block text-sm font-medium text-paper-100"
         >
           {copy.fields.message} <span aria-hidden="true">*</span>
         </label>
@@ -285,16 +285,16 @@ export function ContactForm({
             onChange={(event) => update("consent", event.target.checked)}
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={describedBy("consent")}
-            className="mt-1 size-5 shrink-0 rounded border border-ink-900/30 accent-ink-900"
+            className="mt-1 size-5 shrink-0 rounded border border-paper-50/30 accent-brass-400"
           />
           <label
             htmlFor={`${uid}-consent`}
-            className="text-sm leading-relaxed text-ink-700"
+            className="text-sm leading-relaxed text-paper-200/80"
           >
             {copy.fields.consent}{" "}
             <Link
               href={privacyHref}
-              className="font-medium underline decoration-brass-500 decoration-2 underline-offset-4"
+              className="font-medium text-paper-50 underline decoration-brass-400 decoration-2 underline-offset-4"
             >
               {copy.privacyLink}
             </Link>
@@ -305,14 +305,14 @@ export function ContactForm({
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-ink-900/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm text-xs leading-relaxed text-ink-500">
+      <div className="flex flex-col gap-3 border-t border-paper-50/10 pt-5">
+        <p className="max-w-lg text-xs leading-relaxed text-paper-200/60">
           {endpoint ? copy.endpointHint : copy.mailtoHint}
         </p>
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink-900 px-7 py-3 text-sm font-semibold text-paper-50 transition-colors hover:bg-ink-800 disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brass-500 px-7 py-3.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-400 disabled:cursor-wait disabled:opacity-60"
         >
           {status === "sending" ? copy.sendingLabel : copy.submitLabel}
         </button>
@@ -322,10 +322,10 @@ export function ContactForm({
         role="status"
         aria-live="polite"
         className={cn(
-          "min-h-6 rounded-lg px-4 py-3 text-sm",
-          status === "success" && "bg-forest-600/10 text-forest-800",
-          status === "failure" && "bg-rust-400/10 text-rust-600",
-          (status === "idle" || status === "sending") && "px-0 py-0 text-ink-600",
+          "min-h-6 rounded-xl px-4 py-3 text-sm",
+          status === "success" && "bg-forest-600/20 text-paper-100",
+          status === "failure" && "bg-rust-400/15 text-rust-300",
+          (status === "idle" || status === "sending") && "px-0 py-0 text-paper-200/60",
         )}
       >
         {statusMessage}

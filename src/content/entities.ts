@@ -9,6 +9,10 @@ export type Entity = {
   name: Localized;
   shortName: Localized;
   tagline: Localized;
+  /** Editorial identity cue shown as a chip on the entity card. */
+  chip: Localized;
+  /** Card action label, kept next to the entity's editorial voice. */
+  ctaLabel: Localized;
   summary: Localized;
   initials: string;
   /** Provisional accent until the official entity artwork is supplied. */
@@ -31,13 +35,21 @@ export const entities: Record<EntityId, Entity> = {
       en: "Real estate development and projects for individuals",
       fr: "Développement immobilier et projets pour les particuliers",
     },
+    chip: {
+      en: "Terracotta & heritage",
+      fr: "Terre cuite & patrimoine",
+    },
+    ctaLabel: {
+      en: "Open AKOK Immobilier",
+      fr: "Ouvrir AKOK Immobilier",
+    },
     summary: {
       en: "Property development, housing projects, construction coordination and real estate services for private clients.",
       fr: "Développement de projets immobiliers, programmes de logements, coordination de chantiers et services aux particuliers.",
     },
     initials: "IM",
-    accent: "#0b2e59",
-    accentSoft: "#e9eef5",
+    accent: "#a2503a",
+    accentSoft: "#f7e7e0",
   },
   securite: {
     id: "securite",
@@ -47,13 +59,21 @@ export const entities: Record<EntityId, Entity> = {
       en: "Security and guarding services",
       fr: "Services de sécurité et de gardiennage",
     },
+    chip: {
+      en: "Steel & vigilance",
+      fr: "Acier & vigilance",
+    },
+    ctaLabel: {
+      en: "Open AKOK Sécurité",
+      fr: "Ouvrir AKOK Sécurité",
+    },
     summary: {
       en: "Security and guarding services for businesses, institutions and individuals, with a direct quotation channel.",
       fr: "Services de sécurité et de gardiennage pour les entreprises, les institutions et les particuliers, avec un canal direct de devis.",
     },
     initials: "SE",
-    accent: "#22303f",
-    accentSoft: "#eceff3",
+    accent: "#3c5a76",
+    accentSoft: "#e8eef5",
   },
   foundation: {
     id: "foundation",
@@ -66,13 +86,21 @@ export const entities: Record<EntityId, Entity> = {
       en: "Support for people held in prison",
       fr: "Accompagnement des personnes incarcérées",
     },
+    chip: {
+      en: "Sage green & solidarity",
+      fr: "Vert sauge & solidarité",
+    },
+    ctaLabel: {
+      en: "Open the Foundation",
+      fr: "Ouvrir la Fondation",
+    },
     summary: {
       en: "Legal, medical, psychological and material support for incarcerated people, with a developing agricultural initiative.",
       fr: "Accompagnement juridique, médical, psychologique et matériel des personnes incarcérées, avec une initiative agricole en développement.",
     },
     initials: "LJ",
-    accent: "#14532d",
-    accentSoft: "#e7f1ea",
+    accent: "#487051",
+    accentSoft: "#e8f0e9",
   },
 };
 

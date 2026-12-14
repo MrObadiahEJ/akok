@@ -33,9 +33,9 @@ in `src/content/brand.ts`.
 
 | File | Intrinsic size | Weight | Used by |
 | --- | --- | --- | --- |
-| `public/brand/akok-group-mark-128.webp` | 128 × 106 | ~1.2 kB | Header and footer emblem |
-| `public/brand/akok-immobilier-192.webp` | 192 × 182 | ~3.8 kB | Entity card, entity hero |
-| `public/brand/akok-fondation-192.webp` | 192 × 192 | ~22 kB | Entity card, entity hero (circular) |
+| `public/brand/akok-group-mark-128.webp` | 128 × 106 | ~1.2 kB | Reference derivative, reserved for editorial use |
+| `public/brand/akok-immobilier-192.webp` | 192 × 182 | ~3.8 kB | Entity hero |
+| `public/brand/akok-fondation-192.webp` | 192 × 192 | ~22 kB | Entity hero (circular) |
 | `public/logo/*.svg` | — | 10 kB – 2.5 MB | Masters only; **pruned from the export** |
 
 ## 4. Rebuilding
@@ -57,8 +57,9 @@ if any source file reaches the export or if a declared derivative is missing.
   entity or the group; the home link keeps a single accessible name.
 - Intrinsic `width`/`height` prevent layout shift; `loading="lazy"` keeps marks
   below the fold out of the critical path.
-- The header emblem sits on a paper plate so the dark traced artwork stays
-  visible on the dark footer.
+- The header and footer use the interface-reference monogram (`Monogram`) rather
+  than a raster crop, so the gold ring stays crisp at every density. The traced
+  group emblem remains available for editorial use.
 
 ## 6. What the client must supply
 

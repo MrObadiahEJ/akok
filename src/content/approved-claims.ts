@@ -125,9 +125,11 @@ export function unapprovedNumbers(text: string): string[] {
 
 /** Every `AKOK …` / `Love and Justice …` token must be a registered name. */
 export function unapprovedEntityNames(text: string): string[] {
+  // Only horizontal whitespace joins words: the corpus is newline-joined, and
+  // "AKOK Immobilier\nExplore…" is two adjacent copy strings, not a name.
   const candidates = [
-    ...(text.match(/\bAKOK(?:\s+[A-ZÉ][\wé&]*){0,2}/g) ?? []),
-    ...(text.match(/\bLove and Justice(?:\s+[A-Z][\w]*){0,1}/g) ?? []),
+    ...(text.match(/\bAKOK(?:[^\S\r\n]+[A-ZÉ][\wé&]*){0,2}/g) ?? []),
+    ...(text.match(/\bLove and Justice(?:[^\S\r\n]+[A-Z][\w]*){0,1}/g) ?? []),
   ];
   return [
     ...new Set(

@@ -21,6 +21,7 @@ server, database or paid service.
 | Framework | Next.js 16 (App Router, static export) |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v4 with tokens in `src/app/globals.css` |
+| Type | Playfair Display + Inter, self-hosted variable fonts via `next/font/local` |
 | i18n | Locale route segment (`/en`, `/fr`) + typed dictionaries, no runtime library |
 | Tests | Vitest + Testing Library (unit, integration) and a static-HTTP end-to-end suite |
 | Hosting | GitHub Pages via `.github/workflows/deploy-pages.yml` |
@@ -65,8 +66,9 @@ src/
     updates/             # updates list and empty state
     ui/                  # design-system primitives
   content/               # structured, bilingual editorial data
+  fonts/                 # self-hosted variable fonts and their OFL licences
   i18n/                  # locale config and en/fr dictionaries
-  lib/                   # small utilities (class names, contact delivery)
+  lib/                   # small utilities (class names, contact delivery, fonts)
 docs/                    # Project Book, deployment guide, vision, book of intent
 public/                  # files copied verbatim into the export
 scripts/                 # postbuild, export checker, local preview

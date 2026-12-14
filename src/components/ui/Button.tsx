@@ -3,17 +3,22 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "brass" | "quiet";
+type Variant = "primary" | "secondary" | "brass" | "quiet" | "outlineLight" | "outlineBrass";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-colors duration-200";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-200";
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink-900 text-paper-50 hover:bg-ink-800",
   secondary:
-    "border border-ink-900/20 bg-transparent text-ink-900 hover:border-ink-900/50 hover:bg-paper-100",
+    "border border-ink-900/20 bg-transparent text-ink-900 hover:border-ink-900/45 hover:bg-paper-100",
   brass: "bg-brass-500 text-ink-950 hover:bg-brass-400",
-  quiet: "text-ink-900 underline decoration-brass-500 decoration-2 underline-offset-4 hover:text-brass-700",
+  quiet:
+    "text-ink-900 underline decoration-brass-500 decoration-2 underline-offset-4 hover:text-brass-700",
+  outlineLight:
+    "border border-paper-50/30 text-paper-50 hover:border-paper-50/60 hover:bg-paper-50/10",
+  outlineBrass:
+    "border border-brass-500/50 text-brass-300 hover:border-brass-400 hover:bg-brass-500/10",
 };
 
 export type ButtonProps = {

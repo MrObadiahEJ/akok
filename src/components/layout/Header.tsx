@@ -10,6 +10,11 @@ import { Container } from "@/components/ui/Container";
 import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
+/**
+ * Floating navy command bar from the client's reference. It stays inset from
+ * the viewport edges, keeps the rounded card silhouette on every breakpoint and
+ * lets the page scroll behind its corners.
+ */
 export function Header({
   locale,
   labels,
@@ -21,28 +26,37 @@ export function Header({
 }) {
   const pathname = usePathname() ?? localizedPath(locale, "/");
   const items = primaryNavItems(locale, labels);
+  const subtitle = locale === "fr" ? "Yaoundé · Cameroun" : "Yaoundé · Cameroon";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-900/10 bg-paper-50/90 backdrop-blur">
-      <Container className="flex h-20 items-center justify-between gap-6">
-        <Wordmark href={localizedPath(locale, "/")} />
-
-        <nav aria-label={labels.menuLabel} className="hidden lg:block">
-          <NavLinks items={items} pathname={pathname} />
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <LocaleSwitcher
-            locale={locale}
-            pathname={pathname}
-            labels={labels}
+    <header className="sticky top-0 z-40 bg-ink-950/95 pb-3 pt-3 backdrop-blur sm:pb-4 sm:pt-4">
+      <Container>
+        <div className="flex h-16 items-center justify-between gap-3 rounded-2xl border border-paper-50/10 bg-ink-900 px-3 shadow-[var(--shadow-bar)] sm:h-20 sm:gap-6 sm:px-5">
+          <Wordmark
+            href={localizedPath(locale, "/")}
+            tone="light"
+            subtitle={subtitle}
           />
-          <MobileMenu
-            locale={locale}
-            pathname={pathname}
-            labels={labels}
-            contactLabels={contactLabels}
-          />
+
+          <nav aria-label={labels.menuLabel} className="hidden lg:block">
+            <NavLinks items={items} pathname={pathname} tone="light" />
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <LocaleSwitcher
+              locale={locale}
+              pathname={pathname}
+              labels={labels}
+              tone="light"
+              className="max-md:hidden"
+            />
+            <MobileMenu
+              locale={locale}
+              pathname={pathname}
+              labels={labels}
+              contactLabels={contactLabels}
+            />
+          </div>
         </div>
       </Container>
     </header>

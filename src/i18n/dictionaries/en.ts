@@ -115,17 +115,18 @@ export const en = {
   },
   home: {
     hero: {
-      eyebrow: "AKOK GROUP",
-      title: "One group, three commitments: build, protect, give back.",
-      lead: "AKOK GROUP brings together real estate development, security services and social-impact initiatives through a shared commitment to responsible operations, practical solutions and sustainable development.",
-      primaryCta: "Discover our entities",
-      secondaryCta: "Contact the group",
+      eyebrow: "Multi-activity holding · Yaoundé, Cameroon",
+      title: "Building, protecting and elevating sustainably across Central Africa.",
+      lead: "Rooted in Yaoundé, AKOK GROUP brings together three complementary entities serving families, institutions and businesses: real estate development, security services and social-impact initiatives.",
+      primaryCta: "Discover AKOK Immobilier",
+      secondaryCta: "Explore AKOK Sécurité",
+      tertiaryCta: "Love and Justice Foundation",
       statusNote:
         "First public release. Confirmed information is labelled as such; projects still under approval are presented as proposals.",
     },
     intro: {
-      eyebrow: "The group",
-      title: "One platform for three complementary activities",
+      eyebrow: "Governance & roots",
+      title: "A signature of trust",
       body: "AKOK GROUP coordinates a real estate company, a security-services company and a social-impact foundation. Each entity keeps its own identity, services and contact channel while sharing the group's standard of responsible operation.",
       secondBody:
         "This site is the group's main entry point. It introduces the organisation, explains each activity and routes every enquiry to the right team.",
@@ -136,9 +137,9 @@ export const en = {
       ],
     },
     entities: {
-      eyebrow: "Our entities",
-      title: "Three entities, three mandates",
-      lead: "Choose the activity you need. Each section presents the entity's scope, its current limits and how to reach it.",
+      eyebrow: "Group architecture",
+      title: "Our three activity pillars",
+      lead: "Select an entity to read its detailed offer, its current limits and its dedicated contact channel.",
     },
     projects: {
       eyebrow: "Featured initiatives",

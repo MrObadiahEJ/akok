@@ -58,7 +58,7 @@ export default async function ContactPage({
         </Container>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="bg-paper-50 py-16 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-3xl leading-tight text-ink-900">
@@ -68,7 +68,7 @@ export default async function ContactPage({
               {t.contact.formLead}
             </p>
 
-            <div className="mt-8 rounded-[var(--radius-card)] border border-ink-900/10 bg-paper-50 p-6 sm:p-8">
+            <div className="mt-8 rounded-[1.75rem] border border-paper-50/10 bg-ink-900 p-6 text-paper-50 sm:p-8">
               <ContactForm
                 locale={safe}
                 copy={t.contact}
@@ -85,8 +85,8 @@ export default async function ContactPage({
               {t.contact.asideBody}
             </p>
 
-            <div className="mt-6 rounded-[var(--radius-card)] border border-ink-900/15 bg-ink-900 p-6 text-paper-50">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-paper-200/70">
+            <div className="mt-6 rounded-[1.5rem] bg-ink-900 p-6 text-paper-50">
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-brass-300/80">
                 {t.contact.phoneLabel}
               </p>
               <a
@@ -102,7 +102,7 @@ export default async function ContactPage({
                 href={groupWhatsAppHref}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-brass-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-400"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brass-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-brass-400"
               >
                 {t.actions.whatsapp}
                 <span aria-hidden="true">↗</span>
